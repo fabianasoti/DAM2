@@ -18,5 +18,5 @@
 
 ## Plan B
 - El dashboard tarda: la consulta mensual tarda unos 70 ms en mi equipo; si ves más, recarga.
-- Sin SQLite en PHP no arranca: ver `00-plan.md` para el comando.
+- Sin SQLite en PHP no arranca: instalar con `sudo apt install php8.3-sqlite3`.
 - Muestra `mediciones/rendimiento.txt` si quieres hablar de rendimiento.
