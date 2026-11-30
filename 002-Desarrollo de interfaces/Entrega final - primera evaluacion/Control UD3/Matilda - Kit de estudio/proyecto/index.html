@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+  <title>Matilda · Kit de concentración</title>
+  <link rel="icon" href="img/001-favicon.svg">
+  <link rel="stylesheet" href="css/001-tokens.css">
+  <link rel="stylesheet" href="css/002-estilo.css">
+  <script type="module" src="js/005-principal.js"></script>
+</head>
+<body>
+  <section id="bienvenida" class="bienvenida tarjeta">
+    <img src="img/001-favicon.svg" alt="">
+    <h1>Matilda</h1>
+    <p>Un rincón tranquilo para tus proyectos, estudios y todo lo que quieras sacar adelante.</p>
+    <form id="formEntrar">
+      <label>¿Cómo te gusta que te llamen? <input name="nombre" maxlength="30" autocomplete="given-name" required></label>
+      <button class="principal">Vamos allá</button>
+    </form>
+    <p class="vacio">Lo tuyo se queda contigo: se guarda solo en este navegador.</p>
+  </section>
+
+  <div id="aplicacion" hidden>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <button type="button" id="inicioApp" class="marca" title="Ir al inicio" aria-label="Matilda, ir al inicio"><img src="img/001-favicon.svg" alt=""> Matilda</button>
+      <nav class="pestanas" aria-label="Secciones">
+        <button type="button" data-ir="hoy">Hoy</button>
+        <button type="button" data-ir="tareas" data-grupo="tareas agenda">Planes</button>
+        <button type="button" data-ir="temporizador">Enfoque</button>
+        <button type="button" data-ir="apuntes">Biblioteca</button>
+      </nav>
+      <div class="acciones">
+        <button type="button" id="miniReloj" class="mini" hidden></button>
+        <div id="rapido" class="desplegable">
+          <button type="button" id="botonRapido" class="principal" aria-expanded="false" aria-controls="menuRapido">Nueva tarea</button>
+          <div id="menuRapido" class="menu tarjeta" hidden>
+            <form id="formRapido">
+              <label>¿Qué tienes en mente? <input name="titulo" maxlength="80" required></label>
+              <label>Área <select name="materia"></select></label>
+              <label>Fecha límite (opcional) <input type="date" name="limite"></label>
+              <button class="principal">Añadir tarea</button>
+            </form>
+            <button type="button" id="libretaRapida">Nueva libreta</button>
+          </div>
+        </div>
+        <div id="rincon" class="desplegable">
+          <button type="button" id="botonRincon" class="avatar" aria-expanded="false" aria-controls="menuRincon" aria-label="Mi rincón" title="Mi rincón">M</button>
+          <div id="menuRincon" class="menu tarjeta" hidden>
+            <button type="button" data-ir="progreso">Mi camino</button>
+            <button type="button" data-ir="ajustes">Ajustes</button>
+            <button type="button" id="salir">Salir</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <nav id="subPlanes" class="subpestanas" aria-label="Planes" hidden>
+        <button type="button" data-ir="tareas">Tareas</button>
+        <button type="button" data-ir="agenda">Agenda</button>
+      </nav>
+
+      <section data-vista="hoy">
+        <header class="encabezado mesa-cabecera">
+          <div><h1 id="saludo">Hola</h1><p class="mano">¿Qué vamos a crear hoy?</p></div>
+          <button type="button" id="decorar" aria-pressed="false">Decorar mi mesa</button>
+        </header>
+
+        <div id="herramientas" class="herramientas" role="toolbar" aria-label="Herramientas de la mesa" hidden>
+          <button type="button" data-orden="deshacer" title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
+          <button type="button" data-orden="rehacer" title="Rehacer (Ctrl+Y)">↷ Rehacer</button>
+          <span aria-hidden="true"></span>
+          <button type="button" data-orden="delante">Traer delante</button>
+          <button type="button" data-orden="detras">Enviar detrás</button>
+          <button type="button" data-orden="duplicar">Duplicar</button>
+          <button type="button" data-orden="quitar" class="peligro">Quitar</button>
+          <span aria-hidden="true"></span>
+          <button type="button" data-orden="ordenar" title="Coloca las piezas en filas">Ordenar</button>
+          <button type="button" data-orden="listo" class="principal">Listo</button>
+        </div>
+
+        <div id="cajon" class="cajon tarjeta" hidden>
+          <p class="vacio">Arrastra lo que quieras y déjalo donde te apetezca. Toca algo para cambiarlo de capa, duplicarlo o quitarlo. Si te equivocas, Ctrl+Z.</p>
+          <div><h3>Piezas</h3><div id="anadirPiezas" class="fila"></div></div>
+          <div><h3>Atajos</h3><div id="elegirAtajos" class="fila casillas"></div></div>
+          <div>
+            <h3>Pegatinas y pines</h3>
+            <div id="coleccion" class="fila"></div>
+            <div class="fila">
+              <label class="boton archivo">Subir una imagen<input type="file" id="subirImagen" accept="image/png,image/jpeg,image/webp"></label>
+              <button type="button" id="vaciarImagenes">Quitar imágenes sin usar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pizarra" class="pizarra">
+          <div id="mesa" class="mesa">
+            <article class="tarjeta pieza" data-pieza="metas">
+              <h2>Tu meta de hoy</h2>
+              <div class="fila centrado">
+                <mt-anillo id="anilloTareas" etiqueta="Tareas"></mt-anillo>
+                <mt-anillo id="anilloEstudio" etiqueta="Concentración" unidad="min" color="#40654A"></mt-anillo>
+              </div>
+            </article>
+            <article class="tarjeta pieza" data-pieza="proximas">
+              <h2>Lo que viene</h2>
+              <ul id="proximas" class="lista"></ul>
+            </article>
+            <article class="tarjeta pieza" data-pieza="atajos">
+              <h2>A un toque</h2>
+              <ul id="atajos" class="lista"></ul>
+            </article>
+            <article class="tarjeta pieza" data-pieza="rachas">
+              <div class="rejilla">
+                <mt-racha id="rachaAccesos" titulo="Racha de entrada"></mt-racha>
+                <div>
+                  <mt-racha id="rachaEntregas" titulo="Entregas en plazo"></mt-racha>
+                  <p id="plazosSeguidos"></p>
+                </div>
+              </div>
+            </article>
+            <article class="tarjeta pieza" data-pieza="logros">
+              <h2>Lo que ya has logrado</h2>
+              <div id="ultimasInsignias" class="insignias"></div>
+            </article>
+          </div>
+          <p id="mesaVacia" class="vacio" hidden>Tienes la mesa despejada. Pulsa «Decorar mi mesa» y hazla tuya.</p>
+          <div id="pegatinas" class="pegatinas"></div>
+        </div>
+      </section>
+
+      <section data-vista="tareas">
+        <header class="encabezado"><h1>Tus tareas</h1><p>Poco a poco. Arrastra las tarjetas o usa las flechas según avances.</p></header>
+        <form id="formTarea" class="tarjeta fila">
+          <label class="crece">Nueva tarea <input name="titulo" maxlength="80" placeholder="¿Qué quieres sacar adelante?" required></label>
+          <label>Área <select name="materia"></select></label>
+          <label>Fecha límite <input type="date" name="limite"></label>
+          <button class="principal" id="guardarTarea">Añadir tarea</button>
+        </form>
+        <div class="filtros" role="search">
+          <label class="crece">Buscar <input type="search" id="buscador" placeholder="Tarea, área o cita"></label>
+          <label>Filtrar por área <select id="filtroArea"></select></label>
+          <label>Plazo <select id="filtroPlazo">
+            <option value="">Cualquiera</option><option value="vencidas">Vencidas</option><option value="hoy">Para hoy</option>
+            <option value="semana">Próximos 7 días</option><option value="sin">Sin fecha</option>
+          </select></label>
+          <button type="button" id="limpiarFiltros" hidden>Quitar filtros</button>
+        </div>
+        <p id="recuentoBusqueda" role="status"></p>
+        <ul id="citasEncontradas" class="lista"></ul>
+        <mt-kanban id="kanban"></mt-kanban>
+      </section>
+
+      <section data-vista="agenda">
+        <header class="encabezado"><h1>Tu agenda</h1><p>Pulsa un día para mirar o anotar. Tus tareas aparecen en su fecha límite.</p></header>
+        <div class="rejilla">
+          <article class="tarjeta ancha">
+            <div class="fila centrado">
+              <button type="button" id="mesAnterior" aria-label="Mes anterior">←</button>
+              <h2 id="tituloMes"></h2>
+              <button type="button" id="mesSiguiente" aria-label="Mes siguiente">→</button>
+              <button type="button" id="mesHoy">Hoy</button>
+            </div>
+            <div id="calendario" class="calendario"></div>
+          </article>
+          <article class="tarjeta ancha">
+            <h2 id="tituloDia"></h2>
+            <ul id="listaDia" class="lista"></ul>
+            <form id="formCita" class="fila">
+              <label class="crece">Cita o recordatorio <input name="titulo" maxlength="80" required></label>
+              <label>Hora <input type="time" name="hora"></label>
+              <button class="principal">Anotar</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section data-vista="temporizador" class="estrecha">
+        <header class="encabezado"><h1>Un rato para ti</h1><p>Elige en qué quieres avanzar, tu ritmo, y pulsa Empezar. Yo cuento el tiempo.</p></header>
+        <div class="tarjeta fila paso">
+          <label class="crece">1. Área <select id="materiaEstudio"></select></label>
+          <label class="crece">Tarea (opcional) <select id="tareaEstudio"></select></label>
+        </div>
+        <p class="paso-titulo">2. Método de trabajo</p>
+        <mt-temporizador id="temporizador"></mt-temporizador>
+      </section>
+
+      <section data-vista="apuntes">
+        <header class="encabezado"><h1>Tu biblioteca</h1><p>Cada libro es una de tus libretas. Ábrela y escribe tranquilamente: se guarda sola.</p></header>
+        <div id="estante">
+          <div class="filtros">
+            <label class="crece">Buscar en mis libretas <input type="search" id="buscarApuntes" placeholder="Título o texto"></label>
+          </div>
+          <div id="filtroAreas" class="chips" role="group" aria-label="Filtrar libretas por área"></div>
+          <p id="sinResultados" class="vacio" role="status" hidden>No encuentro nada así. Prueba con otra palabra.</p>
+          <ul id="libros" class="estanteria"></ul>
+        </div>
+        <div id="libretaAbierta" class="libreta" hidden>
+          <button type="button" id="volverEstante" class="volver">← Volver a la biblioteca</button>
+          <aside id="panelLibreta" class="tarjeta">
+            <label>Nombre de la libreta <input id="nombreCuaderno" maxlength="40"></label>
+            <label>Área <select id="areaCuaderno"></select></label>
+            <h3>Notas</h3>
+            <ul id="listaNotas" class="lista indice"></ul>
+            <button type="button" id="nuevaNota" class="principal">+ Nueva nota</button>
+            <button type="button" class="peligro" id="borrarCuaderno">Eliminar libreta</button>
+          </aside>
+          <article class="tarjeta pagina">
+            <div id="hojaNota">
+              <input id="nombreNota" maxlength="60" aria-label="Título de la nota" class="titulo-nota">
+              <textarea id="textoNota" aria-label="Texto de la nota" placeholder="Esta hoja es tuya…"></textarea>
+              <div class="pie-nota"><span id="guardado" class="vacio" role="status"></span><button type="button" class="peligro" id="borrarNota">Eliminar nota</button></div>
+            </div>
+            <p id="sinNota" class="vacio">Pulsa «+ Nueva nota» y empieza por donde quieras.</p>
+          </article>
+        </div>
+      </section>
+
+      <section data-vista="progreso">
+        <header class="encabezado"><h1>Tu camino</h1><p>Cada ratito cuenta. Mira todo lo que has ido sumando.</p></header>
+        <div class="rejilla">
+          <article class="tarjeta"><h3>Hoy te has concentrado</h3><p class="cifra" id="estudioHoy"></p><p>Desde que empezaste: <strong id="estudioTotal"></strong></p></article>
+          <article class="tarjeta"><h3>Tu tiempo con Matilda hoy</h3><p class="cifra" id="tiempoHoy"></p><p>En total: <strong id="tiempoTotal"></strong></p></article>
+          <article class="tarjeta"><h3>Dónde has puesto tu energía</h3><ul id="porMateria" class="lista"></ul></article>
+          <article class="tarjeta ancha"><h3>Tus últimos ratitos de concentración</h3><ul id="historial" class="lista ratitos"></ul></article>
+          <article class="tarjeta ancha"><h3>Tus dos últimas semanas, en minutos</h3><div id="grafica" class="barras"></div></article>
+          <article class="tarjeta ancha"><h3>Tus pequeñas victorias</h3><div id="todasInsignias" class="insignias"></div></article>
+        </div>
+      </section>
+
+      <section data-vista="ajustes">
+        <header class="encabezado"><h1>Ajustes</h1><p>Haz que Matilda se parezca a ti. Todo se guarda al momento.</p></header>
+        <div class="ajustes">
+          <form id="formAjustes">
+            <section class="bloque">
+              <h2>Apariencia</h2>
+              <div class="controles">
+                <label>Tu nombre <input name="nombre" maxlength="30"></label>
+                <fieldset class="muestras"><legend>Color</legend>
+                  <label style="--muestra:#C73871"><input type="radio" name="paleta" value="foxglove"><span>Dedalera</span></label>
+                  <label style="--muestra:#40654A"><input type="radio" name="paleta" value="bosque"><span>Bosque</span></label>
+                  <label style="--muestra:#1F6F8B"><input type="radio" name="paleta" value="mar"><span>Mar</span></label>
+                  <label style="--muestra:#A8471C"><input type="radio" name="paleta" value="atardecer"><span>Atardecer</span></label>
+                  <label style="--muestra:#6D4A9C"><input type="radio" name="paleta" value="uva"><span>Uva</span></label>
+                </fieldset>
+                <label class="interruptor">Modo oscuro <input type="checkbox" role="switch" name="oscuro"></label>
+                <label>Tamaño de letra: <output id="valorLetra"></output><input type="range" name="letra" min="14" max="22" step="1"></label>
+              </div>
+            </section>
+            <section class="bloque">
+              <h2>Tus metas</h2>
+              <div class="controles">
+                <label>Tareas al día <input type="number" name="metaTareas" min="1" max="20"></label>
+                <label>Minutos de concentración al día <input type="number" name="metaMinutos" min="5" max="600" step="5"></label>
+              </div>
+            </section>
+          </form>
+          <section class="bloque">
+            <h2>Tus áreas</h2>
+            <div class="controles">
+              <p class="vacio">Para ordenar por temas: estudios, trabajo, proyectos…</p>
+              <ul id="areas" class="areas"></ul>
+              <form id="formArea" class="fila"><label class="crece">Nueva área <input name="area" maxlength="40" placeholder="Nombre del área" required></label><button class="principal">Añadir</button></form>
+            </div>
+          </section>
+          <section class="bloque">
+            <h2>Tus datos</h2>
+            <div class="controles">
+              <p>Se guardan solo en este navegador. Descarga una copia si quieres llevártelos.</p>
+              <div class="fila">
+                <button type="button" id="exportar">Descargar copia</button>
+                <label class="boton archivo">Restaurar copia<input type="file" id="importar" accept=".json,application/json"></label>
+                <button type="button" class="peligro" id="borrarTodo">Borrar todo</button>
+              </div>
+            </div>
+          </section>
+          <section class="bloque">
+            <h2>Para probar</h2>
+            <div class="controles fila">
+              <button type="button" id="muestra">Cargar datos de ejemplo</button>
+              <a class="boton" href="laboratorio.html">Laboratorio</a><a class="boton" href="pruebas.html">Pruebas unitarias</a>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+  </div>
+  <div id="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

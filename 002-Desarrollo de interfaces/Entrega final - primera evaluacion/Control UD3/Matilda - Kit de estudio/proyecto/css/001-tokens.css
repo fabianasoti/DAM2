@@ -1,0 +1,25 @@
+/* Tokens tomados de mi manual de identidad: mesa de taller, calmada y con detalles hechos a mano. */
+@import url("https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap");
+:root {
+  --bg: #F9F8F4; --surface: #FFFFFF; --surface-alt: #E6EAEC; --border: #D5DCDF;
+  --text: #224653; --structure: #224653;
+  --cta: #C73871; --cta-suave: #F7E3EC;
+  --success: #40654A; --warning: #E4C259; --danger-text: #C23B38; --focus-ring: #D2437A;
+  --col-pendiente: #EEF0EE; --col-curso: #F6F0E0; --col-hecho: #E7EDE4;
+  --punto: #C3CCCB; --sauce: #86915D; --sombra: rgb(34 70 83 / .1);
+  --font-mano: var(--font-display);
+  --font-display: 'Shantell Sans', 'Comic Neue', cursive;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+:root[data-paleta="bosque"]    { --cta: #40654A; --cta-suave: #DDEBE0; }
+:root[data-paleta="mar"]       { --cta: #1F6F8B; --cta-suave: #D8ECF3; }
+:root[data-paleta="atardecer"] { --cta: #A8471C; --cta-suave: #FBE4D6; }
+:root[data-paleta="uva"]       { --cta: #6D4A9C; --cta-suave: #E9E0F5; }
+:root[data-oscuro="si"] {
+  --bg: #12252C; --surface: #1B343D; --surface-alt: #2A4752; --border: #3B5964; --text: #F1F0EA;
+  --cta-suave: #2F4550; --col-pendiente: #223B45; --col-curso: #34392F; --col-hecho: #233B2E;
+  --punto: #2F4A55; --sombra: rgb(0 0 0 / .3);
+  --success: #7FB08C; --danger-text: #FF9C99;
+}
+:root[data-oscuro="si"] .principal { color: #fff; }

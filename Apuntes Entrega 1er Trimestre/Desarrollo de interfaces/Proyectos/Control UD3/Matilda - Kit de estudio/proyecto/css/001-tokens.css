@@ -1,0 +1,22 @@
+/* Tokens tomados de mi manual de identidad, con más color para Matilda. */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap");
+:root {
+  --bg: #F9F8F4; --surface: #FFFFFF; --surface-alt: #E6EAEC; --border: #D5DCDF;
+  --text: #224653; --structure: #224653;
+  --cta: #C73871; --cta-suave: #F7E3EC;
+  --success: #40654A; --warning: #E4C259; --danger-text: #C23B38; --focus-ring: #D2437A;
+  --col-pendiente: #F7E3EC; --col-curso: #FBF0CC; --col-hecho: #DDEBE0;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+:root[data-paleta="bosque"]    { --cta: #40654A; --cta-suave: #DDEBE0; }
+:root[data-paleta="mar"]       { --cta: #1F6F8B; --cta-suave: #D8ECF3; }
+:root[data-paleta="atardecer"] { --cta: #A8471C; --cta-suave: #FBE4D6; }
+:root[data-paleta="uva"]       { --cta: #6D4A9C; --cta-suave: #E9E0F5; }
+:root[data-oscuro="si"] {
+  --bg: #12252C; --surface: #1B343D; --surface-alt: #2A4752; --border: #3B5964; --text: #F1F0EA;
+  --cta-suave: #2F4550; --col-pendiente: #3A2A36; --col-curso: #3C3824; --col-hecho: #233B2E;
+  --success: #7FB08C; --danger-text: #FF9C99;
+}
+:root[data-oscuro="si"] .principal { color: #fff; }

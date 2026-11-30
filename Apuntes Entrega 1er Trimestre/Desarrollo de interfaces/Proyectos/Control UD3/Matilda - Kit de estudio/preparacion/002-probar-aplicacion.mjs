@@ -1,0 +1,140 @@
+// Recorre la aplicación completa en un navegador simulado. Uso: node 002-probar-aplicacion.mjs <carpeta de jsdom>
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+const require = createRequire(`${process.argv[2]}/x.js`);
+const { JSDOM } = require("jsdom");
+const html = readFileSync(new URL("../proyecto/index.html", import.meta.url), "utf8");
+const dom = new JSDOM(html, { url: "http://localhost/" });
+for (const n of ["window", "document", "HTMLElement", "customElements", "CustomEvent", "Event", "localStorage", "sessionStorage", "location"]) globalThis[n] = dom.window[n];
+globalThis.setInterval = () => 0; globalThis.clearInterval = () => {};
+const st = setTimeout; globalThis.setTimeout = (f, ms) => st(f, 0).unref();
+await import("../proyecto/js/005-principal.js");
+
+let bien = 0, mal = 0;
+const ok = (c, t) => { c ? bien++ : (mal++, console.log("FALLA:", t)); };
+const $ = (s) => document.querySelector(s);
+const enviar = (f) => $(f).dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+const cambiar = (el) => el.dispatchEvent(new Event("change", { bubbles: true }));
+const estado = () => JSON.parse(localStorage.getItem("matilda.v1"));
+const k = $("#kanban");
+
+ok(!$("#bienvenida").hidden && $("#aplicacion").hidden, "empieza en la bienvenida");
+$("#formEntrar [name=nombre]").value = "Fabi"; enviar("#formEntrar");
+ok(!$("#aplicacion").hidden && $("#saludo").textContent === "Hola, Fabi", "entra y saluda");
+ok(estado().accesos.length === 1, "registra el acceso");
+ok($("#rachaAccesos").actual === 1, "racha 1");
+
+$("#formTarea [name=titulo]").value = "Estudiar UD3"; enviar("#formTarea");
+ok(estado().tareas.length === 1, "añade tarea");
+const id = estado().tareas[0].id;
+k.shadowRoot.querySelector('[title="Editar"]').click();
+$("#formTarea [name=titulo]").value = "Repasar UD3";
+$("#formTarea [name=limite]").value = "2099-01-01"; enviar("#formTarea");
+ok(estado().tareas.length === 1 && estado().tareas[0].titulo === "Repasar UD3", "edita sin duplicar");
+k.mover(id, "hecho");
+ok(estado().plazos[id]?.enPlazo === true, "anota entrega en plazo");
+ok(estado().logros.primera, "logro primer paso");
+ok($("#anilloTareas").valor === 1, "anillo de tareas");
+ok($("#ultimasInsignias").querySelectorAll("mt-insignia").length >= 1, "muestra el logro");
+k.mover(id, "curso");
+ok(!estado().plazos[id], "al reabrir deja de contar");
+k.shadowRoot.querySelector('[title="Eliminar"]').click();
+ok(!!$("dialog"), "pide confirmación");
+$("dialog [data-si]").click(); await new Promise((r) => st(r, 5));
+ok(estado().tareas.length === 0, "elimina tras confirmar");
+
+$("#formCita [name=titulo]").value = "Examen"; enviar("#formCita");
+ok(estado().eventos.length === 1 && $("#listaDia").textContent.includes("Examen"), "anota cita");
+ok($("#calendario").querySelectorAll("button").length === 42, "calendario de 6 semanas");
+
+const clic = (s) => $(s).click();
+const visible = (s) => !$(s).hidden;
+clic('[data-ir="hoy"]');
+ok(visible("#rapido") && !visible("#menuRapido"), "botón + cerrado");
+for (const vista of ["tareas", "agenda", "temporizador", "apuntes", "progreso", "ajustes"]) {
+  clic(`[data-ir="${vista}"]`);
+  ok(visible("#rapido"), `botón + presente en ${vista}`);
+}
+clic("#botonRapido");
+ok(visible("#menuRapido") && $("#botonRapido").getAttribute("aria-expanded") === "true", "se abre el menú rápido");
+const antes = estado().tareas.length;
+$("#formRapido [name=titulo]").value = "Tarea rápida"; enviar("#formRapido");
+ok(estado().tareas.length === antes + 1 && !visible("#menuRapido") && visible('[data-vista="ajustes"]'), "añade la tarea sin cambiar de pantalla");
+k.eliminar(estado().tareas.at(-1).id);
+clic("#botonRapido"); clic("#libretaRapida");
+ok(visible("#libretaAbierta") && estado().materias[0].cuadernos[0].nombre === "Cuaderno 1" && $("#nombreNota").value === "Nota 1", "libreta nueva lista para escribir");
+clic("#nuevaNota");
+ok(estado().materias[0].cuadernos[0].notas.map((n) => n.nombre).join() === "Nota 1,Nota 2", "notas correlativas");
+$("#textoNota").value = "apuntes del módulo"; $("#textoNota").dispatchEvent(new Event("input"));
+ok(estado().materias[0].cuadernos[0].notas[1].texto === "apuntes del módulo", "guarda al escribir");
+clic("#volverEstante");
+ok(visible("#estante") && $("#libros li:nth-child(2) strong").textContent === "Cuaderno 1", "la libreta aparece como libro");
+$("#buscarApuntes").value = "modulo"; $("#buscarApuntes").dispatchEvent(new Event("input"));
+ok($("#libros").querySelectorAll(".libro").length === 1, "busca dentro de las notas sin tildes");
+$("#buscarApuntes").value = ""; $("#buscarApuntes").dispatchEvent(new Event("input"));
+const { normalizar } = await import("../proyecto/js/001-datos.js");
+ok(normalizar({ notasSueltas: [{ id: "x", nombre: "Nota 1", texto: "a" }] }).materias[0].cuadernos[0].nombre === "Notas rápidas", "las notas sueltas antiguas no se pierden");
+
+$("#formArea [name=area]").value = "Proyectos"; enviar("#formArea");
+ok(estado().materias[1].nombre === "Proyectos" && $("#areas").children.length === 2, "añade un área");
+$("#formTarea [name=titulo]").value = "Informe"; $("#formTarea [name=materia]").value = "Proyectos"; enviar("#formTarea");
+const nombreArea = $("#areas li:nth-child(2) input:not([type=color])");
+nombreArea.value = "Trabajo"; cambiar(nombreArea);
+ok(estado().tareas[0].materia === "Trabajo", "renombrar el área actualiza sus tareas");
+$("#formTarea [name=titulo]").value = "Leer tema"; $("#formTarea [name=materia]").value = ""; enviar("#formTarea");
+$("#buscador").value = "informe"; $("#buscador").dispatchEvent(new Event("input"));
+ok(k.shadowRoot.querySelectorAll(".tarjeta").length === 1 && $("#recuentoBusqueda").textContent.startsWith("1 tarea"), "busca tareas");
+$("#buscador").value = "examen"; $("#buscador").dispatchEvent(new Event("input"));
+ok($("#citasEncontradas").textContent.includes("Examen"), "busca en la agenda");
+clic("#limpiarFiltros");
+ok(k.shadowRoot.querySelectorAll(".tarjeta").length === 2, "quita filtros");
+$("#tareaEstudio").value = estado().tareas[0].id; cambiar($("#tareaEstudio"));
+ok($("#materiaEstudio").value === estado().materias[1].id, "la tarea marca su área");
+
+const t = $("#temporizador");
+t.iniciar(); ok(!$("#miniReloj").hidden, "mini reloj visible"); t.pausar();
+const ahora = Date.now; let salto = 0; Date.now = () => ahora() + salto;
+t.reiniciar(); t.iniciar(); salto = 26 * 60000; t.actualizar(); Date.now = ahora;
+ok(estado().sesiones[0]?.segundos === 1500 && t.fase === "descanso", "registra 25 minutos y pasa a descanso");
+ok($("#anilloEstudio").valor === 25, "anillo de estudio");
+ok(estado().sesiones[0].tarea && k.shadowRoot.querySelector(".extra")?.textContent === "25 min dedicados" && $("#historial").textContent.includes("Informe"), "tiempo por tarea e historial");
+t.shadowRoot.querySelector('[data-metodo="52-17"]').click();
+ok(t.metodo === "52-17" && estado().ajustes.temporizador.metodo === "52-17", "recuerda el método");
+
+$("#formAjustes [value=mar]").checked = true; $("#formAjustes [name=oscuro]").checked = true;
+$("#formAjustes [name=mostrarLogros]").checked = false; cambiar($("#formAjustes [name=paleta]"));
+ok(document.documentElement.dataset.paleta === "mar" && document.documentElement.dataset.oscuro === "si" && $("#tarjetaLogros").hidden, "personaliza");
+ok($(".lema").textContent === "Un paso a la vez." && !$("#otraFrase"), "lema fijo");
+$("#inicioApp").click();
+ok(!$('[data-vista="hoy"]').hidden, "el nombre vuelve al inicio");
+const { datosDeMuestra } = await import("../proyecto/js/008-muestra.js");
+const m = datosDeMuestra("Ana", "2026-12-01");
+ok(m.tareas.length === 10 && Object.keys(m.logros).length >= 4 && m.accesos.includes("2026-11-30"), "datos de muestra coherentes");
+$("#muestra").click(); $("dialog [data-si]").click(); await new Promise((r) => st(r, 5));
+ok(estado().tareas.length === 10 && estado().perfil.nombre === "Fabi" && estado().ajustes.paleta === "mar", "carga el ejemplo respetando nombre y apariencia");
+ok($("#rachaAccesos").actual === 7 && k.shadowRoot.querySelectorAll(".tarjeta").length === 10 && $("#historial").children.length === 10 && $("#libros").querySelectorAll("[data-id]").length === 4, "todas las pantallas tienen contenido");
+document.querySelector('[data-ir="apuntes"]').click();
+ok(!$('[data-vista="apuntes"]').hidden && $('[data-vista="hoy"]').hidden, "navega");
+$('[data-ir="hoy"]').click();
+const primera = $("#proximas button");
+ok(!!primera, "las próximas tareas se pueden pulsar");
+primera.click();
+const titulo = $("dialog.detalle h2").textContent;
+ok($("dialog.detalle").textContent.includes("Tiempo dedicado") && $("dialog.detalle").textContent.includes("Área"), "muestra los detalles");
+$("dialog.detalle .principal").click();
+const elegida = estado().tareas.find((x) => x.titulo === titulo);
+ok(!$("dialog") && !$('[data-vista="temporizador"]').hidden && $("#tareaEstudio").value === elegida.id, "lleva a concentrarse en ella");
+$('[data-ir="hoy"]').click(); $("#proximas button").click();
+[...document.querySelectorAll("dialog button")].find((b) => b.textContent === "Editar").click();
+ok(!$('[data-vista="tareas"]').hidden && $("#formTarea [name=titulo]").value === titulo, "permite editarla");
+$('[data-ir="hoy"]').click(); $("#proximas button").click();
+[...document.querySelectorAll("dialog button")].find((b) => b.textContent === "Marcar como hecha").click();
+ok(estado().tareas.find((x) => x.id === elegida.id).estado === "hecho", "permite terminarla");
+document.documentElement.innerHTML = readFileSync(new URL("../proyecto/laboratorio.html", import.meta.url), "utf8");
+const lab = await import("../proyecto/js/006-laboratorio.js");
+for (const etiqueta of Object.keys(lab.FICHAS)) {
+  lab.elegir(etiqueta);
+  ok($("#escenario").firstElementChild?.localName === etiqueta && $("#codigo").textContent.includes(etiqueta), `laboratorio: ${etiqueta}`);
+}
+console.log(`${bien}/${bien + mal} correctas`);
+process.exit(mal ? 1 : 0);
