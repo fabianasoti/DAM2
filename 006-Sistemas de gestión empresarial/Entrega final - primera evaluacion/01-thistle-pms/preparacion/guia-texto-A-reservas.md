@@ -9,7 +9,7 @@ Objetivo: de 4 a 6 párrafos, estilo post, **un post por aspecto**. Redáctalo t
 
 ## Párrafos 2 y 3: Para qué sirve (competencia 6)
 **Debe contener:** a quién ayuda, qué mejora concreta, un ejemplo de uso y, si puedes, una medida verificable; función frente a beneficio; límites.
-**Datos reales:** disponibilidad con precio por noche y temporada; check-in y check-out que cambian el estado de la habitación; 12 reservas simultáneas de la misma habitación: 1 aceptada y 11 rechazadas; comprobación de solape de 35 ms a 0,48 ms con índice (4948 reservas).
+**Datos reales:** disponibilidad con precio por noche y temporada; cambio de habitación o de fechas arrastrando, eligiendo tarifa antes de confirmar; modificar fechas, huéspedes y canal; check-in y check-out que cambian el estado de la habitación; 12 reservas simultáneas de la misma habitación: 1 aceptada y 11 rechazadas; comprobación de solape de 36 ms a 0,54 ms con índice (4917 reservas).
 **EJEMPLO PARA ADAPTAR:** "Recepción elige las fechas y ve solo las habitaciones libres, con el precio de cada noche..."
 
 ## Párrafo 4: Cuestiones técnicas (competencias 1, 3 y 4)
@@ -20,5 +20,5 @@ Objetivo: de 4 a 6 párrafos, estilo post, **un post por aspecto**. Redáctalo t
 
 ## Párrafo 5: Cierre (competencias 6 y 7)
 **Debe contener:** volver al problema, qué está resuelto, qué limitación reconoces, qué mejorarías y un agradecimiento. Sin lista de tecnologías.
-**Datos reales:** no se pueden modificar reservas, ni hay pagos ni tarifas por canal; paso previo a tu TFG.
-**EJEMPLO PARA ADAPTAR:** "Todavía no se pueden modificar las reservas ni hay pagos. Es el primer paso de un sistema más grande..."
+**Datos reales:** no se alargan estancias arrastrando, ni hay pagos ni tarifas por canal; paso previo a tu TFG.
+**EJEMPLO PARA ADAPTAR:** "Todavía no hay pagos ni se arrastra con el dedo. Es el primer paso de un sistema más grande..."

@@ -1,79 +1,82 @@
-# Aspecto A: Reservas y disponibilidad
+# Aspecto A: Reservas, disponibilidad y cambio de habitación
 
 ## 1. Resumen en 3 líneas
-Recepción busca habitaciones libres para unas fechas y ve el precio de cada una (con la temporada de cada noche); elige cliente y reserva. El servidor impide en dos niveles que la misma habitación se reserve dos veces, y controla el recorrido confirmada → check-in → check-out. Al hacer check-in o check-out la habitación cambia de estado sola.
+Recepción busca habitaciones libres con el precio de cada noche según la temporada, reserva, y controla el recorrido confirmada → check-in → check-out. Ahora además puede **arrastrar para cambiar de habitación o de fechas** (en el calendario) o de habitación (en el plano), o hacerlo con el formulario "Modificar". Antes de guardar, una ventana enseña las dos tarifas (mantener o recalcular) y recepción elige; la pantalla se actualiza sin volver arriba.
 
 ## 2. Mapa de archivos y recorrido
-`js/reservas.js` (asistente de nueva reserva, lista y detalle) → `api/reservas.php` (validar, bloquear, guardar) → `data/schema.sql` (restricciones y disparadores) → `data/thistle.db`. Precio: `calcular_importe()` en `api/comun.php`. El navegador manda JSON; el servidor contesta con JSON o con `error`.
+`js/006-tablero.js` (calendario y arrastrar) y `js/005-reservas.js` (nueva reserva, detalle, modificar, confirmación) → `api/005-reservas.php` (validar, bloquear, guardar) → `data/001-schema.sql` (restricciones y disparadores) → `data/003-thistle.db`. Precio: `calcular_importe()` en `api/001-comun.php`.
 
 ## 3. Fragmentos clave
-**A1. `data/schema.sql` líneas 100-112:** disparador `reservas_sin_solape_insertar`. Antes de guardar, la base de datos busca otra reserva activa de la misma habitación que se pise; si la hay, aborta con un mensaje. Concepto: integridad en la propia base de datos (última defensa aunque falle PHP).
+**A1. `data/001-schema.sql` líneas 124-150:** dos disparadores impiden guardar o mover una reserva sobre otra activa de la misma habitación. Concepto: integridad en la propia base de datos.
 
-**A2. `api/reservas.php` líneas 27-44:** `error_en_fechas` (fechas reales, salida posterior, no en el pasado, máximo 30 noches) y `hay_solape`. Concepto: validación de entradas.
+**A2. `api/005-reservas.php` líneas 244-281 (`crear`):** transacción `BEGIN IMMEDIATE`, comprobaciones, importe y guardado. Concepto: transacción y concurrencia.
 
-**A3. `api/reservas.php` líneas 123-160 (`crear`):** `empezar_transaccion` (`BEGIN IMMEDIATE`) bloquea la base de datos para escribir; dentro se comprueba habitación, capacidad, cliente y solape, se calcula el importe y se guarda; `COMMIT` o `ROLLBACK`. Concepto: transacción y control de concurrencia.
+**A3. `api/005-reservas.php` líneas 59-104 (`revisar_cambio`):** junta los datos actuales con los pedidos y comprueba todas las reglas de un cambio (estado, fechas, capacidad, avería, solape). La usan la simulación y la modificación. Concepto: una sola función de reglas de negocio.
 
-**A4. `api/comun.php` líneas 179-195 (`calcular_importe`):** recorre cada noche y suma `precio_noche × multiplicador` de la temporada que la cubre. Concepto: regla de negocio calculada en el servidor.
+**A4. `api/005-reservas.php` líneas 132-166 (`modificar`):** dentro de una transacción aplica el cambio con la tarifa elegida (mantener o recalcular); si el huésped ya está dentro, la habitación antigua queda sucia con su parte de limpieza y la nueva ocupada. Concepto: consistencia entre tablas y auditoría.
 
-**A5. `api/reservas.php` líneas 163-222 (`estado`):** solo se permite confirmada→check-in, confirmada→cancelada y check-in→check-out; el check-in exige que la habitación esté disponible; el check-out la deja sucia y crea el parte de limpieza (y acorta la estancia si sale antes). Concepto: máquina de estados y consistencia entre tablas.
+**A5. `js/006-tablero.js` líneas 190-232:** la reserva es `draggable`; `ondragstart` recuerda cuál se arrastra y desde qué día; la fila la acepta (`ondragover`) y al soltar (`ondrop`) pide el cambio. Concepto: eventos de arrastrar y soltar.
+
+**A6. `js/005-reservas.js` líneas 241-277 (`pedirCambio`):** pide al servidor una simulación y muestra la ventana con habitación y fechas de antes y de ahora y las dos tarifas con su precio: cancelar, mantener o recalcular.
+
+**A7. `js/006-tablero.js` líneas 106-160:** `diaBajoRaton` averigua sobre qué columna está el ratón comparando su posición horizontal con las cabeceras; `soltarEnCalendario` resta el día de origen y desplaza entrada y salida lo mismo; `arrastreEnPlano` permite soltar una habitación ocupada solo sobre una disponible. Concepto: posición del ratón y cálculo de fechas.
+
+**A8. `js/009-principal.js` (`actualizarVista`):** guarda cuánto se había bajado, vuelve a dibujar y lo restaura. Concepto: actualizar en segundo plano.
 
 ## 4. Conceptos de la unidad aplicados
-Modelo de datos con restricciones (clave foránea, `CHECK`, disparadores); consultas SQL con subconsultas (`NOT EXISTS`); transacciones; reglas de negocio de un ERP (disponibilidad, tarifas, estados); validación en servidor. Todo visto en las unidades de ERP/CRM y de acceso a datos.
+Modelo de datos con restricciones y disparadores; transacciones; reglas de negocio de un ERP (disponibilidad, tarifas, estados); validación en el servidor; interfaz de arrastrar y soltar; auditoría de operaciones.
 
 ## 5. Decisiones técnicas
-- **Doble validación (PHP y disparador):** PHP da un mensaje claro y el disparador es la red de seguridad. Coste: la regla está en dos sitios.
-- **`BEGIN IMMEDIATE`** frente a transacción normal: reserva ya el derecho a escribir; cuesta que otras peticiones esperen unos milisegundos.
-- **Importe guardado en la reserva** (no recalculado cada vez): el precio no cambia si luego se edita la temporada. Coste: copia del dato.
-- **Salida = entrada no es solape:** un huésped sale y otro entra el mismo día.
-- **Check-in bloqueado si la habitación no está lista:** evita meter un huésped en una habitación sucia u ocupada.
+- **Doble validación (PHP y disparador):** PHP da el mensaje claro y el disparador protege aunque falle PHP.
+- **Simular antes de cambiar:** la confirmación enseña el precio real sin guardar nada. Coste: dos peticiones.
+- **Recepción decide la tarifa** al cambiar habitación o fechas (mantener o recalcular), viendo los dos importes. Si coinciden, solo se confirma. Coste: se puede mantener el precio aunque cambien las noches, y queda registrado en la auditoría.
+- **Arrastrar desplaza la estancia entera** (mismas noches); para alargar o acortar está "Modificar".
+- **En el plano solo se mueve a quien ya está dentro** y solo a una habitación disponible.
+- **Con el huésped dentro**, la habitación nueva tiene que estar disponible en ese momento.
+- **No se modifican reservas con check-out o canceladas:** las primeras ya tienen factura.
+- **Arrastrar y también formulario:** quien no pueda arrastrar (pantalla táctil, teclado) usa "Modificar".
 
 ## 6. Ejecución y datos
-Entrar como recepción (`sergio.molina@cardomarino.example`) → "Nueva reserva". Datos: unas 5000 reservas de ejemplo en 50 habitaciones. Validación: fechas, canal, huéspedes, cliente y habitación; errores en español, con código 400 (dato incorrecto), 404 (no existe) o 409 (conflicto).
+Desde `proyecto/`: `php -S localhost:8000` → `http://localhost:8000/001-login.html`. Entra como `sergio.molina@cardomarino.example` (contraseña `Thistle2026!`) → Recepción → Tablero. Respuestas de error: 400 dato incorrecto, 404 no existe, 409 conflicto.
 
-## 7. Verificación (real)
-- **Concurrencia:** 12 recepcionistas reservan a la vez la misma habitación: se acepta 1 y se rechazan 11 (0,04 s) y solo queda una fila.
-- Salida anterior o igual a la entrada, entrada en el pasado, 30 de febrero, más de 30 noches, canal inventado, huéspedes de más, cliente o habitación inexistentes: todos rechazados.
-- Solape total, parcial y envolvente rechazados; salida = entrada permitida.
-- El importe coincide con un cálculo independiente hecho aparte en Python con las temporadas.
-- El disparador impide un solape **sin pasar por PHP**, insertando directamente en SQLite.
-- Check-in con habitación sucia, en mantenimiento u ocupada: rechazado con el motivo. Check-out: habitación sucia, parte de limpieza creado y estancia acortada con importe recalculado.
-- Consulta de solape con 4948 reservas: **0,48 ms con índice y 35,1 ms sin él** (50 comprobaciones). `disponibles` responde en 1,2 ms.
-- Fallo real encontrado al construirlo: el instalador generaba 0 reservas porque `"+-365 day"` se interpreta como `+365` (corregido con `DateTime::modify`).
+## 7. Verificación (real, en `preparacion/pruebas/`)
+- 109 comprobaciones base: validaciones, solapes, importe contrastado aparte, **12 reservas simultáneas de la misma habitación: 1 aceptada y 11 rechazadas**.
+- Ampliaciones (53): cambio de habitación y de fechas, manteniendo y recalculando precio; rechazo por capacidad, fechas ocupadas o avería; con check-in, la antigua queda sucia y la nueva ocupada; fechas, huéspedes y canal; **dos cambios simultáneos a la misma habitación: solo uno**.
+- Interfaz simulada (47): arrastrar entre habitaciones, entre fechas y en el plano; las dos tarifas con su precio; cancelar no cambia nada; con check-in no se mueve la entrada; la página se queda donde estaba. **No es un navegador real y las posiciones del ratón se simulan: el arrastre lo tienes que probar tú.**
+- Con 4917 reservas, 50 comprobaciones de solape: **0,54 ms con índice y 36,16 ms sin él**. `disponibles` responde en 1,7 ms.
+- Fallo real corregido al construir la base: el instalador generaba 0 reservas por `"+-365 day"` (ahora `DateTime::modify`).
 
 ## 8. Limitaciones y mejora
-No hay overbooking controlado, depósitos ni tarifas por canal; un cambio de fechas de una reserva existente no está en la interfaz. SQLite serializa las escrituras. Mejora: modificar reservas y tarifas por canal.
+El arrastre no funciona con el dedo en pantallas táctiles; solo llega a los 14 días visibles y no alarga estancias; no hay pagos ni tarifas por canal. Mejora: estirar la barra para alargar la estancia.
 
 ## 9. Chuleta de defensa
-1. **¿Cómo evitas dos reservas de la misma habitación?** Validación en PHP dentro de una transacción y, además, un disparador en la base de datos; probado con 12 peticiones simultáneas.
-2. **¿Por qué dos niveles?** PHP da el mensaje; el disparador protege aunque alguien escriba directamente en la base de datos.
-3. **¿Cómo se calcula el precio?** Noche a noche: precio de la habitación por el multiplicador de la temporada de esa noche.
-4. **¿Qué pasa si la habitación no está lista al hacer check-in?** Se rechaza con el motivo (sucia, ocupada o en mantenimiento).
-5. **¿Qué aporta el índice?** La comprobación de solape pasó de 35 ms a 0,48 ms con 4948 reservas.
+1. **¿Cómo evitas dos reservas en la misma habitación?** Validación en PHP dentro de una transacción y disparador en la base de datos.
+2. **¿Qué pasa al soltar una reserva en otra fila?** Se simula el cambio, se enseña el precio y solo se guarda si se confirma.
+3. **¿Y si el huésped ya está dentro?** La habitación nueva debe estar disponible; la antigua queda sucia con parte de limpieza.
+4. **¿Quién decide el precio?** Recepción: ve los dos importes y elige mantener o recalcular.
 
 ## 10. Glosario
-- **PMS:** sistema de gestión de un hotel.
 - **Solape:** dos estancias que comparten alguna noche.
-- **Transacción:** grupo de cambios que se guardan todos o ninguno.
-- **Disparador (trigger):** regla que la base de datos ejecuta sola antes o después de un cambio.
-- **Índice:** estructura que acelera una búsqueda.
+- **Transacción:** cambios que se guardan todos o ninguno.
+- **Disparador:** regla que ejecuta sola la base de datos.
+- **Drag and drop:** arrastrar y soltar.
+- **Simulación:** calcular el resultado sin guardarlo.
 - **Check-in / check-out:** entrada y salida del huésped.
-- **Máquina de estados:** lista de estados y de los cambios permitidos entre ellos.
-- **Concurrencia:** varias peticiones a la vez.
 
 ## 11. Piezas para el post
-- **Intro:** un hotel pequeño que gestiona reservas a mano o en hojas de cálculo; el miedo a reservar dos veces la misma habitación (hipótesis).
-- **Para qué sirve:** buscar disponibilidad con precio por noche y temporada; check-in y check-out que actualizan la habitación.
-- **Técnica:** transacción + disparador; `NOT EXISTS`; máquina de estados; importe en el servidor.
-- **Verificación:** 12 reservas simultáneas, 1 aceptada; el disparador funciona sin PHP; importe contrastado; 35 ms → 0,48 ms con índice.
-- **Cierre:** falta modificar reservas, tarifas por canal y pagos; siguiente paso hacia tu TFG.
+- **Intro:** reservar dos veces; un huésped que pide cambiar de habitación (hipótesis).
+- **Para qué sirve:** disponibilidad con precio; arrastrar para cambiar habitación o fechas; elegir tarifa antes de confirmar; limpieza automática.
+- **Técnica:** transacción y disparador; simular y confirmar; una sola función de reglas.
+- **Verificación:** 12 reservas a la vez, 1 aceptada; dos cambios a la vez, 1; índice de 36 a 0,54 ms.
+- **Cierre:** no alarga estancias arrastrando; pantallas táctiles.
 
 ## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-En un hotel pequeño, reservar dos veces la misma habitación es un problema que se nota cuando ya hay un huésped en la puerta. Muchas veces se evita a base de revisar una hoja de cálculo y confiar en que nadie se equivoque.
+En un hotel pequeño, reservar dos veces la misma habitación se descubre con el huésped en la puerta. Y cuando alguien pide cambiar de habitación, rehacer la reserva a mano es una fuente de errores.
 
-Para este proyecto construí la parte de reservas de un sistema de gestión hotelera. Recepción elige las fechas y ve solo las habitaciones libres, con el precio de cada una teniendo en cuenta la temporada de cada noche. Después elige al cliente, confirma, y al hacer el check-in o el check-out la habitación cambia de estado sola.
+En mi ERP hotelero, recepción ve solo las habitaciones libres con el precio de cada noche según la temporada. Para cambiar de habitación o de fechas basta arrastrar la reserva en el calendario: la pantalla enseña las dos tarifas, mantener o recalcular, y recepción elige antes de confirmar.
 
-Lo importante está en el servidor. Antes de guardar, se validan las fechas y se comprueba que la habitación esté libre, todo dentro de una transacción para que dos personas no reserven a la vez. Y, por si algo falla, la propia base de datos tiene un disparador que impide guardar dos reservas que se pisen. El precio se calcula noche a noche, multiplicando la tarifa por el factor de la temporada.
+Antes de guardar, el servidor comprueba capacidad, fechas y estado dentro de una transacción, y la base de datos tiene un disparador que impide dos reservas que se pisen. Si el huésped ya está dentro, la habitación que deja queda marcada para limpiar.
 
-Lo probé con doce peticiones simultáneas a la misma habitación: se aceptó una y se rechazaron once. También comprobé que el disparador funciona aunque se escriba directamente en la base de datos, y que el importe coincide con un cálculo independiente. Con casi cinco mil reservas, un índice hizo que la comprobación pasara de 35 a menos de 1 milisegundo.
+En las pruebas, de doce reservas simultáneas de la misma habitación se aceptó una, y de dos cambios a la vez a una misma habitación, solo uno.
 
-Todavía no se pueden modificar las reservas ni hay pagos, y la base de datos admite un solo escritor a la vez. Es el primer paso de un sistema más grande. [Cierra con tu agradecimiento.]
+Todavía no se puede alargar una estancia arrastrando ni usar el arrastre con el dedo. Serían las siguientes mejoras. ¡Gracias por leer!
