@@ -62,12 +62,5 @@ Los datos se guardan en `localStorage` como JSON. Al cargar, `normalizar()` repo
 - **Documentación:** `componentes/README.md`.
 - **Empaquetado:** `npm pack` crea el `.tgz` a partir de `package.json`; se instala con `npm install ./matilda-componentes-1.1.0.tgz`.
 
-## 8. Preguntas que te pueden hacer
-- **¿Por qué componentes web y no React?** Son del propio navegador, sin dependencias y sirven en cualquier página. A cambio escribo más.
-- **¿Diferencia entre atributo y propiedad?** El atributo está en el HTML y es texto; la propiedad es del objeto y puede ser una lista (`tareas`).
-- **¿Para qué el Shadow DOM?** Para que los estilos no se mezclen. El tema entra por variables CSS (`--cta`).
-- **¿Qué probaste y qué no?** Lógica, componentes y datos con pruebas. El aspecto lo revisé yo en el navegador. El arrastre no tiene prueba automática: di que lo comprobaste solo si lo has hecho.
-- **¿Es seguro?** No hay servidor ni cuentas. El texto se inserta sin interpretarse. Cualquiera con acceso al navegador ve los datos.
-
-## 9. Límites y mejoras
+## 8. Límites y mejoras
 Sin sincronización; un bloque en marcha se pierde al recargar. Futuro: inicio como pizarra con stickers y widgets, y app móvil.

@@ -55,12 +55,5 @@ Todas salen de **un solo objeto `acciones`** (`007-principal.js`): mismo nombre,
 ## 8. Mensajes
 Dicen **qué pasa y qué hacer**: "El archivo está incompleto… Prueba a descargarlo de nuevo". Los errores se quedan hasta que se cierran; los avisos normales se van solos.
 
-## 9. Preguntas que te pueden hacer
-- **¿Cómo has probado la usabilidad?** La probé yo y corregí lo confuso (animación y configuración). Con otras personas, solo si haces `003-prueba-de-usabilidad.md`.
-- **¿Cumple WCAG?** Se han aplicado criterios concretos; no se ha hecho una auditoría completa, así que no digas "cumple WCAG".
-- **¿Por qué quitar el diseño del libro?** Para que los ajustes funcionen siempre y por seguridad.
-- **¿Se envían los libros a algún sitio?** No, se quedan en el navegador.
-- **¿Qué es el CSP del `index.html`?** Una norma que impide ejecutar código que no sea de la aplicación.
-
-## 10. Límites y mejoras
+## 9. Límites y mejoras
 Sin lectura en voz alta, sin DRM ni ZIP64. Futuro: bibliotecas personalizadas y clasificación de libros.
