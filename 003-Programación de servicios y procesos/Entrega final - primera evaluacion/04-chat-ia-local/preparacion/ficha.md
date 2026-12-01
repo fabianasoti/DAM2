@@ -1,11 +1,5 @@
 # Ficha: Chat con IA local
 
-## Problema y para quién (hipótesis, tú confirmas)
-- Problema: quien necesita un asistente de IA pero no debe o no quiere enviar sus preguntas a un servicio externo.
-- Quién lo sufre (hipótesis): un aula, una oficina pequeña o un taller con información interna.
-- Aplicación real: asistentes internos que funcionan en la propia red.
-- **Confirma tú:** este escenario u otro (por ejemplo, un asistente para dudas de clase).
-
 ## Decisiones técnicas y alternativas descartadas
 | Decisión | Alternativa descartada | Por qué |
 |---|---|---|
@@ -37,14 +31,3 @@ Sin cifrado (`ws://`); clave compartida; sin historial ni cuentas; el reparto no
 
 ## Siguiente mejora
 `wss` con certificado, cuentas de usuario y respuesta en flujo.
-
-## Evidencia por competencia
-| Competencia | Evidencia | ¿Hay? |
-|---|---|---|
-| 1 Arquitectura | Servidor, IAs y página separados; alternativas y costes | Sí |
-| 2 Orquestación de IA | El servidor reparte tareas entre IAs locales y gestiona sus fallos; además, cómo usaste tú un asistente en el desarrollo | Sí (cuéntalo con sinceridad) |
-| 3 Seguridad y verificación | Claves por rol, `hmac`, límites, validación, 15 pruebas; falta cifrado | Sí (con límite) |
-| 4 Ingeniería de datos | No se guardan datos | **No** |
-| 5 Infraestructura | Servidor, IAs, Ollama y Apache; no probado en red real | Parcial |
-| 6 Lógica de negocio | Privacidad de las preguntas internas | Sí (hipótesis) |
-| 7 Comunicación | Vídeo y texto | Sí |

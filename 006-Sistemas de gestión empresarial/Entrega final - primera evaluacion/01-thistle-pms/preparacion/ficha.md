@@ -1,12 +1,5 @@
 # Ficha: Thistle PMS (ERP hotelero, común a los 4 aspectos)
 
-## Problema y para quién (hipótesis, tú confirmas)
-- Problema: un hotel pequeño gestiona reservas, habitaciones y averías con hojas de cálculo y avisos sueltos; hay riesgo de reservar dos veces una habitación, de meter a un huésped en una habitación sucia y de que nadie sepa cómo va el negocio.
-- Quién lo sufre (hipótesis): recepción, limpieza, mantenimiento y dirección de un hotel de unas 50 habitaciones.
-- Contexto: es tu ERP de la UD4 ampliado y el paso previo a tu TFG (RoomOps). No invento qué hará RoomOps; dime cómo conectarlo.
-- **Confirma tú:** este escenario, y que el hotel ficticio se llame "Hotel Cardo Marino" (se cambia en `data/002-config.json`).
-- No he hablado con usuarios reales: en el texto no digas que lo has hecho.
-
 ## Decisiones técnicas y alternativas descartadas
 | Decisión | Alternativa descartada | Por qué |
 |---|---|---|
@@ -62,14 +55,3 @@ SQLite admite un solo escritor a la vez; sin HTTPS, doble factor ni recuperació
 
 ## Siguiente mejora
 Alargar estancias arrastrando, tarifas por canal y pagos; HTTPS y doble factor; tabla resumen para el dashboard; paso a MySQL; la conexión con tu TFG.
-
-## Evidencia por competencia
-| Competencia | Evidencia | ¿Hay? |
-|---|---|---|
-| 1 Arquitectura | Cliente-servidor, API por módulo, CRUD genérico, permisos en el servidor, alternativas | Sí (aspectos A, B, D) |
-| 2 Orquestación de IA | La aplicación no usa IA; solo cómo la has desarrollado | **No** (salvo que cuentes tu proceso con el asistente) |
-| 3 Seguridad y verificación | Contraseñas cifradas, bloqueo, roles, consultas preparadas, CSRF, 255 comprobaciones | Sí (aspecto D y todos) |
-| 4 Ingeniería de datos | Modelo de 11 tablas y 4 vistas, restricciones, disparadores, transacciones, SQL analítico, auditoría, exportación | Sí (aspectos A y C) |
-| 5 Infraestructura | PHP + SQLite, instalador, exportación con cron, `.htaccess`, dependencia de `php-sqlite3` | Parcial (sin despliegue real ni HTTPS) |
-| 6 Lógica de negocio | Disponibilidad, tarifas por temporada, check-in/out, ADR y RevPAR | Sí (hipótesis de usuario) |
-| 7 Comunicación | Vídeos y textos (uno por aspecto) | Sí |

@@ -1,11 +1,5 @@
 # Ficha: Reparto de cálculo entre ordenadores
 
-## Problema y para quién (hipótesis, tú confirmas)
-- Problema: analizar muchos datos en un solo ordenador es lento y lo deja ocupado; si hay varios equipos disponibles, se puede repartir.
-- Quién lo sufre (hipótesis): una pyme o un aula con varios ordenadores y un archivo grande de ventas.
-- Aplicación real: es la idea de proyectos de computación voluntaria y de los sistemas que reparten trabajos por una cola.
-- **Confirma tú:** el escenario de las papelerías (ficticio) o el que prefieras.
-
 ## Decisiones técnicas y alternativas descartadas
 | Decisión | Alternativa descartada | Por qué |
 |---|---|---|
@@ -25,7 +19,7 @@ Tiempo total (`salida-velocidad.txt`; comando `node pruebas.js velocidad`; 60 pa
 |---|---|---|---|---|
 | Segundos | 74,39 | 49,76 | 35,93 | 30,86 |
 
-Los esclavos son procesos Node que usan el mismo `trabajador.js`; no son navegadores. **Pendiente (lo mides tú):** tiempo con 1, 3 y más ventanas de navegador: ______.
+Los esclavos son procesos Node que usan el mismo `trabajador.js`; no son navegadores.
 
 ## Pruebas ejecutadas
 - `php -l` sobre los 6 PHP y `node --check` sobre los JS: sin errores.
@@ -44,14 +38,3 @@ Un solo servidor; sin autenticación; cola en archivo (no escala); con 4 núcleo
 
 ## Siguiente mejora
 Base de datos para la cola y esclavos autenticados.
-
-## Evidencia por competencia
-| Competencia | Evidencia | ¿Hay? |
-|---|---|---|
-| 1 Arquitectura | Maestro/esclavo, cola, alternativas y costes | Sí |
-| 2 Orquestación de IA | Depende de cómo lo cuentes | A decidir por ti |
-| 3 Seguridad y verificación | Validación de entradas, pruebas de concurrencia, de fallo y comprobación de totales; falta autenticación | Sí (con límite) |
-| 4 Ingeniería de datos | CSV y cola con estados, enteros en céntimos, integridad por comprobación; sin base de datos | Parcial |
-| 5 Infraestructura | Apache y PHP, cola en carpeta temporal; no probado en red real | Parcial |
-| 6 Lógica de negocio | Ingresos por tienda y producto más vendido | Sí (hipótesis) |
-| 7 Comunicación | Vídeo y texto | Sí |

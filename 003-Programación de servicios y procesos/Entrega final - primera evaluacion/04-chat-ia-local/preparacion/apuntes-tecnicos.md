@@ -60,14 +60,7 @@ Datos: solo mensajes en memoria. Validación: nombre de 1 a 20 caracteres, pregu
 ## 8. Limitaciones y mejora
 Sin cifrado (`wss`); claves compartidas; no hay historial ni cuentas; el reparto no pondera la potencia. Mejora: cifrado, usuarios con cuenta y respuesta que aparece palabra a palabra.
 
-## 9. Chuleta de defensa
-1. **¿Por qué WebSocket?** Mantiene la conexión abierta: el servidor puede avisar cuando la respuesta está lista.
-2. **¿Cómo repartís entre varias IAs?** A la que menos preguntas tiene pendientes; con 2 IAs, 8 preguntas se hicieron en 4 s en vez de ~8.
-3. **¿Qué pasa si Ollama o una IA se cae?** El usuario recibe un aviso claro; probado.
-4. **¿Qué medidas de seguridad hay?** Clave por rol comparada con `hmac`, límites de tamaño y de ritmo, validación de entradas; limitación: sin cifrado.
-5. **¿Por qué una IA local?** Los datos no salen de la red.
-
-## 10. Glosario
+## 9. Glosario
 - **WebSocket:** conexión abierta en los dos sentidos entre navegador y servidor.
 - **Ollama:** programa que ejecuta modelos de IA en tu ordenador.
 - **asyncio:** forma de atender muchas conexiones sin bloquearse.
@@ -76,21 +69,3 @@ Sin cifrado (`wss`); claves compartidas; no hay historial ni cuentas; el reparto
 - **Límite de ritmo:** máximo de peticiones por minuto.
 - **Modelo:** la IA concreta (`gemma3:4b`).
 - **Token/clave:** secreto compartido para entrar.
-
-## 11. Piezas para el post
-- **Intro:** quien no quiere enviar preguntas internas a una IA en la nube; asistente en la propia red.
-- **Para qué sirve:** chat web, varias IAs, aviso de cuántas hay; las respuestas indican quién y en cuánto tiempo.
-- **Técnica:** WebSocket; servidor que reparte; IAs como programas aparte; `to_thread`; clave por rol.
-- **Verificación:** 15 pruebas; 4 s en vez de ~8 con 2 IAs; caída de una IA; Ollama apagado.
-- **Cierre:** sin cifrado ni historial; mejora: `wss` y cuentas; respuestas reales de 2 a 9,5 s con `gemma3:4b`.
-
-## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-Muchas personas usan asistentes de IA, pero no siempre pueden escribir en ellos lo que quieren: preguntas internas, datos de clientes, apuntes de clase. Enviar todo eso a un servicio externo no siempre es buena idea.
-
-Para probar otra opción, hice un chat de aula en el que las preguntas las contesta una IA que funciona en un ordenador de la propia red. Se entra con un nombre y una clave, se escribe y la respuesta llega indicando qué IA contestó y cuánto tardó. Si hay varias IAs conectadas, la página muestra cuántas hay.
-
-Por dentro, un servidor WebSocket mantiene las conexiones abiertas y reparte cada pregunta a la IA que menos trabajo tiene. Cada IA es un programa aparte que habla con Ollama, así que se pueden añadir más sin tocar el servidor. Las claves se comparan de forma segura, y hay límites de tamaño y de ritmo para que nadie sature el sistema.
-
-Lo comprobé con quince pruebas: claves incorrectas, preguntas vacías o demasiado largas, y el caso en que una IA se cae con una pregunta pendiente, donde el usuario recibe un aviso. Con dos IAs, ocho preguntas de un segundo se contestaron en cuatro segundos en lugar de unos ocho. Con el modelo real de Ollama, las respuestas tardaron entre dos y diez segundos.
-
-Reconozco límites: la conexión no va cifrada y no hay historial ni cuentas, solo una clave compartida. Lo siguiente sería cifrar la conexión y dar cuenta a cada usuario. [Cierra con tu agradecimiento.]

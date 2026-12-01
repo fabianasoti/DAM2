@@ -28,3 +28,8 @@ Al final: ¿qué te ha costado más? ¿Qué cambiarías?
 | Problema observado | Cambio |
 |---|---|
 | | |
+
+## Prueba informal realizada
+- **Quién:** yo y mi novio, en el ordenador. No anotamos tiempos ni tropiezos, así que la tabla de arriba queda sin rellenar.
+- **Necesidad de partida:** muchos lectores de EPUB son de pago, y los gratuitos no siempre dejan personalizar tanto. Quería uno cómodo para leer en el ordenador.
+- **Lo que notamos:** intuitivo y fácil de usar; cumple lo que queríamos, que fuera personalizable y gratis. Los dos solemos leer en tabletas de libros electrónicos.

@@ -49,34 +49,10 @@ Desde `proyecto/`: `php -S localhost:8000` → `http://localhost:8000/001-login.
 ## 8. Limitaciones y mejora
 El arrastre no funciona con el dedo en pantallas táctiles; solo llega a los 14 días visibles y no alarga estancias; no hay pagos ni tarifas por canal. Mejora: estirar la barra para alargar la estancia.
 
-## 9. Chuleta de defensa
-1. **¿Cómo evitas dos reservas en la misma habitación?** Validación en PHP dentro de una transacción y disparador en la base de datos.
-2. **¿Qué pasa al soltar una reserva en otra fila?** Se simula el cambio, se enseña el precio y solo se guarda si se confirma.
-3. **¿Y si el huésped ya está dentro?** La habitación nueva debe estar disponible; la antigua queda sucia con parte de limpieza.
-4. **¿Quién decide el precio?** Recepción: ve los dos importes y elige mantener o recalcular.
-
-## 10. Glosario
+## 9. Glosario
 - **Solape:** dos estancias que comparten alguna noche.
 - **Transacción:** cambios que se guardan todos o ninguno.
 - **Disparador:** regla que ejecuta sola la base de datos.
 - **Drag and drop:** arrastrar y soltar.
 - **Simulación:** calcular el resultado sin guardarlo.
 - **Check-in / check-out:** entrada y salida del huésped.
-
-## 11. Piezas para el post
-- **Intro:** reservar dos veces; un huésped que pide cambiar de habitación (hipótesis).
-- **Para qué sirve:** disponibilidad con precio; arrastrar para cambiar habitación o fechas; elegir tarifa antes de confirmar; limpieza automática.
-- **Técnica:** transacción y disparador; simular y confirmar; una sola función de reglas.
-- **Verificación:** 12 reservas a la vez, 1 aceptada; dos cambios a la vez, 1; índice de 36 a 0,54 ms.
-- **Cierre:** no alarga estancias arrastrando; pantallas táctiles.
-
-## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-En un hotel pequeño, reservar dos veces la misma habitación se descubre con el huésped en la puerta. Y cuando alguien pide cambiar de habitación, rehacer la reserva a mano es una fuente de errores.
-
-En mi ERP hotelero, recepción ve solo las habitaciones libres con el precio de cada noche según la temporada. Para cambiar de habitación o de fechas basta arrastrar la reserva en el calendario: la pantalla enseña las dos tarifas, mantener o recalcular, y recepción elige antes de confirmar.
-
-Antes de guardar, el servidor comprueba capacidad, fechas y estado dentro de una transacción, y la base de datos tiene un disparador que impide dos reservas que se pisen. Si el huésped ya está dentro, la habitación que deja queda marcada para limpiar.
-
-En las pruebas, de doce reservas simultáneas de la misma habitación se aceptó una, y de dos cambios a la vez a una misma habitación, solo uno.
-
-Todavía no se puede alargar una estancia arrastrando ni usar el arrastre con el dedo. Serían las siguientes mejoras. ¡Gracias por leer!

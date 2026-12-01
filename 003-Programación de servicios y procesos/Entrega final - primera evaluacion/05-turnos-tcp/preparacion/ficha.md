@@ -1,11 +1,5 @@
 # Ficha: Sistema de turnos (TCP multihilo)
 
-## Problema y para quién (hipótesis, tú confirmas)
-- Problema: en una sala de espera sin sistema de turnos se pierden papeletas, hay colas desordenadas y la gente no sabe cuándo le toca.
-- Quién lo sufre (hipótesis): clínicas, ayuntamientos, talleres o centros de estudios pequeños.
-- Aplicación real: sistemas de turnos de oficinas y servicios de atención.
-- **Confirma tú:** este escenario u otro.
-
 ## Decisiones técnicas y alternativas descartadas
 | Decisión | Alternativa descartada | Por qué |
 |---|---|---|
@@ -39,14 +33,3 @@ Sin contraseña de mostrador; sin cifrado; sin persistencia; un hilo por cliente
 
 ## Siguiente mejora
 Contraseña para mostradores, guardar la cola en archivo y pantalla web.
-
-## Evidencia por competencia
-| Competencia | Evidencia | ¿Hay? |
-|---|---|---|
-| 1 Arquitectura | Servidor y clientes, hilo por cliente, alternativas y costes | Sí |
-| 2 Orquestación de IA | La aplicación no usa IA; solo cómo la desarrollaste | **No** (salvo que lo cuentes de tu proceso) |
-| 3 Seguridad y verificación | Validación, límites, 21 pruebas; falta autenticación y cifrado | Sí (con límite) |
-| 4 Ingeniería de datos | Cola en memoria; sin datos persistentes | **No** |
-| 5 Infraestructura | Solo Python; puertos; no probado en red real | Parcial |
-| 6 Lógica de negocio | Turnos en salas de espera | Sí (hipótesis) |
-| 7 Comunicación | Vídeo y texto | Sí |

@@ -1,11 +1,5 @@
 # Ficha: Hormiguero (workers)
 
-## Problema y para quién (hipótesis, tú confirmas)
-- Problema: una página web se congela cuando hace cálculos largos, porque el navegador solo tiene un hilo para calcular y dibujar.
-- Quién lo sufre (hipótesis): quien usa editores de fotos online, mapas o paneles con muchos datos; y quien aprende programación y no ve por qué se cuelga.
-- Aplicación real: cualquier web con cálculo pesado (procesar imágenes, simulaciones, análisis de datos grandes) que quiera seguir respondiendo.
-- **Confirma tú:** si esta es la necesidad que quieres presentar, o la cambias.
-
 ## Decisiones técnicas y alternativas descartadas
 | Decisión | Alternativa descartada | Por qué |
 |---|---|---|
@@ -57,14 +51,3 @@ Ninguno detectado en las pruebas. Precaución de diseño (no fue un fallo observ
 
 ## Siguiente mejora
 Memoria compartida para evitar copias, o dibujar en un worker (conceptos no vistos en clase).
-
-## Evidencia por competencia
-| Competencia | Evidencia | ¿Hay? |
-|---|---|---|
-| 1 Arquitectura | Principal frente a workers, código compartido, alternativas y costes | Sí |
-| 2 Orquestación de IA | Depende de cómo lo cuentes tú: se construyó con asistente y se verificó con mediciones y pruebas | A decidir por ti |
-| 3 Seguridad y verificación | `limitar()`, pruebas de humo, mediciones | Parcial (sin permisos ni contraseñas) |
-| 4 Ingeniería de datos | No hay datos persistentes | **No** |
-| 5 Infraestructura | Se ejecuta en navegador con servidor web, sin dependencias | Parcial |
-| 6 Lógica de negocio | Problema y uso real de los workers | Sí (hipótesis) |
-| 7 Comunicación | Vídeo y texto | Sí |
