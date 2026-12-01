@@ -45,14 +45,7 @@ Entrar como recepción → Recepción → Tablero. Datos: 50 habitaciones (24 oc
 ## 8. Limitaciones y mejora
 El arrastre no funciona con el dedo; el calendario no avanza ni retrocede; con muchas habitaciones habría que paginar. Mejora: navegar por semanas.
 
-## 9. Chuleta de defensa
-1. **¿Cómo dibujas el calendario?** Una tabla con una fila por habitación; cada reserva es una celda con `colspan` igual a sus noches dentro del rango.
-2. **¿Por qué no usas una librería?** Para controlar el resultado y no depender de terceros; el coste es más código propio.
-3. **¿Qué ve limpieza?** El estado de las habitaciones sin nombres de huéspedes ni calendario; el servidor ni siquiera los envía.
-4. **¿Cómo se eligieron los colores?** De los tokens de tu manual de identidad: cada estado tiene un color de significado fijo.
-5. **¿Qué pasa si alguien pulsa una habitación?** Se abre un panel con su información y acciones según el rol.
-
-## 10. Glosario
+## 9. Glosario
 - **Tablero (rack) de recepción:** vista general del estado del hotel.
 - **colspan:** atributo de celda de tabla que ocupa varias columnas.
 - **Token de diseño:** variable con un color o medida con significado.
@@ -61,21 +54,3 @@ El arrastre no funciona con el dedo; el calendario no avanza ni retrocede; con m
 - **Parte de trabajo:** aviso de limpieza o avería.
 - **Atenuar:** bajar la opacidad de lo que no interesa.
 - **Datos mínimos:** enviar a cada rol solo lo que necesita.
-
-## 11. Piezas para el post
-- **Intro:** recepción necesita ver el hotel entero sin abrir cinco pantallas (hipótesis).
-- **Para qué sirve:** plano por colores, llegadas y salidas de hoy con un clic, calendario de 14 días, reserva pulsando una celda.
-- **Técnica:** sin librerías; calendario con `colspan`; una sola petición; datos por rol filtrados en el servidor.
-- **Verificación:** 50 filas × 14 columnas exactas; limpieza no recibe nombres; 3,3 ms; reservas accesibles desde la habitación.
-- **Cierre:** falta navegar por semanas; el arrastre no va con el dedo.
-
-## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-Cuando llegas a la recepción de un hotel, lo primero que necesitas saber es qué habitaciones están libres, cuáles hay que limpiar y quién llega hoy. Si hay que abrir varias pantallas para saberlo, se pierde tiempo justo cuando hay cola.
-
-Por eso diseñé un tablero de recepción. Muestra las cincuenta habitaciones por plantas, cada una de un color según su estado, con las llegadas y salidas de hoy al lado y botones para hacer el check-in o el check-out. Al pulsar una habitación salen sus reservas, y desde ahí se pueden ver o modificar. Y si un huésped cambia de habitación, se arrastra sobre una libre. Debajo hay un calendario de catorce días donde basta pulsar una celda vacía para empezar una reserva.
-
-Está hecho sin librerías. El calendario es una tabla en la que cada reserva es una sola celda que ocupa tantas columnas como noches tiene, y todo llega en una única petición al servidor. Los colores salen de mi manual de identidad, así que cada estado tiene un color fijo.
-
-Una decisión importante es quién ve qué. El personal de limpieza ve el estado de las habitaciones, pero no los nombres de los huéspedes ni el calendario, y no se esconden en el navegador: el servidor no los envía. Lo comprobé con pruebas y también que cada fila del calendario ocupa exactamente catorce columnas. [Añade si lo has visto en un navegador real.]
-
-Todavía no se puede cambiar de semana en el calendario ni arrastrar con el dedo. Esas serían las siguientes mejoras de un sistema que es un paso hacia mi proyecto final. [Cierra con tu agradecimiento.]

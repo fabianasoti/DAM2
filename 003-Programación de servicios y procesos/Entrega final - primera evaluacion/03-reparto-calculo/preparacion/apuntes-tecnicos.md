@@ -75,14 +75,7 @@ Computación paralela y distribuida (maestro y esclavos); sección crítica y ex
 ## 8. Limitaciones y mejora
 El aviso de "no responde" salta a los 8 s: un ordenador muy lento podría salir en rojo aunque siga trabajando. Un solo servidor; sin contraseña: cualquiera que abra la página puede ser esclavo (vale para un aula controlada); los esclavos no se identifican de verdad. Mejora: base de datos para la cola y autenticación.
 
-## 9. Chuleta de defensa
-1. **¿Qué es `flock`?** Un candado sobre un archivo: solo uno a la vez modifica la cola.
-2. **¿Qué pasa si dos esclavos piden a la vez?** Uno espera al candado; nunca reciben el mismo paquete (probado con 16).
-3. **¿Y si un esclavo se cae?** A los 30 s su paquete se da a otro; si reaparece, su resultado se rechaza.
-4. **¿Cómo sabes que el resultado es correcto?** El maestro compara la suma de los esclavos con la suma directa del archivo.
-5. **¿Por qué 8 esclavos no son 8 veces más rápidos?** El equipo tiene 4 núcleos físicos; 74 s pasó a 31 s (2,4 veces).
-
-## 10. Glosario
+## 9. Glosario
 - **Maestro/esclavo:** uno reparte, los otros trabajan.
 - **Paquete:** trozo del archivo que se calcula de una vez.
 - **Sección crítica:** parte del código que solo uno puede ejecutar a la vez.
@@ -91,21 +84,3 @@ El aviso de "no responde" salta a los 8 s: un ordenador muy lento podría salir 
 - **Tolerancia a fallos:** seguir bien aunque un participante falle.
 - **JSON:** formato de texto para intercambiar datos.
 - **Céntimo entero:** guardar dinero sin decimales.
-
-## 11. Piezas para el post
-- **Intro:** una cadena de tiendas con datos de ventas; analizar todo en un ordenador tarda; repartirlo entre varios.
-- **Para qué sirve:** ingresos por tienda y producto más vendido; escena en directo con mesas y fichas; ejemplo de los exámenes; varios equipos de un aula; comprobación del total.
-- **Técnica:** maestro/esclavo por HTTP y JSON; `flock`; paquete perdido a los 30 s; céntimos enteros.
-- **Verificación:** 16 esclavos, 480 paquetes, 0 repetidos; paquete perdido recuperado a los 31 s; 74,4 s frente a 30,9 s.
-- **Cierre:** limitaciones (un servidor, sin contraseña); mejora: base de datos.
-
-## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-Imagina una cadena de papelerías con miles de ventas al mes. Saber cuánto ha ingresado cada tienda parece sencillo, pero cuando los datos crecen un solo ordenador tarda y se queda ocupado. La pregunta es si se puede repartir el trabajo.
-
-Eso hice con una aplicación en la que un ordenador hace de maestro y los demás de esclavos. El maestro parte las ventas en paquetes y cada esclavo coge uno, lo calcula y devuelve el resultado. Es como repartir un montón de exámenes entre compañeros: en pantalla se ve cada paquete salir del montón, llegar a la mesa de quien lo corrige y acabar en terminados, mientras crecen los ingresos de cada tienda.
-
-Lo difícil es que dos ordenadores no cojan el mismo paquete. Lo resolví con un candado de archivo: mientras uno reserva un paquete, los demás esperan su turno. Además, si un esclavo se cierra a medias, su paquete vuelve a la cola pasados 30 segundos. Los importes se guardan en céntimos enteros para que las sumas sean exactas.
-
-Lo probé con 16 esclavos a la vez y 480 paquetes: ninguno se repitió y el total coincidió con la suma directa del archivo. Probé también a perder un esclavo y el paquete se recuperó a los 31 segundos. Con 8 esclavos el trabajo pasó de 74 a 31 segundos; no es ocho veces menos porque mi equipo tiene cuatro núcleos.
-
-Es una herramienta pensada para un aula controlada: no tiene contraseñas y usa un solo servidor. Lo siguiente sería una base de datos y una identificación de esclavos. [Cierra con tu agradecimiento.]

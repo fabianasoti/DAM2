@@ -52,14 +52,7 @@ Hilos y workers; programación concurrente y paralela; cola de trabajo y balance
 ## 8. Limitaciones y mejora
 8 workers no dan 8 veces más: el equipo tiene 4 núcleos físicos. Las fotos se procesan enteras (no por trozos). Mejora: dividir cada foto en franjas y usar memoria compartida.
 
-## 9. Chuleta de defensa
-1. **¿Por qué workers?** Para que la página no se congele mientras se filtran las fotos.
-2. **¿Cómo repartes el trabajo?** Una cola: cada worker coge la siguiente foto al terminar la suya.
-3. **¿Cómo sabes que acabaron todos?** `Promise.all` espera a que se cumplan las promesas de todas las fotos.
-4. **¿Por qué no es 8 veces más rápido con 8?** 4 núcleos físicos y coste de mensajes; en C++ salió entre 2,2 y 2,8 veces.
-5. **¿Qué aporta la versión en C++?** Comparar: OpenMP reparte con una línea y el tiempo base es mucho menor.
-
-## 10. Glosario
+## 9. Glosario
 - **Worker:** hilo aparte del navegador.
 - **Cola:** lista de fotos pendientes.
 - **Balanceo dinámico:** quien termina coge más trabajo.
@@ -68,21 +61,3 @@ Hilos y workers; programación concurrente y paralela; cola de trabajo y balance
 - **Mejora y eficiencia:** tiempo con 1 dividido por tiempo con N; y mejora dividida por N.
 - **Transferible:** memoria que se pasa al worker sin copiarla.
 - **Reloj de prueba:** si se para, la página está congelada.
-
-## 11. Piezas para el post
-- **Intro:** procesar muchas fotos congela la página; quien prepara catálogos o álbumes (hipótesis).
-- **Para qué sirve:** elegir fotos, un filtro, barra de progreso, descargar; el reloj no se para.
-- **Técnica:** workers con cola dinámica; `Promise.all`; transferir memoria; versión C++ con OpenMP.
-- **Verificación:** web 11 660 ms frente a 3 461 ms (tu medición); C++ 5768 frente a 2031 ms; 4 núcleos físicos.
-- **Cierre:** no escala sin límite; mejora: dividir fotos en franjas.
-
-## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-Quien prepara un catálogo o un álbum sabe lo que es aplicar el mismo filtro a decenas de fotos: la página se queda congelada y no se sabe si va a acabar. Quise resolver ese bloqueo con una herramienta sencilla que se pueda usar en el navegador.
-
-El procesador de fotos permite elegir un lote, escoger un filtro (grises, sepia, negativo o más brillo) y aplicarlo a todas a la vez. Una barra de progreso muestra cuántas van, hay un reloj que sigue corriendo para demostrar que la página no se bloquea, y al final se pueden descargar las fotos filtradas.
-
-El trabajo se reparte entre varios workers, que son hilos aparte del navegador. Las fotos esperan en una cola y cada worker coge la siguiente cuando termina la suya, de modo que ninguno se queda parado. La página espera a que todas las promesas se cumplan antes de dar el trabajo por acabado. Para comparar, hice la misma tarea en C++ con OpenMP, donde el reparto cabe en una línea.
-
-Lo medí: en el navegador, con 21 fotos y 200 repeticiones, el tiempo bajó de 11 660 ms con un worker a 3 461 ms con ocho. En C++ comprobé que ocho hilos son entre 2,2 y 2,8 veces más rápidos que uno, y que los casos erróneos, como un filtro inexistente, dan un mensaje claro.
-
-No es ocho veces más rápido con ocho workers porque mi equipo tiene cuatro núcleos físicos. Lo siguiente sería dividir cada foto en franjas para aprovechar mejor los núcleos. [Cierra con tu agradecimiento.]

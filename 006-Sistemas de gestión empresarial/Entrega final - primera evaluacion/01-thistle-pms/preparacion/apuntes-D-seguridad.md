@@ -51,14 +51,7 @@ Usuarios de ejemplo (todos con `Thistle2026!`; cámbiala en un uso real): `lucia
 ## 8. Limitaciones y mejora
 No hay HTTPS (hay que ponerlo en producción), ni doble factor, ni recuperación de contraseña, ni caducidad de sesión configurable; el bloqueo por email permite molestar a un usuario; la contraseña de ejemplo es pública. Mejora: HTTPS, doble factor y contraseñas con caducidad.
 
-## 9. Chuleta de defensa
-1. **¿Cómo guardas las contraseñas?** Con `password_hash` (bcrypt); se comprueban con `password_verify`; nunca se devuelven.
-2. **¿Qué pasa tras 5 intentos fallidos?** Se bloquea el acceso del email durante 10 minutos, incluso con la contraseña correcta.
-3. **¿Dónde compruebas los permisos?** En el servidor, en cada API, con `exigir_rol`; el menú solo es comodidad.
-4. **¿Cómo evitas la inyección SQL?** Consultas preparadas y una lista de entidades permitidas.
-5. **¿Qué ve el personal de limpieza?** El estado de las habitaciones y sus partes; sin nombres de huéspedes ni reservas.
-
-## 10. Glosario
+## 9. Glosario
 - **Rol:** conjunto de permisos de un tipo de usuario.
 - **Hash:** huella irreversible de una contraseña.
 - **Sesión:** identificación de un usuario entre peticiones.
@@ -67,21 +60,3 @@ No hay HTTPS (hay que ponerlo en producción), ni doble factor, ni recuperación
 - **Consulta preparada:** consulta con parámetros separados del SQL.
 - **Auditoría:** registro de quién hizo qué.
 - **Fuerza bruta:** probar muchas contraseñas.
-
-## 11. Piezas para el post
-- **Intro:** en un hotel trabajan recepción, limpieza y mantenimiento y no todos deben ver los datos de los huéspedes (hipótesis).
-- **Para qué sirve:** cada rol ve lo que necesita; avisos en habitaciones y zonas con buscador de objetos; las averías bloquean la habitación; la limpieza la libera; queda registro.
-- **Técnica:** `password_hash`; permisos en el servidor; bloqueo por intentos; consultas preparadas; cookie `HttpOnly`/`SameSite`.
-- **Verificación:** 255 comprobaciones; 5 intentos → bloqueo; roles probados; inyección sin efecto; fallos reales corregidos.
-- **Cierre:** falta HTTPS y doble factor.
-
-## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-En un hotel trabaja mucha gente: recepción, limpieza, mantenimiento y dirección. No todos necesitan ver los datos de los huéspedes ni tocar las mismas cosas, y cuando algo falla conviene saber quién hizo qué.
-
-En mi sistema de gestión hotelera cada persona entra con su cuenta y su rol decide lo que ve. Limpieza ve qué habitaciones hay que preparar, pero no los nombres de los huéspedes; mantenimiento ve las averías; recepción gestiona reservas. Cualquiera puede avisar de una avería en una habitación o en una zona común, buscando qué se ha estropeado. Una avería urgente bloquea la habitación para que no se reserve, y cuando se resuelve vuelve a estar disponible.
-
-Lo importante es que los permisos se comprueban en el servidor, no solo en el menú. Las contraseñas se guardan cifradas, tras cinco intentos fallidos se bloquea el acceso, las consultas usan parámetros para evitar la inyección SQL y la cookie de sesión no puede leerse desde JavaScript. Cada acción importante queda en un registro de auditoría.
-
-Lo probé con más de cien pruebas automáticas: sin sesión todo da error, cada rol solo accede a lo suyo, el bloqueo funciona incluso con la contraseña correcta y un nombre con código malicioso se guarda como simple texto. Al probarlo encontré y corregí fallos reales, como que se creaban sesiones para visitantes anónimos.
-
-Faltan cosas antes de usarlo de verdad: cifrar la conexión con HTTPS, el doble factor y la recuperación de contraseña. Es un paso más hacia mi proyecto final. [Cierra con tu agradecimiento.]

@@ -55,14 +55,7 @@ Datos: solo nombres y números de turno, en memoria. Validación: ver fragmento 
 ## 8. Limitaciones y mejora
 Cualquiera puede llamar desde un mostrador (no hay contraseña); sin cifrado; no guarda datos al reiniciar; un hilo por cliente. Mejora: contraseña para mostradores, guardar la cola en archivo y una pantalla web.
 
-## 9. Chuleta de defensa
-1. **¿Por qué un hilo por cliente?** Para atender a todos a la vez sin que uno bloquee a los demás.
-2. **¿Para qué el candado?** Sin él, dos hilos podrían repartir el mismo número; con él, 300 clientes simultáneos obtuvieron 300 turnos distintos.
-3. **¿Qué pasa si un cliente envía basura o algo enorme?** Se rechaza o se corta la conexión; probado.
-4. **¿Y si se cae una pantalla?** Se quita de la lista y el servidor sigue.
-5. **¿Qué mejorarías?** Contraseña de mostrador, persistencia y cifrado.
-
-## 10. Glosario
+## 9. Glosario
 - **Socket:** punto de conexión de red.
 - **TCP:** protocolo que garantiza que los datos llegan completos y en orden.
 - **Hilo:** tarea que corre a la vez que otras.
@@ -71,21 +64,3 @@ Cualquiera puede llamar desde un mostrador (no hay contraseña); sin cifrado; no
 - **Cola (FIFO):** el primero que llega es el primero que sale.
 - **Búfer:** zona donde se acumulan los bytes hasta tener una línea completa.
 - **Protocolo:** reglas para entenderse (aquí, órdenes de texto).
-
-## 11. Piezas para el post
-- **Intro:** esperar sin saber cuándo te toca; papeletas y gritos; una sala con turnos digitales.
-- **Para qué sirve:** pedir turno, llamar desde varios mostradores, pantalla en directo; sin instalar nada más.
-- **Técnica:** TCP con hilo por cliente; candado en el contador; protocolo de texto; validación y límites.
-- **Verificación:** 300 clientes a la vez, 300 turnos distintos; 4 mostradores sin repetir; 21 pruebas; error "1 personas" corregido.
-- **Cierre:** sin contraseña ni persistencia; mejora: ambas más cifrado.
-
-## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-Todos hemos esperado en una sala sin saber cuándo nos tocaba: papeletas que se pierden, nombres que se gritan y gente que se salta la cola. Un sistema de turnos digital resuelve esto, y quise ver cómo se construye por dentro.
-
-Hice uno pequeño: la persona pide su turno, varios mostradores llaman al siguiente y una pantalla muestra en directo a quién se llama y a qué mostrador ir. Funciona en una red local, sin instalar nada más que Python, y la pantalla se actualiza sola.
-
-Técnicamente es un servidor TCP que atiende a cada cliente con un hilo propio. El punto delicado es el contador de turnos: si dos personas piden a la vez, no pueden recibir el mismo número, así que lo protege un candado. Las órdenes son líneas de texto fáciles de probar a mano, y el servidor rechaza nombres raros, órdenes desconocidas y mensajes demasiado largos.
-
-Lo probé con 300 clientes pidiendo turno a la vez: salieron 300 números distintos en 0,14 segundos. También con cuatro mostradores llamando a la vez, sin repetir ningún turno, y con una pantalla que se cae a mitad sin que el servidor se resienta. Al probar el cliente descubrí un error de redacción ("1 personas") y lo corregí.
-
-Tiene límites claros: cualquiera podría llamar desde un mostrador porque no hay contraseña, y si se reinicia el servidor se pierden los turnos. Esas dos mejoras serían lo siguiente, junto con cifrar la conexión. [Cierra con tu agradecimiento.]

@@ -50,14 +50,7 @@ Entrar como admin o recepción → Informes → Dashboard o Exportar datos. Cron
 ## 8. Limitaciones y mejora
 Los ingresos se reparten por igual entre noches (no por la tarifa real de cada noche); no hay filtros por fechas ni comparación con el año anterior; la consulta mensual tarda unos 70 ms con 5000 reservas y crecería con más datos. Mejora: tabla resumen precalculada y comparación interanual.
 
-## 9. Chuleta de defensa
-1. **¿Qué es el RevPAR?** Ingresos divididos entre las noches disponibles; equivale a ocupación por ADR.
-2. **¿Cómo sabes que las cifras son correctas?** Se compararon los 12 meses con un cálculo independiente en Python, noche a noche.
-3. **¿Por qué calculas en SQL?** Para no llevar todos los datos al navegador; la base de datos agrega mejor.
-4. **¿Cómo sacas los datos del sistema?** CSV/JSON desde la aplicación y una exportación programada con registro y retención.
-5. **¿Qué protección tiene la exportación?** Nunca exporta contraseñas y protege las celdas que Excel podría tomar como fórmulas.
-
-## 10. Glosario
+## 9. Glosario
 - **KPI:** indicador clave de gestión.
 - **ADR:** precio medio por noche vendida.
 - **RevPAR:** ingresos por habitación disponible.
@@ -66,22 +59,3 @@ Los ingresos se reparten por igual entre noches (no por la tarifa real de cada n
 - **Extracción de datos:** sacar información del sistema a otros formatos.
 - **Cron:** programador de tareas de Linux.
 - **Retención:** cuánto tiempo se guardan las copias.
-
-## 11. Piezas para el post
-- **Intro:** la dirección de un hotel quiere saber cómo va el negocio sin montar hojas de cálculo (hipótesis).
-- **Para qué sirve:** ocupación, ADR y RevPAR por mes; ingresos por canal; próximas dos semanas; exportar datos.
-- **Facturación:** factura automática al check-out, que no se puede cambiar; informes para imprimir.
-- **Técnica:** SQL con CTE recursivas; gráficas SVG propias; exportación programada sin contraseñas.
-- **Verificación:** 12 meses contrastados con un cálculo independiente; 70 ms; RevPAR = ocupación × ADR.
-- **Cierre:** ingresos repartidos por igual entre noches; mejora: comparación interanual.
-
-## 12. EJEMPLO PARA ADAPTAR (post de 5 párrafos)
-Quien dirige un hotel necesita responder preguntas muy concretas: cuánta gente ocupó las habitaciones el mes pasado, cuánto se cobró de media por noche y qué canal trae más ingresos. Si la respuesta está repartida en hojas de cálculo, cada pregunta es un rato de trabajo.
-
-Hice un panel de indicadores para un sistema de gestión hotelera. Muestra la ocupación, el precio medio por noche y los ingresos por habitación disponible de los últimos doce meses, los ingresos por canal de venta y cuántas habitaciones habrá ocupadas durante las dos próximas semanas. Bajo cada gráfica aparece la fórmula, para saber de dónde sale cada cifra.
-
-Todo se calcula con consultas SQL sobre las reservas reales: una consulta recursiva genera los meses y reparte el importe de cada reserva entre sus noches. Las gráficas están dibujadas a mano en SVG, sin librerías. Además, los datos se pueden exportar a CSV o JSON, nunca con las contraseñas, y una tarea programada hace una copia completa a diario con su registro.
-
-Para fiarme de las cifras, comparé los doce meses con otro cálculo hecho aparte, noche a noche, y coincidían. También comprobé que el RevPAR es igual a la ocupación por el precio medio, y que el panel responde en unos setenta milisegundos con casi cinco mil reservas.
-
-Los ingresos se reparten por igual entre las noches de una estancia y aún no se puede comparar con el año anterior. Es una versión inicial de un sistema que pienso ampliar. [Cierra con tu agradecimiento.]
