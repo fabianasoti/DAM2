@@ -3,7 +3,7 @@ import mysql.connector
 # PASO 2: Conéctate desde Python
 conexion = mysql.connector.connect(
 	host="localhost",
-	user="root",
+	user="fabiana",
 	password="1234",
 	database="taquilla"
 )
