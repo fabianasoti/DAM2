@@ -39,7 +39,6 @@ const SIN_AREA = { es: "Sin área", en: "No area" };
 const nombreArea = (estado, id) => estado.materias.find((m) => m.id === id)?.nombre || "—";
 
 /** Lunes de la semana de un día, como "AAAA-MM-DD". */
-
 export function lunesDe(dia) {
   const retraso = (desdeClave(dia).getDay() + 6) % 7;
   return sumarDias(dia, -retraso);
@@ -66,7 +65,9 @@ export const ACTIVIDAD = {
   ],
   agrupar: { campo: "area", titulo: { es: "Área", en: "Area" } },
   orden: { campo: "dia" },
-  grafico: { tipo: "barras", por: "grupo", valor: "minutos", titulo: { es: "Minutos de concentración por área", en: "Focus minutes by area" } }
+  grafico: { tipo: "barras", por: "grupo", valor: "minutos", titulo: { es: "Minutos de concentración por área", en: "Focus minutes by area" },
+    // Con una sola área, el desglose útil es el tiempo por día.
+    alternativa: { por: "dia", titulo: { es: "Minutos de concentración por día", en: "Focus minutes per day" } } }
 };
 
 const ESTADOS = { pendiente: { es: "Por hacer", en: "To do" }, curso: { es: "En curso", en: "In progress" }, hecho: { es: "Hecho", en: "Done" } };
@@ -98,7 +99,9 @@ export const TAREAS = {
   ],
   agrupar: { campo: "estado", titulo: { es: "Estado", en: "Status" }, orden: ["pendiente", "curso", "hecho"], valores: ESTADOS },
   orden: { campo: "limite" },
-  grafico: { tipo: "sectores", por: "grupo", valor: "cuenta", titulo: { es: "Tareas por estado", en: "Tasks by status" } }
+  grafico: { tipo: "sectores", por: "grupo", valor: "cuenta", titulo: { es: "Tareas por estado", en: "Tasks by status" },
+    // Con un solo estado, un anillo entero no cuenta nada: se muestra cómo van de plazo.
+    alternativa: { tipo: "barras", por: "plazo", titulo: { es: "Tareas por plazo", en: "Tasks by deadline" } } }
 };
 
 export const DIARIO = {
@@ -134,7 +137,6 @@ export const COMPLETO = {
   informes: [ACTIVIDAD, TAREAS, DIARIO]
 };
 
-export const INFORMES = [ACTIVIDAD, TAREAS, DIARIO];
 </code></pre>
         </article>
     </section>
@@ -145,7 +147,7 @@ export const INFORMES = [ACTIVIDAD, TAREAS, DIARIO];
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Anillo.html">Anillo</a></li><li><a href="ComponenteBase.html">ComponenteBase</a></li><li><a href="Insignia.html">Insignia</a></li><li><a href="Kanban.html">Kanban</a></li><li><a href="Racha.html">Racha</a></li><li><a href="Temporizador.html">Temporizador</a></li></ul><h3>Global</h3><ul><li><a href="global.html#$">$</a></li><li><a href="global.html#COMPLETO">COMPLETO</a></li><li><a href="global.html#IDIOMAS">IDIOMAS</a></li><li><a href="global.html#METODOS">METODOS</a></li><li><a href="global.html#PALETA">PALETA</a></li><li><a href="global.html#PLUGIN_VALORES">PLUGIN_VALORES</a></li><li><a href="global.html#TUTORIALES">TUTORIALES</a></li><li><a href="global.html#arrastre">arrastre</a></li><li><a href="global.html#claveDia">claveDia</a></li><li><a href="global.html#coincideTarea">coincideTarea</a></li><li><a href="global.html#confirmar">confirmar</a></li><li><a href="global.html#construirCombinado">construirCombinado</a></li><li><a href="global.html#construirInforme">construirInforme</a></li><li><a href="global.html#crearGrafico">crearGrafico</a></li><li><a href="global.html#definicionPdf">definicionPdf</a></li><li><a href="global.html#descargar">descargar</a></li><li><a href="global.html#describirGrafico">describirGrafico</a></li><li><a href="global.html#dibujarFiltros">dibujarFiltros</a></li><li><a href="global.html#dibujarInforme">dibujarInforme</a></li><li><a href="global.html#etiquetaValor">etiquetaValor</a></li><li><a href="global.html#exportarCsv">exportarCsv</a></li><li><a href="global.html#exportarExcel">exportarExcel</a></li><li><a href="global.html#exportarHtml">exportarHtml</a></li><li><a href="global.html#fechaCercana">fechaCercana</a></li><li><a href="global.html#filasTabla">filasTabla</a></li><li><a href="global.html#formatearFecha">formatearFecha</a></li><li><a href="global.html#formatearMinutos">formatearMinutos</a></li><li><a href="global.html#formatearValor">formatearValor</a></li><li><a href="global.html#generarPdf">generarPdf</a></li><li><a href="global.html#graficoAImagen">graficoAImagen</a></li><li><a href="global.html#iniciarAyuda">iniciarAyuda</a></li><li><a href="global.html#iniciarInformes">iniciarInformes</a></li><li><a href="global.html#iniciarPizarra">iniciarPizarra</a></li><li><a href="global.html#iniciarTutorial">iniciarTutorial</a></li><li><a href="global.html#lunesDe">lunesDe</a></li><li><a href="global.html#nombreArchivo">nombreArchivo</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#opcionesFiltro">opcionesFiltro</a></li><li><a href="global.html#rachaActual">rachaActual</a></li><li><a href="global.html#rachaPlazos">rachaPlazos</a></li><li><a href="global.html#reducirImagen">reducirImagen</a></li><li><a href="global.html#revisarLogros">revisarLogros</a></li><li><a href="global.html#revisarPizarra">revisarPizarra</a></li><li><a href="global.html#revisarPlazos">revisarPlazos</a></li><li><a href="global.html#siguienteNombre">siguienteNombre</a></li><li><a href="global.html#simplificar">simplificar</a></li><li><a href="global.html#t">t</a></li><li><a href="global.html#tablaNueva">tablaNueva</a></li><li><a href="global.html#tablaPlana">tablaPlana</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#tiempoPorTarea">tiempoPorTarea</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Anillo.html">Anillo</a></li><li><a href="ComponenteBase.html">ComponenteBase</a></li><li><a href="Insignia.html">Insignia</a></li><li><a href="Kanban.html">Kanban</a></li><li><a href="Racha.html">Racha</a></li><li><a href="Temporizador.html">Temporizador</a></li></ul><h3>Global</h3><ul><li><a href="global.html#$">$</a></li><li><a href="global.html#COMPLETO">COMPLETO</a></li><li><a href="global.html#IDIOMAS">IDIOMAS</a></li><li><a href="global.html#METODOS">METODOS</a></li><li><a href="global.html#PLUGIN_VALORES">PLUGIN_VALORES</a></li><li><a href="global.html#TUTORIALES">TUTORIALES</a></li><li><a href="global.html#arrastre">arrastre</a></li><li><a href="global.html#claveDia">claveDia</a></li><li><a href="global.html#coincideTarea">coincideTarea</a></li><li><a href="global.html#confirmar">confirmar</a></li><li><a href="global.html#construirCombinado">construirCombinado</a></li><li><a href="global.html#construirInforme">construirInforme</a></li><li><a href="global.html#crearGrafico">crearGrafico</a></li><li><a href="global.html#datosGrafico">datosGrafico</a></li><li><a href="global.html#definicionPdf">definicionPdf</a></li><li><a href="global.html#descargar">descargar</a></li><li><a href="global.html#describirGrafico">describirGrafico</a></li><li><a href="global.html#dibujarFiltros">dibujarFiltros</a></li><li><a href="global.html#dibujarInforme">dibujarInforme</a></li><li><a href="global.html#etiquetaValor">etiquetaValor</a></li><li><a href="global.html#exportarCsv">exportarCsv</a></li><li><a href="global.html#exportarExcel">exportarExcel</a></li><li><a href="global.html#exportarHtml">exportarHtml</a></li><li><a href="global.html#fechaCercana">fechaCercana</a></li><li><a href="global.html#filasTabla">filasTabla</a></li><li><a href="global.html#formatearFecha">formatearFecha</a></li><li><a href="global.html#formatearMinutos">formatearMinutos</a></li><li><a href="global.html#formatearValor">formatearValor</a></li><li><a href="global.html#generarPdf">generarPdf</a></li><li><a href="global.html#graficoAImagen">graficoAImagen</a></li><li><a href="global.html#iniciarAyuda">iniciarAyuda</a></li><li><a href="global.html#iniciarInformes">iniciarInformes</a></li><li><a href="global.html#iniciarPizarra">iniciarPizarra</a></li><li><a href="global.html#iniciarTutorial">iniciarTutorial</a></li><li><a href="global.html#lunesDe">lunesDe</a></li><li><a href="global.html#nombreArchivo">nombreArchivo</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#opcionesFiltro">opcionesFiltro</a></li><li><a href="global.html#puntosGrafico">puntosGrafico</a></li><li><a href="global.html#rachaActual">rachaActual</a></li><li><a href="global.html#rachaPlazos">rachaPlazos</a></li><li><a href="global.html#reducirImagen">reducirImagen</a></li><li><a href="global.html#revisarLogros">revisarLogros</a></li><li><a href="global.html#revisarPizarra">revisarPizarra</a></li><li><a href="global.html#revisarPlazos">revisarPlazos</a></li><li><a href="global.html#siguienteNombre">siguienteNombre</a></li><li><a href="global.html#simplificar">simplificar</a></li><li><a href="global.html#t">t</a></li><li><a href="global.html#tablaNueva">tablaNueva</a></li><li><a href="global.html#tablaPlana">tablaPlana</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#tiempoPorTarea">tiempoPorTarea</a></li></ul>
 </nav>
 
 <br class="clear">

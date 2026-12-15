@@ -63,7 +63,7 @@ npm run comprobar   # ¿documentación y aplicación dicen lo mismo?
 ```
 
 ## Pruebas
-- `pruebas.html`: 59 pruebas unitarias en el navegador.
+- `pruebas.html`: 63 pruebas unitarias en el navegador.
 - `npm run comprobar`: 348 comprobaciones de la documentación (pantallas y campos con ayuda, tutoriales que apuntan a elementos reales, diccionario de datos completo, páginas con idioma y texto alternativo, contraste).
 - `preparacion/004-e2e-ayuda.html`: recorre la ayuda como una persona (botón, F1, campos, tutoriales y enlaces).
 

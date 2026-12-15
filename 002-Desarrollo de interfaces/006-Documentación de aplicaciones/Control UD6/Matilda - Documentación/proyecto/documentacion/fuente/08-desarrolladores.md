@@ -13,6 +13,10 @@ descripcion: Arquitectura, herramientas de documentación y cómo mantener Matil
 | Publicación | **GitHub Actions** + **GitHub Pages** | La ayuda se regenera y se publica al subir cambios (ver más abajo). |
 | API con OpenAPI | No aplica | Matilda no tiene API: todo ocurre en el navegador. |
 
+## Aspecto
+
+Colores, letras, bordes y sombras salen de un solo archivo, `css/001-tokens.css`. La paleta es botánica (crema, bosque, salvia, lavanda y rosa empolvado) con Instrument Serif para los títulos y DM Sans para el texto. Para cambiar un color o una letra, se cambia ahí. La ayuda navegable usa la misma paleta en `documentacion/plantilla/estilo.css`.
+
 ## Estructura del proyecto
 
 | Carpeta | Contenido |

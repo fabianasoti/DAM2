@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; frame-src blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
   <title>Matilda · Kit de concentración</title>
-  <link rel="icon" href="img/001-favicon.svg">
+  <link rel="icon" href="img/002-matilda.svg">
   <link rel="stylesheet" href="css/001-tokens.css">
   <link rel="stylesheet" href="css/002-estilo.css">
   <link rel="stylesheet" href="css/003-informes.css">
@@ -13,11 +13,29 @@
   <script src="lib/vfs_fonts.js"></script>
   <script src="lib/chart.umd.min.js"></script>
   <script src="lib/xlsx.full.min.js"></script>
+  <script src="js/000-servidor.js"></script>
   <script type="module" src="js/005-principal.js"></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- La flor de Matilda: pétalos con el relleno desplazado y un contorno fino, como una lámina impresa a dos tintas -->
+      <g id="florL"><g transform="translate(3 3)" fill="#AFACD5"><ellipse id="petalo" cx="0" cy="-22" rx="12" ry="22"/><use href="#petalo" transform="rotate(60)"/><use href="#petalo" transform="rotate(120)"/><use href="#petalo" transform="rotate(180)"/><use href="#petalo" transform="rotate(240)"/><use href="#petalo" transform="rotate(300)"/></g>
+        <g fill="none" stroke="#434D36" stroke-width="2.2" stroke-linejoin="round"><use href="#petalo"/><use href="#petalo" transform="rotate(60)"/><use href="#petalo" transform="rotate(120)"/><use href="#petalo" transform="rotate(180)"/><use href="#petalo" transform="rotate(240)"/><use href="#petalo" transform="rotate(300)"/></g>
+        <circle r="7" fill="#C4CD99" stroke="#434D36" stroke-width="2.2"/></g>
+      <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+      <symbol id="i-tareas" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+      <symbol id="i-libro" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></symbol>
+      <symbol id="i-informe" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
+    </defs>
+  </svg>
   <section id="bienvenida" class="bienvenida tarjeta">
-    <img src="img/001-favicon.svg" alt="">
+    <svg class="logo logo-grande" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="#F4F4EC"/><circle cx="100" cy="100" r="90" fill="none" stroke="#434D36" stroke-width="3"/>
+          <circle cx="100" cy="100" r="58" fill="#C4CD99"/><use href="#florL" transform="translate(100 98) scale(1.5)"/>
+          <path d="M58 156q42 26 84 0" fill="none" stroke="#434D36" stroke-width="3" stroke-linecap="round"/>
+        </svg>
     <h1>Matilda</h1>
     <p>Un rincón tranquilo para tus proyectos, estudios y todo lo que quieras sacar adelante.</p>
     <form id="formEntrar">
@@ -29,15 +47,25 @@
 
   <div id="aplicacion" hidden>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
-    <header class="cabecera">
-      <button type="button" id="inicioApp" class="marca" title="Ir al inicio" aria-label="Matilda, ir al inicio"><img src="img/001-favicon.svg" alt=""> Matilda</button>
+    <aside class="rail">
+      <button type="button" id="inicioApp" class="marca" title="Ir al inicio" aria-label="Matilda, ir al inicio">
+        <svg class="logo" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="#F4F4EC"/><circle cx="100" cy="100" r="90" fill="none" stroke="#434D36" stroke-width="3"/>
+          <circle cx="100" cy="100" r="58" fill="#C4CD99"/><use href="#florL" transform="translate(100 98) scale(1.5)"/>
+          <path d="M58 156q42 26 84 0" fill="none" stroke="#434D36" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </button>
       <nav class="pestanas" aria-label="Secciones">
-        <button type="button" data-ir="hoy">Hoy</button>
-        <button type="button" data-ir="tareas" data-grupo="tareas agenda">Planes</button>
-        <button type="button" data-ir="temporizador">Enfoque</button>
-        <button type="button" data-ir="apuntes">Biblioteca</button>
-        <button type="button" data-ir="informes">Informes</button>
+        <button type="button" data-ir="hoy"><svg aria-hidden="true" focusable="false"><use href="#i-casa"/></svg><span>Hoy</span></button>
+        <button type="button" data-ir="tareas" data-grupo="tareas agenda"><svg aria-hidden="true" focusable="false"><use href="#i-tareas"/></svg><span>Planes</span></button>
+        <button type="button" data-ir="temporizador"><svg aria-hidden="true" focusable="false"><use href="#i-reloj"/></svg><span>Enfoque</span></button>
+        <button type="button" data-ir="apuntes"><svg aria-hidden="true" focusable="false"><use href="#i-libro"/></svg><span>Biblioteca</span></button>
+        <button type="button" data-ir="informes"><svg aria-hidden="true" focusable="false"><use href="#i-informe"/></svg><span>Informes</span></button>
       </nav>
+    </aside>
+
+    <div class="cuerpo">
+    <header class="cabecera">
       <div class="acciones">
         <button type="button" id="miniReloj" class="mini" hidden></button>
         <div id="rapido" class="desplegable">
@@ -108,7 +136,7 @@
               <h2>Tu meta de hoy</h2>
               <div class="fila centrado">
                 <mt-anillo id="anilloTareas" etiqueta="Tareas"></mt-anillo>
-                <mt-anillo id="anilloEstudio" etiqueta="Concentración" unidad="min" color="#40654A"></mt-anillo>
+                <mt-anillo id="anilloEstudio" etiqueta="Concentración" unidad="min" color="#8E8AC0"></mt-anillo>
               </div>
             </article>
             <article class="tarjeta pieza" data-pieza="proximas">
@@ -267,11 +295,10 @@
               <div class="controles">
                 <label>Tu nombre <input name="nombre" maxlength="30"></label>
                 <fieldset class="muestras"><legend>Color</legend>
-                  <label style="--muestra:#C73871"><input type="radio" name="paleta" value="foxglove"><span>Dedalera</span></label>
-                  <label style="--muestra:#40654A"><input type="radio" name="paleta" value="bosque"><span>Bosque</span></label>
-                  <label style="--muestra:#1F6F8B"><input type="radio" name="paleta" value="mar"><span>Mar</span></label>
-                  <label style="--muestra:#A8471C"><input type="radio" name="paleta" value="atardecer"><span>Atardecer</span></label>
-                  <label style="--muestra:#6D4A9C"><input type="radio" name="paleta" value="uva"><span>Uva</span></label>
+                  <label style="--muestra:#434D36"><input type="radio" name="paleta" value="bosque"><span>Bosque</span></label>
+                  <label style="--muestra:#8E8AC0"><input type="radio" name="paleta" value="lavanda"><span>Lavanda</span></label>
+                  <label style="--muestra:#C99A94"><input type="radio" name="paleta" value="rosa"><span>Rosa</span></label>
+                  <label style="--muestra:#9BA866"><input type="radio" name="paleta" value="salvia"><span>Salvia</span></label>
                 </fieldset>
                 <label class="interruptor">Modo oscuro <input type="checkbox" role="switch" name="oscuro"></label>
                 <label>Tamaño de letra: <output id="valorLetra"></output><input type="range" name="letra" min="14" max="22" step="1"></label>
@@ -314,8 +341,9 @@
         </div>
       </section>
     </main>
+    </div>
 
   </div>
-  <div id="avisos" role="status" aria-live="polite"></div>
+    <div id="avisos" role="status" aria-live="polite"></div>
 </body>
 </html>

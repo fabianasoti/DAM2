@@ -37,6 +37,7 @@ Cada informe se ve en pantalla y se puede **imprimir** y exportar a **PDF**, **E
 - Exportación a PDF, Excel, CSV y HTML.
 - Español e inglés (títulos, columnas, métodos, fechas y números).
 - Aviso claro cuando el filtro no devuelve datos, y botones de salida desactivados.
+- Gráficos que **se adaptan a los datos**: con una sola categoría (por ejemplo, un solo estado de tarea) cambian a otro desglose en lugar de mostrar un anillo entero.
 - Gráfico con texto alternativo y tablas con encabezados accesibles.
 
 ## Por qué estas herramientas
@@ -48,6 +49,9 @@ Cada informe se ve en pantalla y se puede **imprimir** y exportar a **PDF**, **E
 
 ## Aportación sobre mi trabajo anterior
 El generador parte de la idea del módulo de informes de Thistle (parte diario, resumen mensual y factura, que solo se imprimían con el diálogo del navegador). Aquí es un componente genérico (`informes/`, empaquetado en `paquete/`) que sirve para cualquier lista de datos, añade grupos, gráficos, filtros, idiomas y exportación, y se puede reutilizar en otras aplicaciones.
+
+## Aspecto
+Botánica editorial: crema, bosque, salvia, lavanda y rosa empolvado; Instrument Serif para los títulos y DM Sans para el texto; menú lateral y bordes discretos; sin dibujos de fondo, para que cada persona decore su mesa a su gusto. Todo sale de `css/001-tokens.css`, así que se cambia en un solo sitio.
 
 ## Pruebas
 - `pruebas.html`: pruebas unitarias en el navegador (componentes de Matilda y generador de informes).

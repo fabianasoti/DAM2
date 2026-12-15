@@ -1,0 +1,8 @@
+{
+  "nombre": "harry-potter-ft",
+  "gguf": "harry-potter-ft.gguf",
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "perfil": "equilibrado",
+  "cuantizacion": "Q4_K_M",
+  "fecha": "2026-12-15T22:12:16"
+}

@@ -51,7 +51,7 @@ Las fechas son texto con la forma `AAAA-MM-DD`, en la hora del equipo.
 
 | Campo | Tipo | Valores | Descripción |
 |---|---|---|---|
-| `paleta` | texto | `foxglove`, `bosque`, `mar`, `atardecer`, `uva` | Color de la aplicación. |
+| `paleta` | texto | `bosque`, `lavanda`, `rosa`, `salvia` | Color de la aplicación. Si llega otro valor (de una versión anterior), se usa `bosque`. |
 | `oscuro` | verdadero/falso | | Modo oscuro. |
 | `letra` | número | 14 a 22 | Tamaño de letra en píxeles. |
 | `metaTareas` | número | 1 a 20 | Tareas que quieres terminar al día. |
@@ -88,7 +88,7 @@ Cada clave es el `id` de una tarea terminada que tenía fecha límite; el valor 
 |---|---|---|
 | **`id`** | texto | Identificador. El área inicial es `general`; los demás empiezan por `m`. |
 | `nombre` | texto | Nombre del área. |
-| `color` | texto | Color en hexadecimal, por ejemplo `#C73871`. |
+| `color` | texto | Color en hexadecimal, por ejemplo `#7F8F57`. |
 | `cuadernos` | lista | Las libretas del área. |
 
 Cada libreta tiene `id` (empieza por `c`), `nombre` y `notas`. Cada nota tiene `id` (empieza por `n`), `nombre` y `texto`. Siempre existe al menos un área.

@@ -10,7 +10,7 @@ un informe en pantalla, un **PDF** con cabecera y pie (fecha y «Página X de Y�
 | Detalle numerado | columna «N.º» continua, también a través de los grupos |
 | Filtros | por rango de fechas o por elección de un valor |
 | Grupos | subtotal por grupo y total general |
-| Gráfico | barras, sectores o líneas con Chart.js, de los mismos datos |
+| Gráfico | barras, sectores o líneas con Chart.js, de los mismos datos. Si solo hay una categoría (un anillo entero, una línea con un punto), usa la `alternativa` de la definición o pasa a barras |
 | Pie | fecha de generación y «Página X de Y», en el PDF y en la vista previa (que se divide en páginas A4) |
 | Sin datos | aviso claro en lugar de un informe vacío |
 | Subinformes | `construirCombinado`: varios informes con los mismos filtros en un documento |
@@ -39,7 +39,8 @@ const ventas = {
     { campo: "importe", titulo: { es: "Importe", en: "Amount" }, tipo: "numero", total: "suma" }
   ],
   agrupar: { campo: "zona", titulo: { es: "Zona", en: "Region" } },
-  grafico: { tipo: "barras", por: "grupo", valor: "importe", titulo: { es: "Importe por zona", en: "Amount by region" } }
+  grafico: { tipo: "barras", por: "grupo", valor: "importe", titulo: { es: "Importe por zona", en: "Amount by region" },
+    alternativa: { por: "dia", titulo: { es: "Importe por día", en: "Amount per day" } } }   // si solo hay una zona
 };
 ```
 **Tipos de columna:** `texto`, `fecha` (AAAA-MM-DD), `numero`, `minutos`, `porcentaje`. `total: "suma"` suma la columna.

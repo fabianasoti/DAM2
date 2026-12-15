@@ -52,14 +52,14 @@ export class ComponenteBase extends HTMLElement {
 /* Los componentes usan variables CSS con un valor de reserva:
    así se ven bien solos y heredan el tema de la aplicación. */
 const ESTILOS_COMUNES = `
-  :host { display: block; font-family: var(--font-sans, system-ui, sans-serif); color: var(--text, #224653); }
+  :host { display: block; font-family: var(--font-sans, system-ui, sans-serif); color: var(--text, #363E2B); }
   :host([hidden]) { display: none; }
   * { box-sizing: border-box; }
   button, select, input { font: inherit; color: inherit; }
-  button { cursor: pointer; border: 1px solid var(--border, #D5DCDF); background: var(--surface, #fff);
+  button { cursor: pointer; border: 1px solid var(--border, #DCDFCB); background: var(--surface, #fff);
            border-radius: 999px; padding: .4rem .9rem; }
-  button:hover { border-color: var(--cta, #C73871); }
-  button.principal { background: var(--cta, #C73871); border-color: var(--cta, #C73871); color: #fff; }
+  button:hover { border-color: var(--cta, #434D36); }
+  button.principal { background: var(--cta, #434D36); border-color: var(--cta, #434D36); color: #fff; }
   button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
     outline: 3px solid var(--focus-ring, #D2437A); outline-offset: 2px; }
 `;

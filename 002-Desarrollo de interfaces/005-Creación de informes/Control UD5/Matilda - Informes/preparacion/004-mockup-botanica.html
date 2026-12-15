@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matilda · Mockup botánica editorial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+:root {
+  --crema: #F4F4EC; --blanco: #FFFFFF; --bosque: #434D36; --tinta: #363E2B; --oscura: #2B3122; --suave: #5E6652;
+  --salvia: #C4CD99; --salvia-clara: #E4E8CD; --lavanda: #AFACD5; --lavanda-clara: #E2E0F0; --rosa: #E8C5C0; --rosa-clara: #F6E6E3;
+  --borde: rgb(67 77 54 / .13); --borde-fuerte: rgb(67 77 54 / .28);
+  --sombra: 0 1px 2px rgb(67 77 54 / .05), 0 10px 24px -16px rgb(67 77 54 / .30);
+  --serif: "Instrument Serif", Georgia, serif; --sans: "DM Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #E9EADD; color: var(--tinta); font: 15px/1.5 var(--sans); position: relative; overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -.005em; }
+em { font-style: italic; }
+.rama { position: fixed; z-index: 0; pointer-events: none; opacity: .55; }
+.rama.a { left: -40px; top: 20px; width: 200px; } .rama.b { right: -30px; bottom: 30px; width: 230px; transform: scaleX(-1) rotate(8deg); }
+
+.marco { position: relative; z-index: 1; width: min(1240px, calc(100vw - 2rem)); margin: 1.5rem auto 2rem; display: grid; grid-template-columns: 92px minmax(0, 1fr) 330px; background: var(--crema); border-radius: 22px; border: 1px solid var(--borde-fuerte); box-shadow: 0 24px 60px -30px rgb(67 77 54 / .5); overflow: hidden; min-height: 800px; }
+
+/* ---------- Menú lateral ---------- */
+.rail { background: var(--bosque); display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 1.3rem 0 1.3rem 8px; }
+.logo { width: 68px; margin-bottom: 1.1rem; }
+.rail a { position: relative; width: 66px; height: 54px; display: grid; place-items: center; color: var(--crema); opacity: .8; border-radius: 16px 0 0 16px; text-decoration: none; }
+.rail a svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rail a:hover { opacity: 1; background: rgb(244 244 236 / .1); }
+.rail a.activo { background: var(--crema); color: var(--bosque); opacity: 1; width: 84px; align-self: flex-end; border-radius: 18px 0 0 18px; }
+.rail a.activo::before, .rail a.activo::after { content: ""; position: absolute; right: 0; width: 18px; height: 18px; background: radial-gradient(circle at 0 0, transparent 17px, var(--crema) 17.5px); }
+.rail a.activo::before { top: -18px; transform: scaleY(-1); } .rail a.activo::after { bottom: -18px; }
+.rail .abajo { margin-top: auto; }
+
+/* ---------- Centro ---------- */
+.centro { padding: 1.6rem 1.8rem 2rem; display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
+.cabecera { display: flex; align-items: center; gap: 1rem; }
+.busca { flex: 1; display: flex; align-items: center; gap: .6rem; background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: .65rem 1rem; color: var(--suave); }
+.busca svg, .iconos svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.iconos { display: flex; align-items: center; gap: 1rem; color: var(--bosque); }
+.yo { display: flex; align-items: center; gap: .6rem; font-weight: 500; }
+.yo i { width: 36px; height: 36px; border-radius: 50%; background: var(--lavanda-clara); border: 1px solid var(--borde-fuerte); display: grid; place-items: center; font: 400 1.25rem var(--serif); font-style: italic; color: var(--bosque); }
+
+.hola { position: relative; display: flex; align-items: center; background: linear-gradient(105deg, var(--salvia-clara), var(--lavanda-clara) 70%, var(--rosa-clara)); border: 1px solid var(--borde); border-radius: 18px; padding: 1.7rem 1.9rem; min-height: 210px; overflow: hidden; }
+.hola h1 { font-size: 3rem; line-height: 1; color: var(--bosque); margin-bottom: .6rem; } .hola h1 em { color: var(--bosque); }
+.hola p { margin: .2rem 0; max-width: 21rem; color: var(--tinta); }
+.hola .lema { font-family: var(--serif); font-style: italic; font-size: 1.35rem; margin-top: .5rem; color: var(--bosque); }
+.chips { display: flex; gap: .5rem; margin-top: .9rem; flex-wrap: wrap; }
+.chip { background: rgb(255 255 255 / .65); border: 1px solid var(--borde); border-radius: 999px; padding: .25rem .75rem; font-weight: 500; font-size: .82rem; }
+.hola svg.escena { position: absolute; right: 0; bottom: 0; height: 100%; width: 48%; }
+
+.seccion { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: .75rem; padding-bottom: .45rem; border-bottom: 1px solid var(--borde); }
+.seccion h2 { font-size: 1.7rem; line-height: 1.1; } .seccion small { color: var(--suave); font-size: .82rem; letter-spacing: .02em; }
+.atajos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .85rem; }
+.atajo { position: relative; border-radius: 16px; padding: 1rem 1.05rem 1rem; color: var(--oscura); min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--borde); text-decoration: none; }
+.atajo svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.atajo b { font: 400 1.25rem/1.1 var(--serif); display: block; margin-bottom: .2rem; } .atajo small { opacity: .85; font-size: .8rem; }
+.atajo .ir { position: absolute; right: .85rem; top: .85rem; width: 28px; height: 28px; border-radius: 50%; background: rgb(255 255 255 / .5); display: grid; place-items: center; }
+.atajo .ir svg { width: 13px; height: 13px; }
+.t1 { background: var(--salvia); } .t2 { background: var(--lavanda); } .t3 { background: var(--rosa); } .t4 { background: var(--bosque); color: var(--crema); } .t4 .ir { background: rgb(244 244 236 / .18); }
+.areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .85rem; }
+.area { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: .8rem 1rem; display: grid; gap: .4rem; }
+.area .fila { display: flex; justify-content: space-between; align-items: center; font-size: .68rem; font-weight: 700; letter-spacing: .1em; color: var(--suave); }
+.area b { font: 400 1.3rem/1.1 var(--serif); } .area small { color: var(--suave); }
+.area.sel { background: var(--bosque); color: var(--crema); border-color: var(--bosque); } .area.sel .fila, .area.sel small { color: rgb(244 244 236 / .8); }
+.interruptor { width: 32px; height: 17px; border-radius: 99px; background: var(--salvia-clara); border: 1px solid var(--borde); position: relative; } .interruptor::after { content: ""; position: absolute; top: 1px; left: 1px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px #0003; }
+.sel .interruptor { background: var(--salvia); } .sel .interruptor::after { left: 16px; }
+
+.reloj { background: var(--blanco); border: 1px solid var(--borde); border-radius: 18px; padding: 1.1rem 1.5rem 1.4rem; }
+.reloj .titulo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.reloj .titulo h2 { font-size: 1.5rem; display: flex; align-items: center; gap: .5rem; } .reloj .titulo h2 em { color: var(--suave); }
+.metodos { display: flex; gap: .35rem; flex-wrap: wrap; }
+.metodos span { padding: .28rem .8rem; border-radius: 99px; border: 1px solid var(--borde); font-size: .8rem; font-weight: 500; color: var(--suave); }
+.metodos span.on { background: var(--bosque); border-color: var(--bosque); color: var(--crema); }
+.dial { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.4rem; justify-items: center; margin: .4rem 0; }
+.dial .mas, .dial .menos { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--borde-fuerte); font-size: 1.4rem; background: var(--blanco); color: var(--bosque); cursor: pointer; }
+.dial .mas { background: var(--bosque); color: var(--crema); border-color: var(--bosque); }
+.dial svg { width: 240px; height: 240px; }
+.dial .lado { text-align: center; } .dial small { color: var(--suave); display: block; margin-top: .3rem; }
+.empezar { display: block; margin: .1rem auto 0; border: 0; border-radius: 12px; background: var(--bosque); color: var(--crema); font: 500 1rem var(--sans); padding: .75rem 2.6rem; cursor: pointer; }
+
+/* ---------- Derecha ---------- */
+.derecha { background: #FAFAF4; padding: 1.8rem 1.5rem 2rem; display: grid; gap: 1.5rem; align-content: start; border-left: 1px solid var(--borde); }
+.lista { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.lista li { display: flex; align-items: center; gap: .7rem; background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: .55rem .75rem; }
+.lista .fecha { min-width: 46px; text-align: center; background: var(--salvia-clara); border-radius: 9px; padding: .2rem 0; font-weight: 700; line-height: 1.1; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--bosque); } .lista .fecha b { display: block; font: 400 1.35rem var(--serif); letter-spacing: 0; }
+.lista li:nth-child(2) .fecha { background: var(--lavanda-clara); } .lista li:nth-child(3) .fecha { background: var(--rosa-clara); }
+.lista li div { flex: 1; min-width: 0; font-weight: 500; font-size: .9rem; } .lista li small { display: block; color: var(--suave); font-weight: 400; }
+.insignias { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: .9rem .4rem; }
+.insignias div { text-align: center; font-size: .66rem; color: var(--suave); line-height: 1.2; }
+.insignias i { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto .3rem; border-radius: 50%; font-style: normal; font-size: 1.15rem; color: var(--bosque); background: var(--salvia); border: 1px solid var(--borde-fuerte); }
+.insignias div:nth-child(2) i { background: var(--lavanda); } .insignias div:nth-child(3) i { background: var(--rosa); } .insignias div:nth-child(4) i { background: var(--salvia-clara); }
+.insignias .g i { background: transparent; border-style: dashed; color: var(--suave); }
+.grafica { background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; padding: .9rem 1rem 1rem; }
+.grafica .seccion { align-items: center; } .grafica .seccion h2 { font-size: 1.35rem; white-space: nowrap; }
+.grafica .seleccion { white-space: nowrap; font-size: .75rem; font-weight: 500; border: 1px solid var(--borde); border-radius: 8px; padding: .2rem .55rem; }
+.grafica svg { width: 100%; height: auto; display: block; }
+.nota { position: relative; z-index: 2; text-align: center; color: var(--suave); font-size: .85rem; padding: 0 1rem 2rem; }
+</style>
+</head>
+<body>
+<!-- Ramitas botánicas de fondo -->
+<svg class="rama a" viewBox="0 0 200 320" aria-hidden="true"><g fill="none" stroke="#434D36" stroke-width="2" stroke-linecap="round"><path d="M100 320C96 230 104 140 90 20"/><path d="M98 270c-30-6-48-28-52-52 28 4 46 22 52 52zM100 220c30-8 48-30 50-56-28 6-46 26-50 56zM96 168c-28-6-44-26-48-48 26 4 44 20 48 48zM94 118c26-8 42-28 44-50-26 6-42 24-44 50zM92 68c-20-6-32-20-34-36 20 4 32 14 34 36z" fill="#C4CD99" fill-opacity=".7"/></g></svg>
+<svg class="rama b" viewBox="0 0 200 320" aria-hidden="true"><g fill="none" stroke="#434D36" stroke-width="2" stroke-linecap="round"><path d="M100 320C96 230 104 140 90 20"/><path d="M98 270c-30-6-48-28-52-52 28 4 46 22 52 52zM100 220c30-8 48-30 50-56-28 6-46 26-50 56zM96 168c-28-6-44-26-48-48 26 4 44 20 48 48zM94 118c26-8 42-28 44-50-26 6-42 24-44 50z" fill="#AFACD5" fill-opacity=".7"/></g></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Flor botánica: pétalos con el relleno ligeramente desplazado, contorno fino de bosque -->
+    <g id="florL"><g transform="translate(4 4)" fill="#AFACD5"><ellipse id="pl" cx="0" cy="-22" rx="12" ry="22"/><use href="#pl" transform="rotate(60)"/><use href="#pl" transform="rotate(120)"/><use href="#pl" transform="rotate(180)"/><use href="#pl" transform="rotate(240)"/><use href="#pl" transform="rotate(300)"/></g>
+      <g fill="none" stroke="#434D36" stroke-width="2.2" stroke-linejoin="round"><use href="#pl"/><use href="#pl" transform="rotate(60)"/><use href="#pl" transform="rotate(120)"/><use href="#pl" transform="rotate(180)"/><use href="#pl" transform="rotate(240)"/><use href="#pl" transform="rotate(300)"/></g><circle r="7" fill="#C4CD99" stroke="#434D36" stroke-width="2.2"/></g>
+    <g id="florR"><g transform="translate(4 4)" fill="#E8C5C0"><ellipse id="pr" cx="0" cy="-18" rx="11" ry="18"/><use href="#pr" transform="rotate(72)"/><use href="#pr" transform="rotate(144)"/><use href="#pr" transform="rotate(216)"/><use href="#pr" transform="rotate(288)"/></g>
+      <g fill="none" stroke="#434D36" stroke-width="2.2" stroke-linejoin="round"><use href="#pr"/><use href="#pr" transform="rotate(72)"/><use href="#pr" transform="rotate(144)"/><use href="#pr" transform="rotate(216)"/><use href="#pr" transform="rotate(288)"/></g><circle r="6" fill="#F4F4EC" stroke="#434D36" stroke-width="2.2"/></g>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-tareas" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+    <symbol id="i-libro" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></symbol>
+    <symbol id="i-informe" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<main class="marco">
+  <nav class="rail" aria-label="Secciones">
+    <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Matilda">
+      <defs><path id="arco" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+      <circle cx="100" cy="100" r="96" fill="#F4F4EC"/><circle cx="100" cy="100" r="91" fill="none" stroke="#434D36" stroke-width="2"/>
+      <circle cx="100" cy="100" r="48" fill="#C4CD99"/>
+      <use href="#florL" transform="translate(100 98) scale(1.15)"/>
+      <text font-family="Instrument Serif, Georgia, serif" font-size="21" letter-spacing="5" fill="#434D36"><textPath href="#arco" startOffset="25%" text-anchor="middle">MATILDA · MESA DE TRABAJO</textPath></text>
+      <path d="M58 146q42 26 84 0" fill="none" stroke="#434D36" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <a href="#" class="activo" aria-label="Hoy"><svg><use href="#i-casa"/></svg></a>
+    <a href="#" aria-label="Planes"><svg><use href="#i-tareas"/></svg></a>
+    <a href="#" aria-label="Enfoque"><svg><use href="#i-reloj"/></svg></a>
+    <a href="#" aria-label="Biblioteca"><svg><use href="#i-libro"/></svg></a>
+    <a href="#" aria-label="Informes"><svg><use href="#i-informe"/></svg></a>
+    <a href="#" aria-label="Ajustes"><svg><use href="#i-ajustes"/></svg></a>
+    <a href="#" class="abajo" aria-label="Salir"><svg><use href="#i-salir"/></svg></a>
+  </nav>
+
+  <section class="centro">
+    <div class="cabecera">
+      <div class="busca"><svg><use href="#i-lupa"/></svg>Buscar tareas, libretas o citas</div>
+      <div class="iconos"><svg><use href="#i-ajustes"/></svg><svg><use href="#i-campana"/></svg><span class="yo"><i>A</i>Ana</span></div>
+    </div>
+
+    <div class="hola">
+      <div>
+        <h1>Hola, <em>Ana</em></h1>
+        <p>Hoy llevas <b>1 de 3 tareas</b> y <b>50 de 60 minutos</b>. Vas muy bien.</p>
+        <p class="lema">Un paso a la vez.</p>
+        <div class="chips"><span class="chip">Racha de 7 días</span><span class="chip">Próxima entrega: jueves</span></div>
+      </div>
+      <svg class="escena" viewBox="0 0 420 220" aria-hidden="true">
+        <g fill="none" stroke="#434D36" stroke-width="2.2" stroke-linecap="round">
+          <path d="M120 220C118 170 126 120 112 60"/><path d="M122 190c-26-4-40-22-44-42 24 2 40 16 44 42zM120 150c24-6 38-24 40-44-24 6-38 20-40 44z" fill="#C4CD99"/>
+          <path d="M250 220C252 160 244 110 258 50"/><path d="M250 186c-24-6-36-24-38-42 22 4 36 18 38 42zM252 140c24-8 38-26 40-46-24 8-38 24-40 46zM256 96c-18-4-28-16-30-30 18 4 28 12 30 30z" fill="#C4CD99"/>
+          <path d="M340 220C338 180 346 150 336 110"/><path d="M340 192c20-4 32-18 34-34-20 4-32 14-34 34z" fill="#C4CD99"/>
+        </g>
+        <use href="#florL" transform="translate(112 52) scale(1.25)"/><use href="#florR" transform="translate(258 42) scale(1.2)"/><use href="#florL" transform="translate(336 100) scale(.8)"/>
+        <ellipse cx="200" cy="218" rx="190" ry="10" fill="#434D36" opacity=".08"/>
+      </svg>
+    </div>
+
+    <div>
+      <div class="seccion"><h2>A un <em>toque</em></h2><small>Lo que más usas</small></div>
+      <div class="atajos">
+        <a class="atajo t1" href="#"><span class="ir"><svg><use href="#i-flecha"/></svg></span><svg><use href="#i-reloj"/></svg><span><b>Empezar a concentrarme</b><small>Pomodoro · 25 min</small></span></a>
+        <a class="atajo t2" href="#"><span class="ir"><svg><use href="#i-flecha"/></svg></span><svg><use href="#i-libro"/></svg><span><b>Abrir mi última libreta</b><small>Interfaces</small></span></a>
+        <a class="atajo t3" href="#"><span class="ir"><svg><use href="#i-mas"/></svg></span><svg><use href="#i-tareas"/></svg><span><b>Apuntar una tarea</b><small>10 en tu lista</small></span></a>
+        <a class="atajo t4" href="#"><span class="ir"><svg><use href="#i-flecha"/></svg></span><svg><use href="#i-informe"/></svg><span><b>Ver mis informes</b><small>4 disponibles</small></span></a>
+      </div>
+    </div>
+
+    <div>
+      <div class="seccion"><h2>Tus <em>áreas</em></h2><small>Toca una para verla</small></div>
+      <div class="areas">
+        <div class="area sel"><div class="fila"><span>ACTIVA</span><i class="interruptor"></i></div><b>Estudios</b><small>5 tareas · 4 h 25 min</small></div>
+        <div class="area"><div class="fila"><span>ÁREA</span><i class="interruptor"></i></div><b>Trabajo</b><small>2 tareas · 2 h 09 min</small></div>
+        <div class="area"><div class="fila"><span>ÁREA</span><i class="interruptor"></i></div><b>Proyecto personal</b><small>3 tareas · 1 h 15 min</small></div>
+        <div class="area"><div class="fila"><span>NUEVA</span><i class="interruptor"></i></div><b>+ Añadir área</b><small>Para ordenar por temas</small></div>
+      </div>
+    </div>
+
+    <div class="reloj">
+      <div class="titulo"><h2>Un rato <em>para ti</em></h2><span class="metodos"><span class="on">Pomodoro</span><span>52 / 17</span><span>Flowtime</span><span>A tu medida</span></span></div>
+      <div class="dial">
+        <div class="lado"><button class="menos" aria-label="Menos tiempo">−</button><small>Estudio</small></div>
+        <svg viewBox="0 0 250 250" role="img" aria-label="Quedan 25 minutos">
+          <circle cx="125" cy="125" r="112" fill="none" stroke="#434D36" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <circle cx="125" cy="125" r="92" fill="#FFFFFF" stroke="#E4E8CD" stroke-width="14"/>
+          <circle cx="125" cy="125" r="92" fill="none" stroke="#434D36" stroke-width="14" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="215" transform="rotate(-90 125 125)"/>
+          <circle cx="125" cy="33" r="9" fill="#fff" stroke="#434D36" stroke-width="4"/>
+          <text x="125" y="130" text-anchor="middle" font-family="Instrument Serif, serif" font-size="62" fill="#434D36">25:00</text>
+          <text x="125" y="158" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#5E6652">Ronda 1 de 4</text>
+        </svg>
+        <div class="lado"><button class="mas" aria-label="Más tiempo">+</button><small>Descanso: 5 min</small></div>
+      </div>
+      <button class="empezar">Empezar</button>
+    </div>
+  </section>
+
+  <aside class="derecha">
+    <div><div class="seccion"><h2>Lo que <em>viene</em></h2><small>5 tareas</small></div>
+      <ul class="lista">
+        <li><span class="fecha">dic<b>15</b></span><div>Enviar el informe semanal<small>Trabajo · hoy</small></div></li>
+        <li><span class="fecha">dic<b>17</b></span><div>Preparar la presentación del módulo<small>Estudios</small></div></li>
+        <li><span class="fecha">dic<b>18</b></span><div>Diseñar el boceto de la interfaz<small>Estudios</small></div></li>
+        <li><span class="fecha">dic<b>20</b></span><div>Repasar para el examen de inglés<small>Estudios</small></div></li>
+      </ul></div>
+    <div><div class="seccion"><h2>Pequeñas <em>victorias</em></h2><small>5 de 9</small></div>
+      <div class="insignias">
+        <div><i>✿</i>Primer paso</div><div><i>☀</i>Constancia</div><div><i>⏱</i>Puntual</div><div><i>♨</i>Primera hora</div><div class="g"><i>♛</i>Maratón</div>
+      </div></div>
+    <div class="grafica">
+      <div class="seccion"><h2>Tu <em>concentración</em></h2><span class="seleccion">Esta semana ▾</span></div>
+      <svg viewBox="0 0 300 170" role="img" aria-label="Minutos de concentración por día">
+        <defs><linearGradient id="relleno" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C4CD99" stop-opacity=".9"/><stop offset="1" stop-color="#C4CD99" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="#434D36" stroke-opacity=".12"><path d="M30 20h260M30 60h260M30 100h260M30 140h260"/></g>
+        <g font-family="DM Sans" font-size="10" fill="#5E6652"><text x="2" y="24">90</text><text x="2" y="64">60</text><text x="2" y="104">30</text><text x="8" y="144">0</text>
+          <text x="34" y="162">Lun</text><text x="78" y="162">Mar</text><text x="122" y="162">Mié</text><text x="166" y="162">Jue</text><text x="210" y="162">Vie</text><text x="254" y="162">Sáb</text></g>
+        <path d="M40 120C60 100 70 70 90 76S120 128 145 96 175 40 200 52 235 70 270 38V140H40z" fill="url(#relleno)"/>
+        <path d="M40 120C60 100 70 70 90 76S120 128 145 96 175 40 200 52 235 70 270 38" fill="none" stroke="#434D36" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M200 52V140" stroke="#434D36" stroke-dasharray="3 4"/><circle cx="200" cy="52" r="6" fill="#fff" stroke="#434D36" stroke-width="2.6"/>
+        <g transform="translate(150 10)"><rect width="100" height="22" rx="7" fill="#434D36"/><text x="50" y="15" text-anchor="middle" font-family="DM Sans" font-size="10.5" font-weight="600" fill="#F4F4EC">83 % de tu meta</text></g>
+      </svg>
+    </div>
+  </aside>
+</main>
+<p class="nota">Mockup · botánica editorial: salvia, bosque, lavanda, crema y rosa empolvado · Instrument Serif y DM Sans · menú lateral y bordes discretos.</p>
+</body>
+</html>

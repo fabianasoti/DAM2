@@ -80,6 +80,10 @@ En **Informes** puedes resumir lo que has hecho.
 
 Cada informe tiene sus líneas numeradas, un subtotal por grupo, un total general y un gráfico con los mismos datos. En pantalla se ve dividido en **páginas A4 numeradas** («Página 1 de 2»), cada una con su cabecera y su pie con la fecha. El PDF tiene el mismo aspecto, aunque puede cortar las páginas en otro punto.
 
+### El gráfico se adapta a lo que miras
+
+El gráfico cuenta lo que tiene sentido para los datos que ves. Si filtras por una sola área o por un solo estado, un anillo entero o una barra única no dirían nada, así que Matilda cambia a otro desglose: el tiempo por día, o las tareas por plazo.
+
 ### Si no sale nada
 
 Cuando ningún dato cumple los filtros, Matilda te lo dice y desactiva los botones de salida.

@@ -183,19 +183,19 @@ const ESTILOS = `
           box-shadow: 0 6px 24px rgb(34 70 83 / .08); container-type: inline-size; }
   .metodos { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; }
   .metodo { display: grid; gap: .1rem; border-radius: 1rem; padding: .7rem .5rem; }
-  .metodo[aria-pressed="true"] { background: var(--cta-suave, #F7E3EC); border-color: var(--cta, #C73871); box-shadow: inset 0 0 0 1px var(--cta, #C73871); }
+  .metodo[aria-pressed="true"] { background: var(--cta-suave, #E4E8CD); border-color: var(--cta, #434D36); box-shadow: inset 0 0 0 1px var(--cta, #434D36); }
   .metodo small { opacity: .75; }
-  .explicacion { text-align: left; background: var(--bg, #F9F8F4); border-radius: 1rem; padding: .75rem 1rem; margin-top: .75rem; }
+  .explicacion { text-align: left; background: var(--bg, #F4F4EC); border-radius: 1rem; padding: .75rem 1rem; margin-top: .75rem; }
   .explicacion p { margin: .15rem 0; font-size: .9rem; }
   .ideal { font-weight: 600; }
-  input { border: 1px solid var(--border, #D5DCDF); border-radius: .75rem; padding: .35rem .6rem; background: var(--surface, #fff); }
+  input { border: 1px solid var(--border, #DCDFCB); border-radius: .75rem; padding: .35rem .6rem; background: var(--surface, #fff); }
   .campos { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .75rem; }
   .campos label { display: grid; font-size: .8rem; }
   .campos input { width: 6rem; }
-  .fase { margin: 1.25rem 0 0; font-weight: 600; color: var(--cta, #C73871); }
-  .descanso .fase, .descanso-largo .fase { color: var(--success, #40654A); }
+  .fase { margin: 1.25rem 0 0; font-weight: 600; color: var(--cta, #434D36); }
+  .descanso .fase, .descanso-largo .fase { color: var(--success, #4F6A3C); }
   .cifra { font-family: var(--font-mono, monospace); font-size: clamp(2rem, 20cqi, 7rem); margin: 0; line-height: 1.15; white-space: nowrap; }
-  progress { width: min(28rem, 100%); height: .6rem; accent-color: var(--cta, #C73871); }
+  progress { width: min(28rem, 100%); height: .6rem; accent-color: var(--cta, #434D36); }
   .botones { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
   .botones button { padding: .65rem 1.4rem; }
 `;

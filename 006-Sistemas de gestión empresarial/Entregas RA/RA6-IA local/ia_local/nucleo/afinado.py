@@ -4,7 +4,9 @@
 #   3. Convierte el modelo a GGUF y lo cuantiza                         (llama.cpp)
 #   4. Crea el modelo en Ollama                                         (si Ollama está instalado)
 import datetime
+import hashlib
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -62,6 +64,13 @@ def entrenar_y_fusionar(tarea, proyecto, modelo_hf, perfil, trabajo, base):
     if len(registros) < MINIMO_EJEMPLOS:
         raise ErrorUsuario("Hay %d preguntas y se necesitan al menos %d. Genera más en la pestaña «Preguntas y respuestas»."
                            % (len(registros), MINIMO_EJEMPLOS))
+    # Si ya se entrenó con exactamente estos datos y ajustes (p. ej. falló un paso posterior), se reutiliza
+    huella = hashlib.sha256(json.dumps([registros, modelo_hf, perfil], sort_keys=True).encode()).hexdigest()
+    listo = trabajo / "fusionado" / ".listo"
+    if listo.exists() and listo.read_text() == huella:
+        tarea.log("Se reutiliza el entrenamiento anterior (mismos datos y ajustes).")
+        tarea.progreso(75, "Entrenamiento ya hecho")
+        return listo.parent
     shutil.rmtree(trabajo, ignore_errors=True)
     trabajo.mkdir(parents=True)
     dataset = trabajo / "dataset.jsonl"
@@ -89,21 +98,33 @@ def entrenar_y_fusionar(tarea, proyecto, modelo_hf, perfil, trabajo, base):
 
     tarea.log("Ejemplos de entrenamiento: %d" % len(registros))
     tarea.ejecutar([sys.executable, ENTRENAR, configuracion], al_recibir_linea=interpretar)
+    listo.write_text(huella)
     return Path(cfg["fusionado"])
 
 
 # ---------- Etapa 3: GGUF (llama.cpp) ----------
 
+def buscar_herramienta(nombre, ayuda):
+    # Busca el programa en el PATH y también junto al Python en uso (donde pip instala cmake)
+    ruta = shutil.which(nombre) or shutil.which(nombre, path=str(Path(sys.executable).parent))
+    if ruta is None:
+        raise ErrorUsuario("Falta el programa «%s». %s" % (nombre, ayuda))
+    return ruta
+
+
 def preparar_llama_cpp(tarea):
     tarea.progreso(76, "Preparando llama.cpp (solo la primera vez)")
+    ayuda = "Instálalo con: sudo apt install -y git cmake build-essential"
+    git, cmake = buscar_herramienta("git", ayuda), buscar_herramienta("cmake", ayuda + " (o: pip install cmake)")
+    buscar_herramienta("g++", ayuda)
     if not LLAMA_CPP.exists():
         LLAMA_CPP.parent.mkdir(parents=True, exist_ok=True)
-        tarea.ejecutar(["git", "clone", "--depth", "1", "https://github.com/ggml-org/llama.cpp.git", LLAMA_CPP])
+        tarea.ejecutar([git, "clone", "--depth", "1", "https://github.com/ggml-org/llama.cpp.git", LLAMA_CPP])
     cuantizador = LLAMA_CPP / "build" / "bin" / "llama-quantize"
     if not cuantizador.exists():
-        tarea.ejecutar(["cmake", "-S", LLAMA_CPP, "-B", LLAMA_CPP / "build", "-DCMAKE_BUILD_TYPE=Release",
+        tarea.ejecutar([cmake, "-S", LLAMA_CPP, "-B", LLAMA_CPP / "build", "-DCMAKE_BUILD_TYPE=Release",
                         "-DGGML_CUDA=OFF", "-DLLAMA_CURL=OFF", "-DLLAMA_BUILD_TESTS=OFF"])
-        tarea.ejecutar(["cmake", "--build", LLAMA_CPP / "build", "--target", "llama-quantize", "-j", "4"])
+        tarea.ejecutar([cmake, "--build", LLAMA_CPP / "build", "--target", "llama-quantize", "-j", str(os.cpu_count() or 4)])
     # El conversor tiene sus propias dependencias: va en un entorno virtual aparte
     entorno = LLAMA_CPP / ".venv-convertir"
     python = entorno / "bin" / "python"

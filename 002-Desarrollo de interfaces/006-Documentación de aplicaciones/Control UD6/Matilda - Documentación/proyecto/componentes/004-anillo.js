@@ -61,8 +61,8 @@ const ESTILOS = `
   .caja { position: relative; }
   svg { width: 100%; transform: rotate(-90deg); }
   circle { fill: none; stroke-width: 10; }
-  .fondo { stroke: var(--surface-alt, #D5DCDF); }
-  .avance { stroke: var(--cta, #C73871); stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
+  .fondo { stroke: var(--surface-alt, #DCDFCB); }
+  .avance { stroke: var(--cta, #434D36); stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
   .centro { position: absolute; inset: 0; display: grid; place-content: center; }
   strong { font-size: 1.4rem; }
   span { font-size: .75rem; opacity: .8; }

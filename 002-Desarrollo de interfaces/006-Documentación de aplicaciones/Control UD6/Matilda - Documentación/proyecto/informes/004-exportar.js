@@ -47,8 +47,8 @@ export function exportarCsv(modelo) {
 const ESTILO_HTML = `body{font:14px/1.5 system-ui,sans-serif;color:#222;max-width:60rem;margin:2rem auto;padding:0 1rem}
 h1{font-size:1.6rem;margin:0}h2{font-size:1.2rem;margin:1.5rem 0 .5rem}p{margin:.25rem 0}.meta{color:#555;font-size:.85rem}
 table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #bbb;padding:.3rem .5rem;text-align:left}
-th{background:#eee}td.num,th.num{text-align:right}tr.subtotal td,tr.total td{font-weight:700;background:#f6f6f6}
-tr.grupo td{background:#e8eef2;font-weight:700}figure{margin:1rem 0}img{max-width:100%}footer{margin-top:2rem;color:#555;font-size:.85rem}`;
+th{background:#eee}td.num,th.num{text-align:right}tr.subtotal td,tr.total td{font-weight:700;background:#f6f2ec}
+tr.grupo td{background:#f0eae1;font-weight:700}figure{margin:1rem 0}img{max-width:100%}footer{margin-top:2rem;color:#555;font-size:.85rem}`;
 
 function tablaHtml(modelo) {
   const idioma = modelo.idioma;

@@ -1,7 +1,7 @@
 /** La vista previa en pantalla (y para imprimir) y los controles de los filtros. */
 import { t, texto } from "./001-idiomas.js";
 import { formatearFechaHora, formatearValor } from "./002-formato.js";
-import { opcionesFiltro, esVacio } from "./003-modelo.js";
+import { opcionesFiltro } from "./003-modelo.js";
 import { crearGrafico, describirGrafico } from "./005-graficos.js";
 
 function el(etiqueta, atributos = {}, ...hijos) {
@@ -164,4 +164,3 @@ export function dibujarFiltros(definicion, datos, idioma, valoresIniciales = {},
   return { nodo: grupo, leer: () => Object.fromEntries(lectores.map(([id, leer]) => [id, leer()])) };
 }
 
-export { esVacio };

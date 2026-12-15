@@ -63,10 +63,10 @@ const ESTILOS = `
   p { margin: 0; font-size: .875rem; }
   .rejilla { display: grid; grid-template-rows: repeat(7, 1.1rem); grid-auto-flow: column;
              grid-auto-columns: 1.1rem; gap: .2rem; overflow-x: auto; padding: .5rem 0; }
-  .dia { padding: 0; border-radius: .3rem; border: 0; background: var(--surface-alt, #D5DCDF);
+  .dia { padding: 0; border-radius: .3rem; border: 0; background: var(--surface-alt, #DCDFCB);
          font-size: .65rem; line-height: 1; }
-  .dia.hecho { background: var(--success, #40654A); color: #fff; }
-  .dia.hoy { box-shadow: 0 0 0 2px var(--cta, #C73871); }
+  .dia.hecho { background: var(--success, #4F6A3C); color: #fff; }
+  .dia.hoy { box-shadow: 0 0 0 2px var(--cta, #434D36); }
   .dia:disabled { opacity: .35; cursor: default; }
 `;
 

@@ -1,25 +1,30 @@
-/* Tokens tomados de mi manual de identidad: mesa de taller, calmada y con detalles hechos a mano. */
-@import url("https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap");
+/* Tokens de Matilda · botánica editorial: crema, bosque, salvia, lavanda y rosa empolvado.
+   Todo el aspecto sale de aquí: para cambiar un color o una letra, basta con cambiarlo en este archivo. */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700&display=swap");
 :root {
-  --bg: #F9F8F4; --surface: #FFFFFF; --surface-alt: #E6EAEC; --border: #D5DCDF;
-  --text: #224653; --structure: #224653;
-  --cta: #C73871; --cta-suave: #F7E3EC;
-  --success: #40654A; --warning: #E4C259; --danger-text: #C23B38; --focus-ring: #D2437A;
-  --col-pendiente: #EEF0EE; --col-curso: #F6F0E0; --col-hecho: #E7EDE4;
-  --punto: #C3CCCB; --sauce: #86915D; --sombra: rgb(34 70 83 / .1);
-  --font-mano: var(--font-display);
-  --font-display: 'Shantell Sans', 'Comic Neue', cursive;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --salvia: #C4CD99; --bosque: #434D36; --lavanda: #AFACD5; --crema: #F4F4EC; --rosa: #E8C5C0;
+  --bg: #F4F4EC; --surface: #FFFFFF; --surface-alt: #EBEDDC; --border: #DCDFCB;
+  --text: #363E2B; --texto-suave: #5E6652; --structure: #434D36; --rail: #434D36; --rail-texto: #F4F4EC;
+  --cta: #434D36; --cta-texto: #FFFFFF; --cta-suave: #E4E8CD;
+  --success: #4F6A3C; --warning: #E4C259; --danger-text: #A63D40; --focus-ring: #434D36;
+  --col-pendiente: #ECEEDC; --col-curso: #E8E6F4; --col-hecho: #E4EAD0;
+  --punto: #E4E6D4; --sauce: #9BA866; --sombra: rgb(67 77 54 / .16);
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mano: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Instrument Serif', Georgia, serif; /* los relojes se escriben con la letra de los títulos */
 }
-:root[data-paleta="bosque"]    { --cta: #40654A; --cta-suave: #DDEBE0; }
-:root[data-paleta="mar"]       { --cta: #1F6F8B; --cta-suave: #D8ECF3; }
-:root[data-paleta="atardecer"] { --cta: #A8471C; --cta-suave: #FBE4D6; }
-:root[data-paleta="uva"]       { --cta: #6D4A9C; --cta-suave: #E9E0F5; }
+:root[data-paleta="lavanda"] { --cta: #5E5AA0; --cta-suave: #E2E0F0; --focus-ring: #5E5AA0; }
+:root[data-paleta="rosa"]    { --cta: #9C4A57; --cta-suave: #F6E6E3; --focus-ring: #9C4A57; }
+:root[data-paleta="salvia"]  { --cta: #5C7035; --cta-suave: #E4E8CD; --focus-ring: #5C7035; }
 :root[data-oscuro="si"] {
-  --bg: #12252C; --surface: #1B343D; --surface-alt: #2A4752; --border: #3B5964; --text: #F1F0EA;
-  --cta-suave: #2F4550; --col-pendiente: #223B45; --col-curso: #34392F; --col-hecho: #233B2E;
-  --punto: #2F4A55; --sombra: rgb(0 0 0 / .3);
-  --success: #7FB08C; --danger-text: #FF9C99;
+  --bg: #1F2418; --surface: #2A3022; --surface-alt: #343B2B; --border: #454D38; --text: #F1F1E7; --texto-suave: #C9CDB8;
+  --structure: #3A4230; --rail: #151911; --rail-texto: #F1F1E7;
+  --cta: #C4CD99; --cta-texto: #20261A; --cta-suave: #3A4230; --focus-ring: #C4CD99;
+  --col-pendiente: #2C3324; --col-curso: #2F2E3F; --col-hecho: #2D3624;
+  --punto: #262C1E; --sombra: rgb(0 0 0 / .4);
+  --success: #A9B66E; --danger-text: #FF9C99;
 }
-:root[data-oscuro="si"] .principal { color: #fff; }
+:root[data-oscuro="si"][data-paleta="lavanda"] { --cta: #AFACD5; --focus-ring: #AFACD5; }
+:root[data-oscuro="si"][data-paleta="rosa"]    { --cta: #E8C5C0; --focus-ring: #E8C5C0; }
+:root[data-oscuro="si"][data-paleta="salvia"]  { --cta: #A9B66E; --focus-ring: #A9B66E; }

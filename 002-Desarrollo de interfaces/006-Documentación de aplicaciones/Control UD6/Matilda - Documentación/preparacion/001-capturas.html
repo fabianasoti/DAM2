@@ -26,6 +26,7 @@ if (accion === "libreta") { d.querySelector(".libro[data-id]").click(); await es
 if (accion === "informe" || accion === "informe-vacio" || accion === "ayuda-campo" || accion === "tutorial") {
   $("#informeTipo").value = p.get("tipo") || "actividad"; evento($("#informeTipo"), "change"); await espera();
   if (accion === "informe-vacio") { const x = $('input[name="fechas-desde"]'); x.value = "2035-01-01"; evento(x, "change"); }
+  for (const campo of ["estado", "area"]) { const s = p.get(campo) && $(`select[name="${campo}"]`); if (s) { s.value = p.get(campo); evento(s, "change"); } }
   $("#formInforme").dispatchEvent(new w.Event("submit", { cancelable: true })); await espera(600);
 }
 if (accion === "campo") { $('[data-ayuda="informe-tipo"] .ayuda-campo').click(); await espera(300); }

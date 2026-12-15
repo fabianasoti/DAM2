@@ -10,3 +10,4 @@ sentencepiece
 huggingface_hub
 protobuf
 psutil
+cmake

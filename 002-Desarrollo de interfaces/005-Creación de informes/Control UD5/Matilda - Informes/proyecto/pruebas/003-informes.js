@@ -3,6 +3,7 @@ import { construirInforme, construirCombinado, esVacio, t, claves, formatearMinu
   exportarHtml, exportarExcel, nombreArchivo, definicionPdf, dibujarInforme } from "../informes/index.js";
 import { ACTIVIDAD, TAREAS, DIARIO, COMPLETO } from "../js/010-definiciones-informes.js";
 import { datosDeMuestra } from "../js/008-muestra.js";
+import { normalizar } from "../js/001-datos.js";
 
 export const pruebasInformes = [];
 const prueba = (grupo, nombre, funcion) => pruebasInformes.push({ grupo, nombre, funcion });
@@ -67,6 +68,11 @@ prueba("Actividad", "en inglés cambian títulos, columnas y métodos", () => {
   igual(["Pomodoro", "52 / 17", "Deep block", "Flowtime", "Custom"].includes(m.grupos[0].filas[0].textos[2]), true);
 });
 
+prueba("Actividad", "con una sola área el gráfico pasa a mostrar el tiempo por día", () => {
+  const m = construirInforme(ACTIVIDAD, datos(), { area: "Trabajo" }, "es", AHORA);
+  igual([m.grafico.tipo, m.grafico.titulo, m.grafico.etiquetas.length > 1], ["barras", "Minutos de concentración por día", true]);
+});
+
 /* ---------- Informe de tareas y diario ---------- */
 prueba("Tareas", "agrupa por estado en orden y calcula si van en plazo", () => {
   const m = construirInforme(TAREAS, datos(), {}, "es", AHORA);
@@ -78,6 +84,15 @@ prueba("Tareas", "agrupa por estado en orden y calcula si van en plazo", () => {
 prueba("Tareas", "el filtro de estado muestra su nombre, no su clave", () => {
   const m = construirInforme(TAREAS, datos(), { estado: "hecho" }, "es", AHORA);
   igual([m.filtros.find((f) => f.id === "estado").valor, m.grupos.length], ["Hecho", 1]);
+});
+prueba("Tareas", "con un solo estado no sale un anillo entero: se desglosa por plazo", () => {
+  const m = construirInforme(TAREAS, datos(), { estado: "hecho" }, "es", AHORA);
+  igual([m.grafico.tipo, m.grafico.titulo, m.grafico.etiquetas.length > 1], ["barras", "Tareas por plazo", true]);
+});
+prueba("Gráficos", "un sector o una línea con un solo punto se convierte en barras", () => {
+  const solo = { ...TAREAS, grafico: { tipo: "sectores", por: "grupo", valor: "cuenta", titulo: "x" } };
+  const m = construirInforme(solo, datos(), { estado: "hecho", area: "Proyecto personal" }, "es", AHORA);
+  igual([m.grafico.etiquetas.length, m.grafico.tipo], [1, "barras"]);
 });
 prueba("Diario", "agrupa por semana y suma tiempos y tareas", () => {
   const e = datos();
@@ -154,6 +169,11 @@ prueba("PDF", "un informe vacío explica qué pasa en lugar de dejar una tabla e
   const m = construirInforme(ACTIVIDAD, datos(), { area: "Inexistente" }, "en", AHORA);
   const textos = definicionPdf(m).content.map((c) => c.text);
   igual([m.vacio, textos.includes("There is no data for these filters."), definicionPdf(m).content.some((c) => c.table)], [true, true, false]);
+});
+
+/* ---------- Datos antiguos ---------- */
+prueba("Datos", "una paleta de una versión anterior se sustituye por la de ahora", () => {
+  igual([normalizar({ ajustes: { paleta: "foxglove" } }).ajustes.paleta, normalizar({ ajustes: { paleta: "lavanda" } }).ajustes.paleta], ["bosque", "lavanda"]);
 });
 
 /* ---------- Vista previa paginada ---------- */

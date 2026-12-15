@@ -1,10 +1,10 @@
 /* Manual completo: una sola página, pensada para imprimir. */
 body.manual { background: #fff; color: #111; }
 .manual main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem; }
-.portada { text-align: center; padding: 4rem 0 3rem; border-bottom: 2px solid #A82A5C; margin-bottom: 2rem; }
+.portada { text-align: center; padding: 4rem 0 3rem; border-bottom: 2px solid #434D36; margin-bottom: 2rem; }
 .portada h1 { font-size: 2.8rem; margin: .5rem 0; }
 .capitulo { margin-top: 2.5rem; }
-.capitulo > h1 { border-bottom: 2px solid #A82A5C; padding-bottom: .3rem; }
+.capitulo > h1 { border-bottom: 2px solid #434D36; padding-bottom: .3rem; }
 @media print {
   @page { size: A4; margin: 18mm 16mm 20mm; @bottom-center { content: "Manual de Matilda · página " counter(page) " de " counter(pages); font: 9pt sans-serif; color: #555; } }
   .manual main { max-width: none; padding: 0; }

@@ -119,6 +119,8 @@
 <li>Pulsa <strong>Imprimir</strong>, <strong>PDF</strong>, <strong>Excel</strong>, <strong>CSV</strong> o <strong>HTML</strong> para llevártelo.</li>
 </ol>
 <p>Cada informe tiene sus líneas numeradas, un subtotal por grupo, un total general y un gráfico con los mismos datos. En pantalla se ve dividido en <strong>páginas A4 numeradas</strong> («Página 1 de 2»), cada una con su cabecera y su pie con la fecha. El PDF tiene el mismo aspecto, aunque puede cortar las páginas en otro punto.</p>
+<h3 id="manual-usuario--el-grafico-se-adapta-a-lo-que-miras">El gráfico se adapta a lo que miras</h3>
+<p>El gráfico cuenta lo que tiene sentido para los datos que ves. Si filtras por una sola área o por un solo estado, un anillo entero o una barra única no dirían nada, así que Matilda cambia a otro desglose: el tiempo por día, o las tareas por plazo.</p>
 <h3 id="manual-usuario--si-no-sale-nada">Si no sale nada</h3>
 <p>Cuando ningún dato cumple los filtros, Matilda te lo dice y desactiva los botones de salida.</p>
 <p><figure><img src="img/informe-vacio.png" alt="Un informe sin datos: aviso amarillo que sugiere ampliar las fechas" loading="lazy"><figcaption>Aviso cuando el filtro no devuelve datos</figcaption></figure></p>
@@ -147,8 +149,8 @@
 </section>
 <section id="referencia" class="capitulo"><h1 id="referencia--guia-de-referencia">Guía de referencia</h1>
 <p>Aquí se describe, de forma precisa, todo lo que hay en Matilda. Si quieres aprender a hacer algo paso a paso, mira el <a href="#manual-usuario">manual de usuario</a> o el <a href="#tutorial">tutorial</a>.</p>
-<h2 id="referencia--la-barra-superior">La barra superior</h2>
-<p>Está en todas las pantallas.</p>
+<h2 id="referencia--el-menu-lateral-y-la-barra-superior">El menú lateral y la barra superior</h2>
+<p>El menú lateral (a la izquierda) y la barra superior están en todas las pantallas. En pantallas estrechas el menú pasa a la parte de abajo.</p>
 <div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
 <thead>
 <tr>
@@ -157,12 +159,12 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Matilda</strong> (logotipo)</td>
+<td>Logotipo (la flor, arriba del menú lateral)</td>
 <td>Vuelve a la pantalla «Hoy».</td>
 </tr>
 <tr>
-<td><strong>Hoy · Planes · Enfoque · Biblioteca · Informes</strong></td>
-<td>Cambian de pantalla. «Planes» agrupa las tareas y la agenda.</td>
+<td><strong>Hoy · Planes · Enfoque · Biblioteca · Informes</strong> (menú lateral)</td>
+<td>Cambian de pantalla. La activa se marca con una pestaña clara. «Planes» agrupa las tareas y la agenda.</td>
 </tr>
 <tr>
 <td><strong>?</strong></td>
@@ -487,7 +489,7 @@
 </thead>
 <tbody><tr>
 <td>Apariencia</td>
-<td>Tu nombre; color (Dedalera, Bosque, Mar, Atardecer, Uva); modo oscuro; tamaño de letra (14 a 22 px).</td>
+<td>Tu nombre; color (Bosque, Lavanda, Rosa o Salvia); modo oscuro; tamaño de letra (14 a 22 px).</td>
 </tr>
 <tr>
 <td>Tus metas</td>
@@ -723,8 +725,8 @@
 <tbody><tr>
 <td><code>paleta</code></td>
 <td>texto</td>
-<td><code>foxglove</code>, <code>bosque</code>, <code>mar</code>, <code>atardecer</code>, <code>uva</code></td>
-<td>Color de la aplicación.</td>
+<td><code>bosque</code>, <code>lavanda</code>, <code>rosa</code>, <code>salvia</code></td>
+<td>Color de la aplicación. Si llega otro valor (de una versión anterior), se usa <code>bosque</code>.</td>
 </tr>
 <tr>
 <td><code>oscuro</code></td>
@@ -851,7 +853,7 @@
 <tr>
 <td><code>color</code></td>
 <td>texto</td>
-<td>Color en hexadecimal, por ejemplo <code>#C73871</code>.</td>
+<td>Color en hexadecimal, por ejemplo <code>#7F8F57</code>.</td>
 </tr>
 <tr>
 <td><code>cuadernos</code></td>
@@ -1012,7 +1014,8 @@ python3 -m http.server 8000
 }
 </code></pre>
 <blockquote>
-<p><strong>No abras <code>index.html</code> con doble clic</strong> (dirección <code>file://</code>). Los navegadores bloquean los módulos de JavaScript en ese caso y verás la página vacía.</p>
+<p><strong>No abras <code>index.html</code> con doble clic</strong> (dirección <code>file://</code>). Los navegadores bloquean los módulos de JavaScript en ese caso y la página no funciona. Matilda lo detecta y te lo explica en pantalla, con el comando que hace falta.</p>
+<p>Lo mismo vale para <code>laboratorio.html</code> y <code>pruebas.html</code>.</p>
 </blockquote>
 <h2 id="instalacion--configuracion">Configuración</h2>
 <p>Matilda <strong>no tiene archivos de configuración</strong>. Lo que se puede ajustar es:</p>
@@ -1195,6 +1198,8 @@ npm run docs
 <td>Matilda no tiene API: todo ocurre en el navegador.</td>
 </tr>
 </tbody></table></div>
+<h2 id="desarrolladores--aspecto">Aspecto</h2>
+<p>Colores, letras, bordes y sombras salen de un solo archivo, <code>css/001-tokens.css</code>. La paleta es botánica (crema, bosque, salvia, lavanda y rosa empolvado) con Instrument Serif para los títulos y DM Sans para el texto. Para cambiar un color o una letra, se cambia ahí. La ayuda navegable usa la misma paleta en <code>documentacion/plantilla/estilo.css</code>.</p>
 <h2 id="desarrolladores--estructura-del-proyecto">Estructura del proyecto</h2>
 <div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
 <thead>

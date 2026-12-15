@@ -2,7 +2,8 @@
 import { claveDia, sumarDias, rachaActual, mejorRacha } from "../componentes/index.js";
 
 const CLAVE = "matilda.v1";
-export const COLORES_MATERIA = ["#C73871", "#40654A", "#1F6F8B", "#A8471C", "#6D4A9C", "#C4A524"];
+export const COLORES_MATERIA = ["#7F8F57", "#8E8AC0", "#C99A94", "#434D36", "#B7A267", "#6E8B8A"];
+export const PALETAS = ["bosque", "lavanda", "rosa", "salvia"];
 
 export const PIEZAS = { metas: "Tu meta de hoy", proximas: "Lo que viene", frase: "Frase", atajos: "A un toque", rachas: "Rachas", logros: "Tus logros" };
 export const ATAJOS = { concentrar: "Empezar a concentrarme", ultima: "Abrir mi última libreta", libreta: "Nueva libreta", tarea: "Apuntar una tarea", agenda: "Ver mi agenda", actividad: "Ver mi camino" };
@@ -43,7 +44,7 @@ export function estadoInicial() {
   return {
     version: 1,
     perfil: { nombre: "" },
-    ajustes: { paleta: "foxglove", oscuro: false, letra: 16, metaTareas: 3, metaMinutos: 60 },
+    ajustes: { paleta: "bosque", oscuro: false, letra: 16, metaTareas: 3, metaMinutos: 60 },
     accesos: [],
     tareas: [],
     plazos: {},        // id de tarea -> { dia, enPlazo }
@@ -72,6 +73,7 @@ export function normalizar(datos) {
       if (dado && typeof dado === "object" && !Array.isArray(dado)) base[clave] = { ...valor, ...dado };
     }
   }
+  if (!PALETAS.includes(base.ajustes.paleta)) base.ajustes.paleta = "bosque"; // paletas de versiones anteriores
   base.pizarra = revisarPizarra(base.pizarra, Boolean(datos.pizarra) && datos.pizarra.version !== 2);
   base.materias = base.materias.filter((m) => m && Array.isArray(m.cuadernos));
   if (!base.materias.length) base.materias = estadoInicial().materias;

@@ -41,12 +41,12 @@ const ESTILOS = `
   button { display: grid; justify-items: center; gap: .25rem; width: 100%; height: 100%; padding: 1rem .75rem;
            border-radius: 1.25rem; align-content: start; }
   .medalla { width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-content: center;
-             font-size: 1.6rem; background: var(--surface-alt, #D5DCDF); }
+             font-size: 1.6rem; background: var(--surface-alt, #DCDFCB); }
   .si .medalla { background: var(--warning, #E4C259); }
   .no .medalla { filter: grayscale(1); }
   small { font-size: .75rem; }
   em { font-size: .75rem; font-style: normal; font-weight: 600; }
-  .si em { color: var(--success, #40654A); }
+  .si em { color: var(--success, #4F6A3C); }
 `;
 
 definir("mt-insignia", Insignia);

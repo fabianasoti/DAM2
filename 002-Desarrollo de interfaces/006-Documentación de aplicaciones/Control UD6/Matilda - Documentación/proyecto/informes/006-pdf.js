@@ -7,8 +7,8 @@ import { formatearFechaHora, formatearValor } from "./002-formato.js";
 import { graficoAImagen } from "./005-graficos.js";
 
 const ES_NUMERICA = (c) => c.tipo === "numero" || c.tipo === "minutos" || c.tipo === "porcentaje";
-const COLOR_TINTA = "#224653";
-const COLOR_RESALTE = "#C73871";
+const COLOR_TINTA = "#363E2B";
+const COLOR_RESALTE = "#434D36";
 
 function bloqueSeccion(s, imagen, titulo) {
   const idioma = s.idioma;
@@ -39,10 +39,10 @@ function bloqueSeccion(s, imagen, titulo) {
   cuerpo.push(filaSuma(`${t("total", idioma)} (${s.recuento})`, s.totales, "totalTabla"));
 
   bloque.push({ table: { headerRows: 1, widths: [22, ...s.columnas.map((c) => (ES_NUMERICA(c) ? 66 : "*"))], body: cuerpo },
-    layout: { hLineColor: () => "#D5DCDF", vLineColor: () => "#D5DCDF", hLineWidth: () => 0.5, vLineWidth: () => 0.5,
+    layout: { hLineColor: () => "#DCDFCB", vLineColor: () => "#DCDFCB", hLineWidth: () => 0.5, vLineWidth: () => 0.5,
       fillColor: (fila) => (fila === 0 ? COLOR_TINTA : null), paddingTop: () => 2, paddingBottom: () => 2 },
     fontSize: 9 });
-  if (s.grafico && imagen) bloque.push({ image: imagen, width: 340, alignment: "center", margin: [0, 10, 0, 0], alt: `${s.grafico.titulo}` });
+  if (s.grafico && imagen) bloque.push({ image: imagen, width: 360, alignment: "center", margin: [0, 10, 0, 0], alt: `${s.grafico.titulo}` });
   return bloque;
 }
 
@@ -71,7 +71,7 @@ export function definicionPdf(modelo, imagenes = []) {
     styles: {
       titulo: { fontSize: 20, bold: true, color: COLOR_TINTA }, subtitulo: { fontSize: 15, bold: true, color: COLOR_TINTA },
       meta: { fontSize: 9, color: "#555555" }, cabeceraTabla: { bold: true, color: "#FFFFFF" },
-      grupo: { bold: true, fillColor: "#E8EEF2" }, subtotalTabla: { bold: true, fillColor: "#F3F5F6" }, totalTabla: { bold: true, fillColor: "#F7E3EC" }
+      grupo: { bold: true, fillColor: "#EEF0DE" }, subtotalTabla: { bold: true, fillColor: "#F5F6EC" }, totalTabla: { bold: true, fillColor: "#E4E8CD" }
     },
     content: contenido
   };

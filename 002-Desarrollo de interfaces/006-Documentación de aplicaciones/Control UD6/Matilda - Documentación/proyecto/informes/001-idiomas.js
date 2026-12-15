@@ -9,18 +9,14 @@ const TEXTOS = {
   es: {
     numero: "N.º", generado: "Generado el {fecha}", pagina: "Página {n} de {total}", filtros: "Filtros",
     sinFiltros: "Sin filtros", todos: "Todos", desde: "Desde", hasta: "Hasta",
-    subtotal: "Subtotal", total: "Total", recuento: "Recuento", lineas: "{n} líneas", linea: "1 línea",
-    grupo: "{titulo}: {valor}", sinDatos: "No hay datos con estos filtros.",
-    sugerencia: "Prueba a ampliar las fechas o a quitar algún filtro.", grafico: "Gráfico", si: "Sí", no: "No",
-    hoja: "Hoja", informeCompleto: "Informe completo", horas: "h", minutos: "min"
+    subtotal: "Subtotal", total: "Total", sinDatos: "No hay datos con estos filtros.",
+    sugerencia: "Prueba a ampliar las fechas o a quitar algún filtro.", grafico: "Gráfico", si: "Sí", no: "No", horas: "h", minutos: "min"
   },
   en: {
     numero: "No.", generado: "Generated on {fecha}", pagina: "Page {n} of {total}", filtros: "Filters",
     sinFiltros: "No filters", todos: "All", desde: "From", hasta: "To",
-    subtotal: "Subtotal", total: "Total", recuento: "Count", lineas: "{n} lines", linea: "1 line",
-    grupo: "{titulo}: {valor}", sinDatos: "There is no data for these filters.",
-    sugerencia: "Try a wider date range or remove a filter.", grafico: "Chart", si: "Yes", no: "No",
-    hoja: "Sheet", informeCompleto: "Full report", horas: "h", minutos: "min"
+    subtotal: "Subtotal", total: "Total", sinDatos: "There is no data for these filters.",
+    sugerencia: "Try a wider date range or remove a filter.", grafico: "Chart", si: "Yes", no: "No", horas: "h", minutos: "min"
   }
 };
 

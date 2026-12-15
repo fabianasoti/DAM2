@@ -11,7 +11,6 @@ const SIN_AREA = { es: "Sin área", en: "No area" };
 const nombreArea = (estado, id) => estado.materias.find((m) => m.id === id)?.nombre || "—";
 
 /** Lunes de la semana de un día, como "AAAA-MM-DD". */
-
 export function lunesDe(dia) {
   const retraso = (desdeClave(dia).getDay() + 6) % 7;
   return sumarDias(dia, -retraso);
@@ -38,7 +37,9 @@ export const ACTIVIDAD = {
   ],
   agrupar: { campo: "area", titulo: { es: "Área", en: "Area" } },
   orden: { campo: "dia" },
-  grafico: { tipo: "barras", por: "grupo", valor: "minutos", titulo: { es: "Minutos de concentración por área", en: "Focus minutes by area" } }
+  grafico: { tipo: "barras", por: "grupo", valor: "minutos", titulo: { es: "Minutos de concentración por área", en: "Focus minutes by area" },
+    // Con una sola área, el desglose útil es el tiempo por día.
+    alternativa: { por: "dia", titulo: { es: "Minutos de concentración por día", en: "Focus minutes per day" } } }
 };
 
 const ESTADOS = { pendiente: { es: "Por hacer", en: "To do" }, curso: { es: "En curso", en: "In progress" }, hecho: { es: "Hecho", en: "Done" } };
@@ -70,7 +71,9 @@ export const TAREAS = {
   ],
   agrupar: { campo: "estado", titulo: { es: "Estado", en: "Status" }, orden: ["pendiente", "curso", "hecho"], valores: ESTADOS },
   orden: { campo: "limite" },
-  grafico: { tipo: "sectores", por: "grupo", valor: "cuenta", titulo: { es: "Tareas por estado", en: "Tasks by status" } }
+  grafico: { tipo: "sectores", por: "grupo", valor: "cuenta", titulo: { es: "Tareas por estado", en: "Tasks by status" },
+    // Con un solo estado, un anillo entero no cuenta nada: se muestra cómo van de plazo.
+    alternativa: { tipo: "barras", por: "plazo", titulo: { es: "Tareas por plazo", en: "Tasks by deadline" } } }
 };
 
 export const DIARIO = {
@@ -106,4 +109,3 @@ export const COMPLETO = {
   informes: [ACTIVIDAD, TAREAS, DIARIO]
 };
 
-export const INFORMES = [ACTIVIDAD, TAREAS, DIARIO];

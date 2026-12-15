@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Matilda</title>
+  <circle cx="100" cy="100" r="96" fill="#F4F4EC"/><circle cx="100" cy="100" r="90" fill="none" stroke="#434D36" stroke-width="4"/>
+  <circle cx="100" cy="100" r="58" fill="#C4CD99"/>
+  <g transform="translate(100 98) scale(1.5)">
+    <g transform="translate(3 3)" fill="#AFACD5"><ellipse id="p" cx="0" cy="-22" rx="12" ry="22"/><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(120)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(240)"/><use href="#p" transform="rotate(300)"/></g>
+    <g fill="none" stroke="#434D36" stroke-width="2.4" stroke-linejoin="round"><use href="#p"/><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(120)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(240)"/><use href="#p" transform="rotate(300)"/></g>
+    <circle r="7" fill="#C4CD99" stroke="#434D36" stroke-width="2.4"/>
+  </g>
+  <path d="M58 156q42 26 84 0" fill="none" stroke="#434D36" stroke-width="4" stroke-linecap="round"/>
+</svg>

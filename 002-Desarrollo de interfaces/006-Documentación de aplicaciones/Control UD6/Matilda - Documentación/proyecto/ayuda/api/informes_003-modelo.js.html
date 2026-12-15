@@ -36,7 +36,8 @@
  *     filtros: [{ id, tipo: "rango" | "seleccion", campo, titulo, opciones? }],
  *     columnas: [{ campo, titulo, tipo, total?: "suma", valores?: {clave: {es, en}} }],
  *     agrupar?: { campo, titulo, orden? }, orden?: { campo, descendente? },
- *     grafico?: { tipo: "barras" | "sectores" | "lineas", por: "grupo" | campo, valor: "cuenta" | campo, titulo } }
+ *     grafico?: { tipo: "barras" | "sectores" | "lineas", por: "grupo" | campo, valor: "cuenta" | campo, titulo,
+ *                 alternativa?: { tipo, por, valor, titulo } } }  // alternativa: se usa si la principal tiene un solo punto
  */
 import { texto, t, idiomaValido } from "./001-idiomas.js";
 import { formatearValor } from "./002-formato.js";
@@ -72,21 +73,33 @@ function sumarColumnas(columnas, filas) {
   return sumas;
 }
 
-function datosGrafico(definicion, grupos, filas, columnas, idioma) {
-  const g = definicion.grafico;
-  if (!g || !filas.length) return null;
+/** Los puntos (etiqueta y valor) de un gráfico, según cómo se pida: por grupo o por el valor de una columna. */
+function puntosGrafico(g, grupos, filas, columnas, idioma) {
   const valorDe = (lista) => (g.valor === "cuenta" ? lista.length : lista.reduce((total, f) => total + (Number(f[g.valor]) || 0), 0));
-  let puntos;
-  if (g.por === "grupo") {
-    puntos = grupos.map((grupo) => ({ etiqueta: grupo.titulo, valor: valorDe(grupo.filas.map((f) => f.datos)) }));
-  } else {
-    const columna = columnas.find((c) => c.campo === g.por);
-    const mapa = new Map();
-    for (const fila of filas) mapa.set(fila[g.por], [...(mapa.get(fila[g.por]) || []), fila]);
-    puntos = [...mapa.entries()].sort((a, b) => comparar(a[0], b[0]))
-      .map(([clave, lista]) => ({ etiqueta: etiquetaValor(columna, clave, idioma), valor: valorDe(lista) }));
+  if (g.por === "grupo") return grupos.map((grupo) => ({ etiqueta: grupo.titulo, valor: valorDe(grupo.filas.map((f) => f.datos)) }));
+  const columna = columnas.find((c) => c.campo === g.por);
+  const mapa = new Map();
+  for (const fila of filas) mapa.set(fila[g.por], [...(mapa.get(fila[g.por]) || []), fila]);
+  return [...mapa.entries()].sort((a, b) => comparar(a[0], b[0]))
+    .map(([clave, lista]) => ({ etiqueta: etiquetaValor(columna, clave, idioma), valor: valorDe(lista) }));
+}
+
+/**
+ * El gráfico del informe. Un gráfico de una sola categoría no cuenta nada (un anillo entero, una línea
+ * con un punto), así que se usa la alternativa de la definición, si la hay, y si no se cambia el tipo.
+ */
+function datosGrafico(definicion, grupos, filas, columnas, idioma) {
+  const principal = definicion.grafico;
+  if (!principal || !filas.length) return null;
+  let g = principal;
+  let puntos = puntosGrafico(g, grupos, filas, columnas, idioma);
+  if (puntos.length &lt; 2 &amp;&amp; principal.alternativa) {
+    g = { ...principal, ...principal.alternativa };
+    puntos = puntosGrafico(g, grupos, filas, columnas, idioma);
   }
-  return { tipo: g.tipo, titulo: texto(g.titulo, idioma), etiquetas: puntos.map((p) => p.etiqueta),
+  let tipo = g.tipo;
+  if (puntos.length &lt; 2 &amp;&amp; (tipo === "sectores" || tipo === "lineas")) tipo = "barras";
+  return { tipo, titulo: texto(g.titulo, idioma), etiquetas: puntos.map((p) => p.etiqueta),
     valores: puntos.map((p) => Math.round(p.valor * 100) / 100), formato: g.formato || "numero" };
 }
 
@@ -184,7 +197,7 @@ export function esVacio(modelo) {
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Anillo.html">Anillo</a></li><li><a href="ComponenteBase.html">ComponenteBase</a></li><li><a href="Insignia.html">Insignia</a></li><li><a href="Kanban.html">Kanban</a></li><li><a href="Racha.html">Racha</a></li><li><a href="Temporizador.html">Temporizador</a></li></ul><h3>Global</h3><ul><li><a href="global.html#$">$</a></li><li><a href="global.html#COMPLETO">COMPLETO</a></li><li><a href="global.html#IDIOMAS">IDIOMAS</a></li><li><a href="global.html#METODOS">METODOS</a></li><li><a href="global.html#PALETA">PALETA</a></li><li><a href="global.html#PLUGIN_VALORES">PLUGIN_VALORES</a></li><li><a href="global.html#TUTORIALES">TUTORIALES</a></li><li><a href="global.html#arrastre">arrastre</a></li><li><a href="global.html#claveDia">claveDia</a></li><li><a href="global.html#coincideTarea">coincideTarea</a></li><li><a href="global.html#confirmar">confirmar</a></li><li><a href="global.html#construirCombinado">construirCombinado</a></li><li><a href="global.html#construirInforme">construirInforme</a></li><li><a href="global.html#crearGrafico">crearGrafico</a></li><li><a href="global.html#definicionPdf">definicionPdf</a></li><li><a href="global.html#descargar">descargar</a></li><li><a href="global.html#describirGrafico">describirGrafico</a></li><li><a href="global.html#dibujarFiltros">dibujarFiltros</a></li><li><a href="global.html#dibujarInforme">dibujarInforme</a></li><li><a href="global.html#etiquetaValor">etiquetaValor</a></li><li><a href="global.html#exportarCsv">exportarCsv</a></li><li><a href="global.html#exportarExcel">exportarExcel</a></li><li><a href="global.html#exportarHtml">exportarHtml</a></li><li><a href="global.html#fechaCercana">fechaCercana</a></li><li><a href="global.html#filasTabla">filasTabla</a></li><li><a href="global.html#formatearFecha">formatearFecha</a></li><li><a href="global.html#formatearMinutos">formatearMinutos</a></li><li><a href="global.html#formatearValor">formatearValor</a></li><li><a href="global.html#generarPdf">generarPdf</a></li><li><a href="global.html#graficoAImagen">graficoAImagen</a></li><li><a href="global.html#iniciarAyuda">iniciarAyuda</a></li><li><a href="global.html#iniciarInformes">iniciarInformes</a></li><li><a href="global.html#iniciarPizarra">iniciarPizarra</a></li><li><a href="global.html#iniciarTutorial">iniciarTutorial</a></li><li><a href="global.html#lunesDe">lunesDe</a></li><li><a href="global.html#nombreArchivo">nombreArchivo</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#opcionesFiltro">opcionesFiltro</a></li><li><a href="global.html#rachaActual">rachaActual</a></li><li><a href="global.html#rachaPlazos">rachaPlazos</a></li><li><a href="global.html#reducirImagen">reducirImagen</a></li><li><a href="global.html#revisarLogros">revisarLogros</a></li><li><a href="global.html#revisarPizarra">revisarPizarra</a></li><li><a href="global.html#revisarPlazos">revisarPlazos</a></li><li><a href="global.html#siguienteNombre">siguienteNombre</a></li><li><a href="global.html#simplificar">simplificar</a></li><li><a href="global.html#t">t</a></li><li><a href="global.html#tablaNueva">tablaNueva</a></li><li><a href="global.html#tablaPlana">tablaPlana</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#tiempoPorTarea">tiempoPorTarea</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Anillo.html">Anillo</a></li><li><a href="ComponenteBase.html">ComponenteBase</a></li><li><a href="Insignia.html">Insignia</a></li><li><a href="Kanban.html">Kanban</a></li><li><a href="Racha.html">Racha</a></li><li><a href="Temporizador.html">Temporizador</a></li></ul><h3>Global</h3><ul><li><a href="global.html#$">$</a></li><li><a href="global.html#COMPLETO">COMPLETO</a></li><li><a href="global.html#IDIOMAS">IDIOMAS</a></li><li><a href="global.html#METODOS">METODOS</a></li><li><a href="global.html#PLUGIN_VALORES">PLUGIN_VALORES</a></li><li><a href="global.html#TUTORIALES">TUTORIALES</a></li><li><a href="global.html#arrastre">arrastre</a></li><li><a href="global.html#claveDia">claveDia</a></li><li><a href="global.html#coincideTarea">coincideTarea</a></li><li><a href="global.html#confirmar">confirmar</a></li><li><a href="global.html#construirCombinado">construirCombinado</a></li><li><a href="global.html#construirInforme">construirInforme</a></li><li><a href="global.html#crearGrafico">crearGrafico</a></li><li><a href="global.html#datosGrafico">datosGrafico</a></li><li><a href="global.html#definicionPdf">definicionPdf</a></li><li><a href="global.html#descargar">descargar</a></li><li><a href="global.html#describirGrafico">describirGrafico</a></li><li><a href="global.html#dibujarFiltros">dibujarFiltros</a></li><li><a href="global.html#dibujarInforme">dibujarInforme</a></li><li><a href="global.html#etiquetaValor">etiquetaValor</a></li><li><a href="global.html#exportarCsv">exportarCsv</a></li><li><a href="global.html#exportarExcel">exportarExcel</a></li><li><a href="global.html#exportarHtml">exportarHtml</a></li><li><a href="global.html#fechaCercana">fechaCercana</a></li><li><a href="global.html#filasTabla">filasTabla</a></li><li><a href="global.html#formatearFecha">formatearFecha</a></li><li><a href="global.html#formatearMinutos">formatearMinutos</a></li><li><a href="global.html#formatearValor">formatearValor</a></li><li><a href="global.html#generarPdf">generarPdf</a></li><li><a href="global.html#graficoAImagen">graficoAImagen</a></li><li><a href="global.html#iniciarAyuda">iniciarAyuda</a></li><li><a href="global.html#iniciarInformes">iniciarInformes</a></li><li><a href="global.html#iniciarPizarra">iniciarPizarra</a></li><li><a href="global.html#iniciarTutorial">iniciarTutorial</a></li><li><a href="global.html#lunesDe">lunesDe</a></li><li><a href="global.html#nombreArchivo">nombreArchivo</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#opcionesFiltro">opcionesFiltro</a></li><li><a href="global.html#puntosGrafico">puntosGrafico</a></li><li><a href="global.html#rachaActual">rachaActual</a></li><li><a href="global.html#rachaPlazos">rachaPlazos</a></li><li><a href="global.html#reducirImagen">reducirImagen</a></li><li><a href="global.html#revisarLogros">revisarLogros</a></li><li><a href="global.html#revisarPizarra">revisarPizarra</a></li><li><a href="global.html#revisarPlazos">revisarPlazos</a></li><li><a href="global.html#siguienteNombre">siguienteNombre</a></li><li><a href="global.html#simplificar">simplificar</a></li><li><a href="global.html#t">t</a></li><li><a href="global.html#tablaNueva">tablaNueva</a></li><li><a href="global.html#tablaPlana">tablaPlana</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#tiempoPorTarea">tiempoPorTarea</a></li></ul>
 </nav>
 
 <br class="clear">

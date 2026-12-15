@@ -204,7 +204,7 @@
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_010-definiciones-informes.js.html">js/010-definiciones-informes.js</a>, <a href="js_010-definiciones-informes.js.html#line102">line 102</a>
+        <a href="js_010-definiciones-informes.js.html">js/010-definiciones-informes.js</a>, <a href="js_010-definiciones-informes.js.html#line105">line 105</a>
     </li></ul></dd>
     
 
@@ -350,69 +350,6 @@ el navegador frene la pestaña en segundo plano.
 
         
             
-<h4 class="name" id="PALETA"><span class="type-signature">(constant) </span>PALETA<span class="type-signature"></span></h4>
-
-
-
-
-<div class="description">
-    Gráficos con Chart.js. La librería se carga aparte (lib/chart.umd.js) y se usa como global.
-El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HTML.
-</div>
-
-
-
-
-
-
-
-<dl class="details">
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-    <dt class="tag-source">Source:</dt>
-    <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_005-graficos.js.html">informes/005-graficos.js</a>, <a href="informes_005-graficos.js.html#line5">line 5</a>
-    </li></ul></dd>
-    
-
-    
-
-    
-
-    
-</dl>
-
-
-
-
-
-
-        
-            
 <h4 class="name" id="PLUGIN_VALORES"><span class="type-signature">(constant) </span>PLUGIN_VALORES<span class="type-signature"></span></h4>
 
 
@@ -457,7 +394,7 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_005-graficos.js.html">informes/005-graficos.js</a>, <a href="informes_005-graficos.js.html#line8">line 8</a>
+        <a href="informes_005-graficos.js.html">informes/005-graficos.js</a>, <a href="informes_005-graficos.js.html#line10">line 10</a>
     </li></ul></dd>
     
 
@@ -781,7 +718,7 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line211">line 211</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line213">line 213</a>
     </li></ul></dd>
     
 
@@ -957,7 +894,7 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line138">line 138</a>
+        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line151">line 151</a>
     </li></ul></dd>
     
 
@@ -1045,7 +982,7 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line66">line 66</a>
+        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line79">line 79</a>
     </li></ul></dd>
     
 
@@ -1081,7 +1018,7 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
     
 
     
-    <h4 class="name" id="crearGrafico"><span class="type-signature"></span>crearGrafico<span class="signature">(g, opciones<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {HTMLCanvasElement}</span></h4>
+    <h4 class="name" id="crearGrafico"><span class="type-signature"></span>crearGrafico<span class="signature">()</span><span class="type-signature"></span></h4>
     
 
     
@@ -1089,7 +1026,7 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
 
 
 <div class="description">
-    Dibuja un gráfico en un canvas con Chart.js.
+    Dibuja el gráfico en un <canvas> y lo devuelve.
 </div>
 
 
@@ -1098,98 +1035,6 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
 
 
 
-
-
-    <h5>Parameters:</h5>
-    
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-        <th>Attributes</th>
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>g</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">Object</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Datos del gráfico (modelo.grafico).</td>
-        </tr>
-
-    
-
-        <tr>
-            
-                <td class="name"><code>opciones</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">object</span>
-
-
-            
-            </td>
-
-            
-                <td class="attributes">
-                
-                    &lt;optional><br>
-                
-
-                
-
-                
-                </td>
-            
-
-            
-
-            <td class="description last">Tamaño en píxeles, tema "claro" u "oscuro" y color de fondo.</td>
-        </tr>
-
-    
-    </tbody>
-</table>
 
 
 
@@ -1250,28 +1095,95 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
 
 
 
-<h5>Returns:</h5>
+
+
+
+
 
         
-<div class="param-desc">
-    El lienzo ya dibujado.
+            
+
+    
+
+    
+    <h4 class="name" id="datosGrafico"><span class="type-signature"></span>datosGrafico<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    El gráfico del informe. Un gráfico de una sola categoría no cuenta nada (un anillo entero, una línea
+con un punto), así que se usa la alternativa de la definición, si la hay, y si no se cambia el tipo.
 </div>
 
 
 
-<dl>
-    <dt>
-        Type
-    </dt>
-    <dd>
-        
-<span class="param-type">HTMLCanvasElement</span>
 
 
-    </dd>
-</dl>
+
+
+
+
+
+
+
+
+<dl class="details">
 
     
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line63">line 63</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1637,7 +1549,7 @@ El mismo gráfico se ve en pantalla y se convierte en imagen para el PDF y el HT
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_005-graficos.js.html">informes/005-graficos.js</a>, <a href="informes_005-graficos.js.html#line69">line 69</a>
+        <a href="informes_005-graficos.js.html">informes/005-graficos.js</a>, <a href="informes_005-graficos.js.html#line64">line 64</a>
     </li></ul></dd>
     
 
@@ -1975,7 +1887,7 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line19">line 19</a>
+        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line20">line 20</a>
     </li></ul></dd>
     
 
@@ -3408,7 +3320,7 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
     
 
     
-    <h4 class="name" id="graficoAImagen"><span class="type-signature"></span>graficoAImagen<span class="signature">(g)</span><span class="type-signature"> &rarr; {string}</span></h4>
+    <h4 class="name" id="graficoAImagen"><span class="type-signature"></span>graficoAImagen<span class="signature">()</span><span class="type-signature"></span></h4>
     
 
     
@@ -3416,7 +3328,7 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
 
 
 <div class="description">
-    Convierte un gráfico en una imagen PNG con fondo blanco, para el PDF y el HTML descargado.
+    Imagen PNG (data URL) con fondo blanco, para el PDF y el HTML descargado.
 </div>
 
 
@@ -3425,55 +3337,6 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
 
 
 
-
-
-    <h5>Parameters:</h5>
-    
-
-<table class="params">
-    <thead>
-    <tr>
-        
-        <th>Name</th>
-        
-
-        <th>Type</th>
-
-        
-
-        
-
-        <th class="last">Description</th>
-    </tr>
-    </thead>
-
-    <tbody>
-    
-
-        <tr>
-            
-                <td class="name"><code>g</code></td>
-            
-
-            <td class="type">
-            
-                
-<span class="param-type">object</span>
-
-
-            
-            </td>
-
-            
-
-            
-
-            <td class="description last">Datos del gráfico (modelo.grafico).</td>
-        </tr>
-
-    
-    </tbody>
-</table>
 
 
 
@@ -3509,7 +3372,7 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_005-graficos.js.html">informes/005-graficos.js</a>, <a href="informes_005-graficos.js.html#line64">line 64</a>
+        <a href="informes_005-graficos.js.html">informes/005-graficos.js</a>, <a href="informes_005-graficos.js.html#line59">line 59</a>
     </li></ul></dd>
     
 
@@ -3534,28 +3397,6 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
 
 
 
-<h5>Returns:</h5>
-
-        
-<div class="param-desc">
-    Data URL de la imagen.
-</div>
-
-
-
-<dl>
-    <dt>
-        Type
-    </dt>
-    <dd>
-        
-<span class="param-type">string</span>
-
-
-    </dd>
-</dl>
-
-    
 
 
 
@@ -4397,7 +4238,7 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_010-definiciones-informes.js.html">js/010-definiciones-informes.js</a>, <a href="js_010-definiciones-informes.js.html#line15">line 15</a>
+        <a href="js_010-definiciones-informes.js.html">js/010-definiciones-informes.js</a>, <a href="js_010-definiciones-informes.js.html#line14">line 14</a>
     </li></ul></dd>
     
 
@@ -4573,7 +4414,7 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line64">line 64</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line65">line 65</a>
     </li></ul></dd>
     
 
@@ -4661,7 +4502,95 @@ La paginación mide el contenido, así que es aproximada: el PDF puede cortar en
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line130">line 130</a>
+        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line143">line 143</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="puntosGrafico"><span class="type-signature"></span>puntosGrafico<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    Los puntos (etiqueta y valor) de un gráfico, según cómo se pida: por grupo o por el valor de una columna.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="informes_003-modelo.js.html">informes/003-modelo.js</a>, <a href="informes_003-modelo.js.html#line49">line 49</a>
     </li></ul></dd>
     
 
@@ -4838,7 +4767,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line134">line 134</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line136">line 136</a>
     </li></ul></dd>
     
 
@@ -5014,7 +4943,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line191">line 191</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line193">line 193</a>
     </li></ul></dd>
     
 
@@ -5102,7 +5031,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line23">line 23</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line24">line 24</a>
     </li></ul></dd>
     
 
@@ -5190,7 +5119,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line124">line 124</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line126">line 126</a>
     </li></ul></dd>
     
 
@@ -5278,7 +5207,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line103">line 103</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line105">line 105</a>
     </li></ul></dd>
     
 
@@ -5366,7 +5295,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line206">line 206</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line208">line 208</a>
     </li></ul></dd>
     
 
@@ -5454,7 +5383,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_001-idiomas.js.html">informes/001-idiomas.js</a>, <a href="informes_001-idiomas.js.html#line32">line 32</a>
+        <a href="informes_001-idiomas.js.html">informes/001-idiomas.js</a>, <a href="informes_001-idiomas.js.html#line28">line 28</a>
     </li></ul></dd>
     
 
@@ -5789,7 +5718,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="informes_001-idiomas.js.html">informes/001-idiomas.js</a>, <a href="informes_001-idiomas.js.html#line39">line 39</a>
+        <a href="informes_001-idiomas.js.html">informes/001-idiomas.js</a>, <a href="informes_001-idiomas.js.html#line35">line 35</a>
     </li></ul></dd>
     
 
@@ -5877,7 +5806,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line199">line 199</a>
+        <a href="js_001-datos.js.html">js/001-datos.js</a>, <a href="js_001-datos.js.html#line201">line 201</a>
     </li></ul></dd>
     
 
@@ -6148,7 +6077,7 @@ y también las que han vencido sin terminar (esas cortan la racha).
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Anillo.html">Anillo</a></li><li><a href="ComponenteBase.html">ComponenteBase</a></li><li><a href="Insignia.html">Insignia</a></li><li><a href="Kanban.html">Kanban</a></li><li><a href="Racha.html">Racha</a></li><li><a href="Temporizador.html">Temporizador</a></li></ul><h3>Global</h3><ul><li><a href="global.html#$">$</a></li><li><a href="global.html#COMPLETO">COMPLETO</a></li><li><a href="global.html#IDIOMAS">IDIOMAS</a></li><li><a href="global.html#METODOS">METODOS</a></li><li><a href="global.html#PALETA">PALETA</a></li><li><a href="global.html#PLUGIN_VALORES">PLUGIN_VALORES</a></li><li><a href="global.html#TUTORIALES">TUTORIALES</a></li><li><a href="global.html#arrastre">arrastre</a></li><li><a href="global.html#claveDia">claveDia</a></li><li><a href="global.html#coincideTarea">coincideTarea</a></li><li><a href="global.html#confirmar">confirmar</a></li><li><a href="global.html#construirCombinado">construirCombinado</a></li><li><a href="global.html#construirInforme">construirInforme</a></li><li><a href="global.html#crearGrafico">crearGrafico</a></li><li><a href="global.html#definicionPdf">definicionPdf</a></li><li><a href="global.html#descargar">descargar</a></li><li><a href="global.html#describirGrafico">describirGrafico</a></li><li><a href="global.html#dibujarFiltros">dibujarFiltros</a></li><li><a href="global.html#dibujarInforme">dibujarInforme</a></li><li><a href="global.html#etiquetaValor">etiquetaValor</a></li><li><a href="global.html#exportarCsv">exportarCsv</a></li><li><a href="global.html#exportarExcel">exportarExcel</a></li><li><a href="global.html#exportarHtml">exportarHtml</a></li><li><a href="global.html#fechaCercana">fechaCercana</a></li><li><a href="global.html#filasTabla">filasTabla</a></li><li><a href="global.html#formatearFecha">formatearFecha</a></li><li><a href="global.html#formatearMinutos">formatearMinutos</a></li><li><a href="global.html#formatearValor">formatearValor</a></li><li><a href="global.html#generarPdf">generarPdf</a></li><li><a href="global.html#graficoAImagen">graficoAImagen</a></li><li><a href="global.html#iniciarAyuda">iniciarAyuda</a></li><li><a href="global.html#iniciarInformes">iniciarInformes</a></li><li><a href="global.html#iniciarPizarra">iniciarPizarra</a></li><li><a href="global.html#iniciarTutorial">iniciarTutorial</a></li><li><a href="global.html#lunesDe">lunesDe</a></li><li><a href="global.html#nombreArchivo">nombreArchivo</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#opcionesFiltro">opcionesFiltro</a></li><li><a href="global.html#rachaActual">rachaActual</a></li><li><a href="global.html#rachaPlazos">rachaPlazos</a></li><li><a href="global.html#reducirImagen">reducirImagen</a></li><li><a href="global.html#revisarLogros">revisarLogros</a></li><li><a href="global.html#revisarPizarra">revisarPizarra</a></li><li><a href="global.html#revisarPlazos">revisarPlazos</a></li><li><a href="global.html#siguienteNombre">siguienteNombre</a></li><li><a href="global.html#simplificar">simplificar</a></li><li><a href="global.html#t">t</a></li><li><a href="global.html#tablaNueva">tablaNueva</a></li><li><a href="global.html#tablaPlana">tablaPlana</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#tiempoPorTarea">tiempoPorTarea</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Anillo.html">Anillo</a></li><li><a href="ComponenteBase.html">ComponenteBase</a></li><li><a href="Insignia.html">Insignia</a></li><li><a href="Kanban.html">Kanban</a></li><li><a href="Racha.html">Racha</a></li><li><a href="Temporizador.html">Temporizador</a></li></ul><h3>Global</h3><ul><li><a href="global.html#$">$</a></li><li><a href="global.html#COMPLETO">COMPLETO</a></li><li><a href="global.html#IDIOMAS">IDIOMAS</a></li><li><a href="global.html#METODOS">METODOS</a></li><li><a href="global.html#PLUGIN_VALORES">PLUGIN_VALORES</a></li><li><a href="global.html#TUTORIALES">TUTORIALES</a></li><li><a href="global.html#arrastre">arrastre</a></li><li><a href="global.html#claveDia">claveDia</a></li><li><a href="global.html#coincideTarea">coincideTarea</a></li><li><a href="global.html#confirmar">confirmar</a></li><li><a href="global.html#construirCombinado">construirCombinado</a></li><li><a href="global.html#construirInforme">construirInforme</a></li><li><a href="global.html#crearGrafico">crearGrafico</a></li><li><a href="global.html#datosGrafico">datosGrafico</a></li><li><a href="global.html#definicionPdf">definicionPdf</a></li><li><a href="global.html#descargar">descargar</a></li><li><a href="global.html#describirGrafico">describirGrafico</a></li><li><a href="global.html#dibujarFiltros">dibujarFiltros</a></li><li><a href="global.html#dibujarInforme">dibujarInforme</a></li><li><a href="global.html#etiquetaValor">etiquetaValor</a></li><li><a href="global.html#exportarCsv">exportarCsv</a></li><li><a href="global.html#exportarExcel">exportarExcel</a></li><li><a href="global.html#exportarHtml">exportarHtml</a></li><li><a href="global.html#fechaCercana">fechaCercana</a></li><li><a href="global.html#filasTabla">filasTabla</a></li><li><a href="global.html#formatearFecha">formatearFecha</a></li><li><a href="global.html#formatearMinutos">formatearMinutos</a></li><li><a href="global.html#formatearValor">formatearValor</a></li><li><a href="global.html#generarPdf">generarPdf</a></li><li><a href="global.html#graficoAImagen">graficoAImagen</a></li><li><a href="global.html#iniciarAyuda">iniciarAyuda</a></li><li><a href="global.html#iniciarInformes">iniciarInformes</a></li><li><a href="global.html#iniciarPizarra">iniciarPizarra</a></li><li><a href="global.html#iniciarTutorial">iniciarTutorial</a></li><li><a href="global.html#lunesDe">lunesDe</a></li><li><a href="global.html#nombreArchivo">nombreArchivo</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#opcionesFiltro">opcionesFiltro</a></li><li><a href="global.html#puntosGrafico">puntosGrafico</a></li><li><a href="global.html#rachaActual">rachaActual</a></li><li><a href="global.html#rachaPlazos">rachaPlazos</a></li><li><a href="global.html#reducirImagen">reducirImagen</a></li><li><a href="global.html#revisarLogros">revisarLogros</a></li><li><a href="global.html#revisarPizarra">revisarPizarra</a></li><li><a href="global.html#revisarPlazos">revisarPlazos</a></li><li><a href="global.html#siguienteNombre">siguienteNombre</a></li><li><a href="global.html#simplificar">simplificar</a></li><li><a href="global.html#t">t</a></li><li><a href="global.html#tablaNueva">tablaNueva</a></li><li><a href="global.html#tablaPlana">tablaPlana</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#tiempoPorTarea">tiempoPorTarea</a></li></ul>
 </nav>
 
 <br class="clear">

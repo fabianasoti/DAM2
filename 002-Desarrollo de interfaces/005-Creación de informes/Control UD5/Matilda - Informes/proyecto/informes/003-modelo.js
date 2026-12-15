@@ -8,7 +8,8 @@
  *     filtros: [{ id, tipo: "rango" | "seleccion", campo, titulo, opciones? }],
  *     columnas: [{ campo, titulo, tipo, total?: "suma", valores?: {clave: {es, en}} }],
  *     agrupar?: { campo, titulo, orden? }, orden?: { campo, descendente? },
- *     grafico?: { tipo: "barras" | "sectores" | "lineas", por: "grupo" | campo, valor: "cuenta" | campo, titulo } }
+ *     grafico?: { tipo: "barras" | "sectores" | "lineas", por: "grupo" | campo, valor: "cuenta" | campo, titulo,
+ *                 alternativa?: { tipo, por, valor, titulo } } }  // alternativa: se usa si la principal tiene un solo punto
  */
 import { texto, t, idiomaValido } from "./001-idiomas.js";
 import { formatearValor } from "./002-formato.js";
@@ -44,21 +45,33 @@ function sumarColumnas(columnas, filas) {
   return sumas;
 }
 
-function datosGrafico(definicion, grupos, filas, columnas, idioma) {
-  const g = definicion.grafico;
-  if (!g || !filas.length) return null;
+/** Los puntos (etiqueta y valor) de un gráfico, según cómo se pida: por grupo o por el valor de una columna. */
+function puntosGrafico(g, grupos, filas, columnas, idioma) {
   const valorDe = (lista) => (g.valor === "cuenta" ? lista.length : lista.reduce((total, f) => total + (Number(f[g.valor]) || 0), 0));
-  let puntos;
-  if (g.por === "grupo") {
-    puntos = grupos.map((grupo) => ({ etiqueta: grupo.titulo, valor: valorDe(grupo.filas.map((f) => f.datos)) }));
-  } else {
-    const columna = columnas.find((c) => c.campo === g.por);
-    const mapa = new Map();
-    for (const fila of filas) mapa.set(fila[g.por], [...(mapa.get(fila[g.por]) || []), fila]);
-    puntos = [...mapa.entries()].sort((a, b) => comparar(a[0], b[0]))
-      .map(([clave, lista]) => ({ etiqueta: etiquetaValor(columna, clave, idioma), valor: valorDe(lista) }));
+  if (g.por === "grupo") return grupos.map((grupo) => ({ etiqueta: grupo.titulo, valor: valorDe(grupo.filas.map((f) => f.datos)) }));
+  const columna = columnas.find((c) => c.campo === g.por);
+  const mapa = new Map();
+  for (const fila of filas) mapa.set(fila[g.por], [...(mapa.get(fila[g.por]) || []), fila]);
+  return [...mapa.entries()].sort((a, b) => comparar(a[0], b[0]))
+    .map(([clave, lista]) => ({ etiqueta: etiquetaValor(columna, clave, idioma), valor: valorDe(lista) }));
+}
+
+/**
+ * El gráfico del informe. Un gráfico de una sola categoría no cuenta nada (un anillo entero, una línea
+ * con un punto), así que se usa la alternativa de la definición, si la hay, y si no se cambia el tipo.
+ */
+function datosGrafico(definicion, grupos, filas, columnas, idioma) {
+  const principal = definicion.grafico;
+  if (!principal || !filas.length) return null;
+  let g = principal;
+  let puntos = puntosGrafico(g, grupos, filas, columnas, idioma);
+  if (puntos.length < 2 && principal.alternativa) {
+    g = { ...principal, ...principal.alternativa };
+    puntos = puntosGrafico(g, grupos, filas, columnas, idioma);
   }
-  return { tipo: g.tipo, titulo: texto(g.titulo, idioma), etiquetas: puntos.map((p) => p.etiqueta),
+  let tipo = g.tipo;
+  if (puntos.length < 2 && (tipo === "sectores" || tipo === "lineas")) tipo = "barras";
+  return { tipo, titulo: texto(g.titulo, idioma), etiquetas: puntos.map((p) => p.etiqueta),
     valores: puntos.map((p) => Math.round(p.valor * 100) / 100), formato: g.formato || "numero" };
 }
 

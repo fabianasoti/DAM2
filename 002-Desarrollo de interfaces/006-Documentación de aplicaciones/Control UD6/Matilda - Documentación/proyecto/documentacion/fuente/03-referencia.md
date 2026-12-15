@@ -5,14 +5,14 @@ descripcion: Descripción precisa de cada pantalla, opción y función de Matild
 
 Aquí se describe, de forma precisa, todo lo que hay en Matilda. Si quieres aprender a hacer algo paso a paso, mira el [manual de usuario](manual-usuario.md) o el [tutorial](tutorial.md).
 
-## La barra superior
+## El menú lateral y la barra superior
 
-Está en todas las pantallas.
+El menú lateral (a la izquierda) y la barra superior están en todas las pantallas. En pantallas estrechas el menú pasa a la parte de abajo.
 
 | Elemento | Qué hace |
 |---|---|
-| **Matilda** (logotipo) | Vuelve a la pantalla «Hoy». |
-| **Hoy · Planes · Enfoque · Biblioteca · Informes** | Cambian de pantalla. «Planes» agrupa las tareas y la agenda. |
+| Logotipo (la flor, arriba del menú lateral) | Vuelve a la pantalla «Hoy». |
+| **Hoy · Planes · Enfoque · Biblioteca · Informes** (menú lateral) | Cambian de pantalla. La activa se marca con una pestaña clara. «Planes» agrupa las tareas y la agenda. |
 | **?** | Abre la ayuda de la pantalla en la que estás. Atajo: <kbd>F1</kbd>. |
 | Reloj (solo con un bloque en marcha) | Muestra el tiempo que queda y lleva a «Enfoque». |
 | **Nueva tarea** | Abre un formulario rápido: título, área y fecha límite. Incluye también «Nueva libreta». |
@@ -138,7 +138,7 @@ Una insignia conseguida no se pierde.
 
 | Apartado | Opciones |
 |---|---|
-| Apariencia | Tu nombre; color (Dedalera, Bosque, Mar, Atardecer, Uva); modo oscuro; tamaño de letra (14 a 22 px). |
+| Apariencia | Tu nombre; color (Bosque, Lavanda, Rosa o Salvia); modo oscuro; tamaño de letra (14 a 22 px). |
 | Tus metas | Tareas al día (1 a 20) y minutos de concentración al día (5 a 600). |
 | Tus áreas | Cambiar el nombre y el color, eliminar (siempre queda al menos una) y añadir. Al renombrar un área se actualizan sus tareas. |
 | Tus datos | **Descargar copia**, **Restaurar copia** y **Borrar todo**. |

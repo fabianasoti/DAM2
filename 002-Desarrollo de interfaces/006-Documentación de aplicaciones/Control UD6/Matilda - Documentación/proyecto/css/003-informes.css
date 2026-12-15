@@ -8,28 +8,28 @@
 
 /* Una página A4 a 96 puntos por pulgada (794 x 1123): la vista previa se parece al PDF. Siempre es blanca, como el papel. */
 .informe-paginas { display: grid; gap: 1.25rem; justify-items: center; margin-top: 1rem; overflow-x: auto; padding: .25rem .25rem 1rem; }
-.informe-hoja { box-sizing: border-box; width: 794px; height: 1123px; flex: none; display: flex; flex-direction: column; background: #fff; color: #224653;
+.informe-hoja { box-sizing: border-box; width: 794px; height: 1123px; flex: none; display: flex; flex-direction: column; background: #fff; color: #363E2B;
   padding: 32px 48px 22px; border-radius: .4rem; box-shadow: 0 8px 28px var(--sombra, rgb(34 70 83 / .12)); border: 1px solid var(--border); }
 .informe-cuerpo { flex: 1; overflow: hidden; }
 .informe-medida { position: absolute; left: -99999px; top: 0; visibility: hidden; }
 .informe-hoja h2, .informe-hoja h3 { font-family: var(--font-display); margin: .75rem 0 .25rem; }
 .informe-hoja h2 { font-size: 1.7rem; } .informe-hoja h3 { font-size: 1.3rem; }
-.informe-cabecera, .informe-pie { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; color: #667b84; }
-.informe-cabecera { border-bottom: 2px solid #C73871; padding-bottom: .4rem; margin-bottom: .75rem; }
-.informe-marca { font-weight: 700; color: #C73871; }
-.informe-pie { border-top: 1px solid #D5DCDF; padding-top: .4rem; margin-top: .75rem; }
-.informe-meta { margin: .15rem 0; font-size: .9rem; color: #4F6670; }
+.informe-cabecera, .informe-pie { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; color: #5E6652; }
+.informe-cabecera { border-bottom: 2px solid #434D36; padding-bottom: .4rem; margin-bottom: .75rem; }
+.informe-marca { font-weight: 700; color: #434D36; }
+.informe-pie { border-top: 1px solid #DCDFCB; padding-top: .4rem; margin-top: .75rem; }
+.informe-meta { margin: .15rem 0; font-size: .9rem; color: #5E6652; }
 .informe-seccion + .informe-seccion { margin-top: 1.25rem; }
 .informe-hoja table { border-collapse: collapse; width: 100%; margin: .6rem 0; font-size: .82rem; }
-.informe-hoja th, .informe-hoja td { border: 1px solid #D5DCDF; padding: .14rem .5rem; text-align: left; }
-.informe-hoja thead th { background: #224653; color: #fff; }
+.informe-hoja th, .informe-hoja td { border: 1px solid #DCDFCB; padding: .14rem .5rem; text-align: left; }
+.informe-hoja thead th { background: #434D36; color: #fff; }
 .informe-hoja .num { text-align: right; font-variant-numeric: tabular-nums; }
-.informe-hoja tr.grupo th { background: #E8EEF2; }
-.informe-hoja tr.subtotal th, .informe-hoja tr.subtotal td { background: #F3F5F6; font-weight: 700; }
-.informe-hoja tr.total th, .informe-hoja tr.total td { background: #F7E3EC; font-weight: 700; }
-.informe-hoja tbody tr:nth-child(even) td { background: #FBFCFC; }
+.informe-hoja tr.grupo th { background: #EEF0DE; }
+.informe-hoja tr.subtotal th, .informe-hoja tr.subtotal td { background: #F5F6EC; font-weight: 700; }
+.informe-hoja tr.total th, .informe-hoja tr.total td { background: #E4E8CD; font-weight: 700; }
+.informe-hoja tbody tr:nth-child(even) td { background: #FAFBF3; }
 .informe-grafico { margin: .5rem 0 0; text-align: center; }
-.informe-grafico canvas { width: 400px !important; max-width: 100%; height: auto !important; } /* Chart.js fija su tamaño en línea */
+.informe-grafico canvas { display: block; margin: 0 auto; width: 520px !important; max-width: 100%; height: auto !important; } /* Chart.js fija su tamaño en línea */
 .informe-vacio { background: #FBF0CC; border-radius: .75rem; padding: 1rem 1.25rem; margin: .75rem 0; color: #5a4a10; }
 .solo-lector { position: absolute; left: -9999px; }
 

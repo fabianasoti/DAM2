@@ -131,18 +131,18 @@ export class Kanban extends ComponenteBase {
 
 const ESTILOS = `
   .tablero { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
-  .columna { border-radius: 1.25rem; padding: .75rem; background: var(--col-pendiente, #F7E3EC); min-height: 10rem; }
+  .columna { border-radius: 1.25rem; padding: .75rem; background: var(--col-pendiente, #E4E8CD); min-height: 10rem; }
   .columna.curso { background: var(--col-curso, #FBF0CC); }
   .columna.hecho { background: var(--col-hecho, #DDEBE0); }
-  .columna.encima { outline: 3px dashed var(--cta, #C73871); }
+  .columna.encima { outline: 3px dashed var(--cta, #434D36); }
   h3 { margin: .25rem .25rem .75rem; font-size: 1rem; }
   .tarjeta { background: var(--surface, #fff); border-radius: 1rem; padding: .75rem; margin-bottom: .6rem;
              display: grid; gap: .35rem; cursor: grab; }
   h4 { margin: 0; font-size: .95rem; overflow-wrap: anywhere; }
   .materia { justify-self: start; font-size: .75rem; padding: .1rem .6rem; border-radius: 999px;
-             background: var(--surface-alt, #D5DCDF); }
+             background: var(--surface-alt, #DCDFCB); }
   .plazo { font-size: .75rem; }
-  .extra { font-size: .75rem; font-weight: 600; color: var(--success, #40654A); }
+  .extra { font-size: .75rem; font-weight: 600; color: var(--success, #4F6A3C); }
   .tarde { color: var(--danger-text, #C23B38); font-weight: 600; }
   .acciones { display: flex; gap: .3rem; flex-wrap: wrap; }
   .acciones button { font-size: .75rem; padding: .2rem .6rem; }

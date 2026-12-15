@@ -3,7 +3,7 @@ import { nuevoId, PIEZAS, ATAJOS } from "./001-datos.js";
 import { $, crear, avisar } from "./002-comun.js";
 
 /* Pegatinas pixel art: cada letra es un cuadrito de su color. */
-const COLORES = { r: "#DCA3B9", d: "#C73871", y: "#E4C259", o: "#ED9F77", g: "#86915D", a: "#224653", w: "#FFFFFF" };
+const COLORES = { r: "#DCA3B9", d: "#C73871", y: "#E4C259", o: "#ED9F77", g: "#86915D", a: "#434D36", w: "#FFFFFF" };
 export const DIBUJOS = {
   flor: ["..rr.rr..", ".rrrrrrr.", ".rrryrrr.", "..ryyyr..", ".rrryrrr.", ".rr.g.rr.", "....g.gg.", ".gg.ggg..", "..ggg....", "....g...."],
   sol: ["....o....", ".o.....o.", "...yyy...", "..yyyyy..", "o.yyyyy.o", "..yyyyy..", "...yyy...", ".o.....o.", "....o...."],

@@ -1,7 +1,7 @@
 /** La vista previa en pantalla (y para imprimir) y los controles de los filtros. */
 import { t, texto } from "./001-idiomas.js";
 import { formatearFechaHora, formatearValor } from "./002-formato.js";
-import { opcionesFiltro, esVacio } from "./003-modelo.js";
+import { opcionesFiltro } from "./003-modelo.js";
 import { crearGrafico, describirGrafico } from "./005-graficos.js";
 
 function el(etiqueta, atributos = {}, ...hijos) {
@@ -150,18 +150,18 @@ export function dibujarFiltros(definicion, datos, idioma, valoresIniciales = {},
       const desde = el("input", { type: "date", name: `${filtro.id}-desde`, value: valoresIniciales[filtro.id]?.desde || "" });
       const hasta = el("input", { type: "date", name: `${filtro.id}-hasta`, value: valoresIniciales[filtro.id]?.hasta || "" });
       for (const campo of [desde, hasta]) campo.addEventListener("change", alCambiar);
-      grupo.append(el("label", {}, `${texto(filtro.titulo, idioma)}: ${t("desde", idioma)}`, desde), el("label", {}, t("hasta", idioma), hasta));
+      // La ayuda (data-ayuda) va en la primera etiqueta del rango; quien use el componente decide qué hace con ella.
+      grupo.append(el("label", { "data-ayuda": filtro.ayuda || null }, `${texto(filtro.titulo, idioma)}: ${t("desde", idioma)}`, desde), el("label", {}, t("hasta", idioma), hasta));
       lectores.push([filtro.id, () => ({ desde: desde.value, hasta: hasta.value })]);
     } else {
       const selector = el("select", { name: filtro.id }, el("option", { value: "" }, t("todos", idioma)),
         ...opcionesFiltro(definicion, filtro, datos, idioma).map((o) => el("option", { value: o.valor }, o.titulo)));
       selector.value = valoresIniciales[filtro.id] || "";
       selector.addEventListener("change", alCambiar);
-      grupo.append(el("label", {}, texto(filtro.titulo, idioma), selector));
+      grupo.append(el("label", { "data-ayuda": filtro.ayuda || null }, texto(filtro.titulo, idioma), selector));
       lectores.push([filtro.id, () => selector.value]);
     }
   }
   return { nodo: grupo, leer: () => Object.fromEntries(lectores.map(([id, leer]) => [id, leer()])) };
 }
 
-export { esVacio };
