@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matilda · Laboratorio de componentes</title>
+  <link rel="icon" href="img/001-favicon.svg">
+  <link rel="stylesheet" href="css/001-tokens.css">
+  <link rel="stylesheet" href="css/002-estilo.css">
+  <script type="module" src="js/006-laboratorio.js"></script>
+</head>
+<body>
+  <header class="cabecera"><a class="marca" href="index.html">Laboratorio de componentes</a>
+    <nav class="enlaces" aria-label="Otras páginas"><a class="boton" href="index.html">Volver a la app</a><a class="boton" href="pruebas.html">Pruebas unitarias</a></nav></header>
+  <main class="laboratorio">
+    <form id="propiedades" class="tarjeta color1">
+      <label>Componente <select id="componente"></select></label>
+      <h3>Propiedades</h3>
+      <div id="campos"></div>
+      <h3 id="tituloMetodos">Métodos</h3>
+      <div id="metodos" class="fila"></div>
+    </form>
+    <div class="resultado">
+      <article class="tarjeta color3"><h3>Vista previa</h3><div id="escenario"></div></article>
+      <article class="tarjeta color2"><h3>Código</h3><pre><code id="codigo"></code></pre></article>
+      <article class="tarjeta color4"><h3>Eventos recibidos</h3><ul id="registro" class="lista" aria-live="polite"></ul></article>
+    </div>
+  </main>
+</body>
+</html>

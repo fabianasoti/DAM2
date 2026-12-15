@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: informes/003-modelo.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: informes/003-modelo.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * El modelo del informe: toma los datos, aplica los filtros, agrupa, numera las líneas
+ * y calcula recuentos, subtotales y totales. No dibuja nada: de lo que sale de aquí
+ * se encargan la vista, el PDF y las exportaciones, y por eso es fácil de probar.
+ *
+ * Definición de un informe:
+ *   { id, titulo: {es, en}, fuente: (datos) => [filas],
+ *     filtros: [{ id, tipo: "rango" | "seleccion", campo, titulo, opciones? }],
+ *     columnas: [{ campo, titulo, tipo, total?: "suma", valores?: {clave: {es, en}} }],
+ *     agrupar?: { campo, titulo, orden? }, orden?: { campo, descendente? },
+ *     grafico?: { tipo: "barras" | "sectores" | "lineas", por: "grupo" | campo, valor: "cuenta" | campo, titulo } }
+ */
+import { texto, t, idiomaValido } from "./001-idiomas.js";
+import { formatearValor } from "./002-formato.js";
+
+const comparar = (a, b) => (a &lt; b ? -1 : a > b ? 1 : 0);
+
+/** Texto que se ve de un valor de una columna (por ejemplo "pendiente" -> "Por hacer"). */
+export function etiquetaValor(columna, valor, idioma) {
+  if (columna?.valores &amp;&amp; columna.valores[valor] !== undefined) return texto(columna.valores[valor], idioma);
+  return formatearValor(valor, columna?.tipo, idioma);
+}
+
+function pasaFiltros(fila, filtros, valores) {
+  for (const filtro of filtros || []) {
+    const elegido = valores?.[filtro.id];
+    if (elegido === undefined || elegido === null || elegido === "") continue;
+    if (filtro.tipo === "rango") {
+      const dato = fila[filtro.campo];
+      if (elegido.desde &amp;&amp; (!dato || dato &lt; elegido.desde)) return false;
+      if (elegido.hasta &amp;&amp; (!dato || dato > elegido.hasta)) return false;
+    } else if (fila[filtro.campo] !== elegido) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function sumarColumnas(columnas, filas) {
+  const sumas = {};
+  for (const columna of columnas) {
+    if (columna.total === "suma") sumas[columna.campo] = filas.reduce((total, f) => total + (Number(f[columna.campo]) || 0), 0);
+  }
+  return sumas;
+}
+
+function datosGrafico(definicion, grupos, filas, columnas, idioma) {
+  const g = definicion.grafico;
+  if (!g || !filas.length) return null;
+  const valorDe = (lista) => (g.valor === "cuenta" ? lista.length : lista.reduce((total, f) => total + (Number(f[g.valor]) || 0), 0));
+  let puntos;
+  if (g.por === "grupo") {
+    puntos = grupos.map((grupo) => ({ etiqueta: grupo.titulo, valor: valorDe(grupo.filas.map((f) => f.datos)) }));
+  } else {
+    const columna = columnas.find((c) => c.campo === g.por);
+    const mapa = new Map();
+    for (const fila of filas) mapa.set(fila[g.por], [...(mapa.get(fila[g.por]) || []), fila]);
+    puntos = [...mapa.entries()].sort((a, b) => comparar(a[0], b[0]))
+      .map(([clave, lista]) => ({ etiqueta: etiquetaValor(columna, clave, idioma), valor: valorDe(lista) }));
+  }
+  return { tipo: g.tipo, titulo: texto(g.titulo, idioma), etiquetas: puntos.map((p) => p.etiqueta),
+    valores: puntos.map((p) => Math.round(p.valor * 100) / 100), formato: g.formato || "numero" };
+}
+
+/** Crea el modelo de un informe. `ahora` se puede cambiar en las pruebas. */
+export function construirInforme(definicion, datos, filtros = {}, idioma = "es", ahora = new Date()) {
+  idioma = idiomaValido(idioma);
+  const columnas = definicion.columnas.map((c) => ({ ...c, titulo: texto(c.titulo, idioma) }));
+  const todas = definicion.fuente(datos);
+  let filas = todas.filter((f) => pasaFiltros(f, definicion.filtros, filtros));
+
+  if (definicion.orden) {
+    const { campo, descendente } = definicion.orden;
+    filas = [...filas].sort((a, b) => (descendente ? -1 : 1) * comparar(a[campo], b[campo]));
+  }
+
+  // Los grupos salen en el orden indicado o, si no, ordenados por su valor.
+  let grupos;
+  if (definicion.agrupar) {
+    const { campo, orden } = definicion.agrupar;
+    const columna = definicion.columnas.find((c) => c.campo === campo) || definicion.agrupar;
+    const mapa = new Map();
+    for (const fila of filas) mapa.set(fila[campo], [...(mapa.get(fila[campo]) || []), fila]);
+    let claves = [...mapa.keys()];
+    claves = orden ? orden.filter((k) => mapa.has(k)).concat(claves.filter((k) => !orden.includes(k))) : claves.sort(comparar);
+    grupos = claves.map((clave) => ({ clave, titulo: etiquetaValor(columna, clave, idioma) || "—", datos: mapa.get(clave) }));
+  } else {
+    grupos = [{ clave: "", titulo: "", datos: filas }];
+  }
+
+  // Numeración continua a través de los grupos.
+  let n = 0;
+  grupos = grupos.map((grupo) => {
+    const lineas = grupo.datos.map((fila) => {
+      n += 1;
+      return { n, datos: fila,
+        textos: columnas.map((c) => etiquetaValor(c, fila[c.campo], idioma)),
+        valores: columnas.map((c) => fila[c.campo]) };
+    });
+    return { clave: grupo.clave, titulo: grupo.titulo, filas: lineas, recuento: lineas.length,
+      subtotales: sumarColumnas(columnas, grupo.datos) };
+  });
+
+  const modelo = {
+    id: definicion.id, idioma, generado: ahora, titulo: texto(definicion.titulo, idioma),
+    descripcion: texto(definicion.descripcion, idioma),
+    // Las etiquetas «Subtotal» y «Total» ocupan las columnas de texto que hay antes de la primera suma.
+    spanEtiqueta: 1 + (columnas.findIndex((c) => c.total === "suma") >= 0 ? columnas.findIndex((c) => c.total === "suma") : columnas.length),
+    agrupado: Boolean(definicion.agrupar), tituloGrupo: definicion.agrupar ? texto(definicion.agrupar.titulo, idioma) : "",
+    filtros: (definicion.filtros || []).map((f) => {
+      const v = filtros?.[f.id];
+      let valor = t("todos", idioma);
+      if (f.tipo === "rango" &amp;&amp; v &amp;&amp; (v.desde || v.hasta)) {
+        valor = `${v.desde ? formatearValor(v.desde, "fecha", idioma) : "…"} → ${v.hasta ? formatearValor(v.hasta, "fecha", idioma) : "…"}`;
+      } else if (f.tipo !== "rango" &amp;&amp; v) {
+        const opcion = Array.isArray(f.opciones) ? f.opciones.find((o) => o.valor === v) : null;
+        valor = opcion ? texto(opcion.titulo, idioma) : etiquetaValor(definicion.columnas.find((c) => c.campo === f.campo), v, idioma);
+      }
+      return { id: f.id, etiqueta: texto(f.titulo, idioma), valor, activo: valor !== t("todos", idioma) };
+    }),
+    columnas, grupos, recuento: n,
+    totales: sumarColumnas(columnas, filas),
+    vacio: n === 0
+  };
+  modelo.grafico = datosGrafico(definicion, grupos, filas, definicion.columnas, idioma);
+  return modelo;
+}
+
+/** Los valores posibles de un filtro de selección, tomados de los propios datos. */
+export function opcionesFiltro(definicion, filtro, datos, idioma = "es") {
+  if (Array.isArray(filtro.opciones)) return filtro.opciones.map((o) => ({ valor: o.valor, titulo: texto(o.titulo, idioma) }));
+  const columna = definicion.columnas.find((c) => c.campo === filtro.campo);
+  const valores = [...new Set(definicion.fuente(datos).map((f) => f[filtro.campo]).filter((v) => v !== "" &amp;&amp; v !== undefined))].sort(comparar);
+  return valores.map((valor) => ({ valor, titulo: etiquetaValor(columna, valor, idioma) }));
+}
+
+/** Un informe formado por varios (subinformes) que comparten filtros. */
+export function construirCombinado(combinado, datos, filtros = {}, idioma = "es", ahora = new Date()) {
+  idioma = idiomaValido(idioma);
+  return { combinado: true, id: combinado.id, idioma, generado: ahora, titulo: texto(combinado.titulo, idioma),
+    descripcion: texto(combinado.descripcion, idioma),
+    secciones: combinado.informes.map((d) => construirInforme(d, datos, filtros, idioma, ahora)),
+    vacio: false };
+}
+
+export function esVacio(modelo) {
+  return modelo.combinado ? modelo.secciones.every((s) => s.vacio) : modelo.vacio;
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Anillo.html">Anillo</a></li><li><a href="ComponenteBase.html">ComponenteBase</a></li><li><a href="Insignia.html">Insignia</a></li><li><a href="Kanban.html">Kanban</a></li><li><a href="Racha.html">Racha</a></li><li><a href="Temporizador.html">Temporizador</a></li></ul><h3>Global</h3><ul><li><a href="global.html#$">$</a></li><li><a href="global.html#COMPLETO">COMPLETO</a></li><li><a href="global.html#IDIOMAS">IDIOMAS</a></li><li><a href="global.html#METODOS">METODOS</a></li><li><a href="global.html#PALETA">PALETA</a></li><li><a href="global.html#PLUGIN_VALORES">PLUGIN_VALORES</a></li><li><a href="global.html#TUTORIALES">TUTORIALES</a></li><li><a href="global.html#arrastre">arrastre</a></li><li><a href="global.html#claveDia">claveDia</a></li><li><a href="global.html#coincideTarea">coincideTarea</a></li><li><a href="global.html#confirmar">confirmar</a></li><li><a href="global.html#construirCombinado">construirCombinado</a></li><li><a href="global.html#construirInforme">construirInforme</a></li><li><a href="global.html#crearGrafico">crearGrafico</a></li><li><a href="global.html#definicionPdf">definicionPdf</a></li><li><a href="global.html#descargar">descargar</a></li><li><a href="global.html#describirGrafico">describirGrafico</a></li><li><a href="global.html#dibujarFiltros">dibujarFiltros</a></li><li><a href="global.html#dibujarInforme">dibujarInforme</a></li><li><a href="global.html#etiquetaValor">etiquetaValor</a></li><li><a href="global.html#exportarCsv">exportarCsv</a></li><li><a href="global.html#exportarExcel">exportarExcel</a></li><li><a href="global.html#exportarHtml">exportarHtml</a></li><li><a href="global.html#fechaCercana">fechaCercana</a></li><li><a href="global.html#filasTabla">filasTabla</a></li><li><a href="global.html#formatearFecha">formatearFecha</a></li><li><a href="global.html#formatearMinutos">formatearMinutos</a></li><li><a href="global.html#formatearValor">formatearValor</a></li><li><a href="global.html#generarPdf">generarPdf</a></li><li><a href="global.html#graficoAImagen">graficoAImagen</a></li><li><a href="global.html#iniciarAyuda">iniciarAyuda</a></li><li><a href="global.html#iniciarInformes">iniciarInformes</a></li><li><a href="global.html#iniciarPizarra">iniciarPizarra</a></li><li><a href="global.html#iniciarTutorial">iniciarTutorial</a></li><li><a href="global.html#lunesDe">lunesDe</a></li><li><a href="global.html#nombreArchivo">nombreArchivo</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#opcionesFiltro">opcionesFiltro</a></li><li><a href="global.html#rachaActual">rachaActual</a></li><li><a href="global.html#rachaPlazos">rachaPlazos</a></li><li><a href="global.html#reducirImagen">reducirImagen</a></li><li><a href="global.html#revisarLogros">revisarLogros</a></li><li><a href="global.html#revisarPizarra">revisarPizarra</a></li><li><a href="global.html#revisarPlazos">revisarPlazos</a></li><li><a href="global.html#siguienteNombre">siguienteNombre</a></li><li><a href="global.html#simplificar">simplificar</a></li><li><a href="global.html#t">t</a></li><li><a href="global.html#tablaNueva">tablaNueva</a></li><li><a href="global.html#tablaPlana">tablaPlana</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#tiempoPorTarea">tiempoPorTarea</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

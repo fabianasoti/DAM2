@@ -10,12 +10,12 @@ wiki / archivo ──► Markdown ──► preguntas y respuestas ──► afi
 
 | Paso de clase | En esta aplicación |
 |---|---|
-| `001 request.py` (descargar el .md) | Pestaña **Datos**: scrap de una wiki (API de MediaWiki) o subida de un archivo |
-| `002 qa.py` (preguntas y respuestas) | Pestaña **Preguntas y respuestas**: generación + revisión con 👍/👎 |
-| `003 afinar.py` (QLoRA → GGUF → Ollama) | Pestaña **Afinado**: barra de progreso, gráfica de loss y registro |
+| `001 request.py` (descargar el .md) | Paso **1 · Datos**: scrap de una wiki (API de MediaWiki) o subida de un archivo |
+| `002 qa.py` (preguntas y respuestas) | Paso **2 · Preguntas**: generación + revisión con 👍/👎 |
+| `003 afinar.py` (QLoRA → GGUF → Ollama) | Paso **3 · Entrenar**: barra de progreso, gráfica de loss y registro |
 | `004 rag.py` (ChromaDB) | Botón «Indexar para el RAG» + opción «Usar RAG» en el chat |
-| `ollama run` | Pestaña **Chat**, con 👍/👎 en cada respuesta |
-| — | Pestaña **Paquete**: exportar el modelo afinado y usarlo en otro equipo |
+| `ollama run` | Paso **4 · Conversar**, con 👍/👎 en cada respuesta |
+| — | Paso **5 · Llevártela**: exportar el modelo afinado y usarlo en otro equipo |
 
 ## Dos equipos, un mismo programa
 
@@ -52,16 +52,16 @@ python servidor.py          # y abrir http://127.0.0.1:8090
 
 1. **Nuevo proyecto**: nombre `harry-potter`, tema «el universo de Harry Potter».
 2. **Datos** → descarga (por ejemplo, categoría `Pociones`, 30 páginas) → «Indexar para el RAG».
-3. **Preguntas y respuestas** → «Generar» → revisa con 👍 (aprobar) / 👎 (descartar) / Editar.
-4. **Afinado** → elige modelo y perfil → «Iniciar afinado». La primera vez descarga el modelo base y prepara
+3. **Preguntas** → «Crear preguntas» → revisa con 👍 (aprobar) / 👎 (descartar) / Editar.
+4. **Entrenar** → elige cuánto estudiar → «Empezar a entrenar». La primera vez descarga el modelo base y prepara
    llama.cpp (tarda). Al terminar crea el modelo en Ollama.
-5. **Chat** → elige el modelo afinado → pregunta. Valora las respuestas.
-6. **Paquete** → «Crear paquete .zip».
+5. **Conversar** → elige el modelo afinado → pregunta. Valora las respuestas.
+6. **Llevártela** → «Crear el archivo .zip».
 
 ### En tu equipo
 
-1. Copia el `.zip` al equipo, crea un proyecto y abre **Paquete** → pega la ruta del `.zip` → «Importar».
-2. En **Chat** aparece el modelo afinado. Para usar el RAG pulsa antes «Indexar para el RAG» (los documentos vienen en el paquete).
+1. Copia el `.zip` al equipo, crea un proyecto y abre el paso **Llevártela** → pega la ruta del `.zip` → «Importar».
+2. En **Conversar** aparece el modelo afinado. Para usar el RAG pulsa antes «Indexar para el RAG» (los documentos vienen en el paquete).
 
 ## Cómo aprende de tu feedback
 
@@ -71,7 +71,7 @@ El 👍/👎 **no cambia el modelo al instante**: se acumula para el siguiente a
 - 👎 en el chat → se registra; si escribes la respuesta correcta, esa corrección entra en el dataset.
 - 👎 en la revisión de preguntas generadas → se descarta y no se usa para entrenar.
 
-Tras valorar, vuelve a pulsar «Iniciar afinado» para que el modelo tenga en cuenta tus valoraciones.
+Tras valorar, vuelve a pulsar «Empezar a entrenar» para que el modelo tenga en cuenta tus valoraciones.
 
 ## Estructura
 

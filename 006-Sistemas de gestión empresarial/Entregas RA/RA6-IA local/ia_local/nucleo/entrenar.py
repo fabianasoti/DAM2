@@ -1,4 +1,7 @@
-# Afinado (fine-tuning) QLoRA de un modelo Qwen. Necesita una GPU NVIDIA con CUDA.
+# Afinado (fine-tuning) de un modelo Qwen con LoRA.
+#   - Con GPU NVIDIA (CUDA): QLoRA, el modelo se carga en 4 bits. Es el modo normal.
+#   - Sin GPU: LoRA en CPU con el modelo completo. Solo sirve para PRUEBAS con el modelo más pequeño
+#     (Qwen2.5-0.5B) y unos pocos ejemplos: es muchísimo más lento.
 #
 # Este programa se ejecuta APARTE (como subproceso de afinado.py): así, al terminar, se libera
 # toda la memoria de la GPU y, si algo falla, no se cae el servidor web.
@@ -22,7 +25,8 @@ SEMILLA = 42
 
 
 def informar(tipo, **datos):
-    print("@@" + json.dumps({"tipo": tipo, **datos}, ensure_ascii=False), flush=True)
+    # El "\n" inicial evita que el aviso se pegue a una barra de progreso que no haya terminado su línea
+    print("\n@@" + json.dumps({"tipo": tipo, **datos}, ensure_ascii=False), flush=True)
 
 
 def progreso(porcentaje, mensaje):
@@ -127,12 +131,13 @@ def entrenar(cfg, registros):
     from transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
                               Trainer, TrainingArguments, set_seed)
 
-    if not torch.cuda.is_available():
-        raise RuntimeError("No se detecta ninguna GPU NVIDIA con CUDA. El afinado QLoRA la necesita.")
     set_seed(SEMILLA)
     perfil = cfg["perfil"]
-    bf16 = torch.cuda.is_bf16_supported()
-    tipo = torch.bfloat16 if bf16 else torch.float16
+    gpu = torch.cuda.is_available()
+    bf16 = gpu and torch.cuda.is_bf16_supported()
+    tipo = (torch.bfloat16 if bf16 else torch.float16) if gpu else torch.float32
+    if not gpu:
+        print("AVISO: no hay GPU con CUDA. Se entrena con el procesador (modo de prueba, lento).", flush=True)
 
     tokenizador = AutoTokenizer.from_pretrained(cfg["modelo_base"])
     if tokenizador.pad_token is None:
@@ -142,15 +147,20 @@ def entrenar(cfg, registros):
     progreso(8, "Preparando el dataset")
     datos = preparar_dataset(registros, tokenizador, cfg["sistema"], perfil["contexto"])
 
-    progreso(10, "Cargando el modelo base en 4 bits")
-    modelo = AutoModelForCausalLM.from_pretrained(
-        cfg["modelo_base"], device_map={"": 0}, torch_dtype=tipo, attn_implementation="sdpa",
-        quantization_config=BitsAndBytesConfig(
-            load_in_4bit=True, bnb_4bit_quant_type="nf4",
-            bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=tipo))
-    modelo.config.use_cache = False
-    modelo = prepare_model_for_kbit_training(
-        modelo, use_gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False})
+    if gpu:
+        progreso(10, "Cargando el modelo base en 4 bits")
+        modelo = AutoModelForCausalLM.from_pretrained(
+            cfg["modelo_base"], device_map={"": 0}, torch_dtype=tipo, attn_implementation="sdpa",
+            quantization_config=BitsAndBytesConfig(
+                load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=tipo))
+        modelo.config.use_cache = False
+        modelo = prepare_model_for_kbit_training(
+            modelo, use_gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False})
+    else:
+        progreso(10, "Cargando el modelo base en el procesador")
+        modelo = AutoModelForCausalLM.from_pretrained(cfg["modelo_base"], torch_dtype=tipo)
+        modelo.config.use_cache = False
     modelo = get_peft_model(modelo, LoraConfig(
         r=perfil["rank"], lora_alpha=perfil["rank"] * 2, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
@@ -161,11 +171,11 @@ def entrenar(cfg, registros):
         per_device_train_batch_size=1, per_device_eval_batch_size=1,
         gradient_accumulation_steps=perfil["acumulacion"], learning_rate=perfil["learning_rate"],
         warmup_ratio=0.05, lr_scheduler_type="cosine", weight_decay=0.01, max_grad_norm=0.3,
-        optim="paged_adamw_8bit", bf16=bf16, fp16=not bf16,
-        gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
+        optim="paged_adamw_8bit" if gpu else "adamw_torch", bf16=bf16, fp16=gpu and not bf16, use_cpu=not gpu,
+        gradient_checkpointing=gpu, gradient_checkpointing_kwargs={"use_reentrant": False},
         logging_steps=2, save_strategy="epoch", eval_strategy="epoch", save_total_limit=1,
         load_best_model_at_end=True, metric_for_best_model="eval_loss", greater_is_better=False,
-        report_to="none", dataloader_num_workers=0, remove_unused_columns=False, seed=SEMILLA)
+        report_to="none", disable_tqdm=True, dataloader_num_workers=0, remove_unused_columns=False, seed=SEMILLA)
 
     entrenador = Trainer(
         model=modelo, args=argumentos, train_dataset=datos["train"], eval_dataset=datos["test"],

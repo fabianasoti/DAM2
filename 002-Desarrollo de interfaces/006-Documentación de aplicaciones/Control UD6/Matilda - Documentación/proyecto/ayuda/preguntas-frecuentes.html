@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas frecuentes · Ayuda de Matilda</title>
+<meta name="description" content="Respuestas a las dudas más habituales sobre Matilda.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="estilo.css">
+<script src="buscar.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"> Ayuda de Matilda</a>
+  <form class="buscador" role="search" id="formBuscar"><label for="buscar">Buscar en la ayuda</label><input id="buscar" type="search" autocomplete="off" placeholder="Buscar: informe, copia, tarea…" aria-controls="resultados"></form>
+  <a class="boton" href="../index.html">Volver a Matilda</a>
+</header>
+<div id="resultados" class="resultados" role="region" aria-label="Resultados de la búsqueda" aria-live="polite" hidden></div>
+<div class="pagina">
+  <nav class="menu" aria-label="Apartados de la ayuda"><ul><li><a href="index.html">Guía rápida de Matilda</a></li><li><a href="manual-usuario.html">Manual de usuario</a></li><li><a href="referencia.html">Guía de referencia</a></li><li><a href="tutorial.html">Tutorial: prepara y entrega un trabajo</a></li><li><a href="datos.html">Cómo se guardan los datos</a></li><li><a href="instalacion.html">Instalación, configuración y administración</a></li><li><a href="preguntas-frecuentes.html" aria-current="page">Preguntas frecuentes</a></li><li><a href="desarrolladores.html">Para quien mantiene el proyecto</a></li></ul><p class="extra"><a href="manual.html">Manual completo (para imprimir)</a><br><a href="manual.pdf">Manual en PDF</a><br><a href="api/index.html">Documentación del código</a></p></nav>
+  <main id="contenido" tabindex="-1">
+<h1 id="preguntas-frecuentes">Preguntas frecuentes</h1>
+<h2 id="donde-se-guardan-mis-datos">¿Dónde se guardan mis datos? <a class="ancla" href="#donde-se-guardan-mis-datos" aria-label="Enlace a esta sección">#</a></h2>
+<p>En tu navegador, en este equipo. No hay cuenta ni servidor. Más detalles en <a href="datos.html#donde-se-guarda">cómo se guardan los datos</a>.</p>
+<h2 id="que-pasa-si-borro-los-datos-del-navegador">¿Qué pasa si borro los datos del navegador? <a class="ancla" href="#que-pasa-si-borro-los-datos-del-navegador" aria-label="Enlace a esta sección">#</a></h2>
+<p>Pierdes todo lo de Matilda. Por eso conviene <a href="manual-usuario.html#hacer-una-copia-de-seguridad">hacer una copia de seguridad</a> de vez en cuando.</p>
+<h2 id="puedo-usar-matilda-en-el-movil-o-en-otro-ordenador">¿Puedo usar Matilda en el móvil o en otro ordenador? <a class="ancla" href="#puedo-usar-matilda-en-el-movil-o-en-otro-ordenador" aria-label="Enlace a esta sección">#</a></h2>
+<p>Se puede abrir en cualquier navegador moderno, pero cada navegador tiene sus propios datos. Para pasar lo tuyo de un sitio a otro, descarga una copia y restáurala.</p>
+<h2 id="por-que-no-se-guarda-mi-bloque-de-concentracion">¿Por qué no se guarda mi bloque de concentración? <a class="ancla" href="#por-que-no-se-guarda-mi-bloque-de-concentracion" aria-label="Enlace a esta sección">#</a></h2>
+<p>Los bloques de menos de un minuto no se guardan. Y si recargas la página con el reloj en marcha, ese bloque se pierde.</p>
+<h2 id="para-que-sirve-cada-metodo-de-concentracion">¿Para qué sirve cada método de concentración? <a class="ancla" href="#para-que-sirve-cada-metodo-de-concentracion" aria-label="Enlace a esta sección">#</a></h2>
+<p>Los explica la propia pantalla <strong>Enfoque</strong>. En resumen: Pomodoro, para arrancar y tareas cortas; 52 / 17, para leer o escribir con continuidad; Bloque profundo, para tareas difíciles; Flowtime, para trabajo creativo sin alarmas; y A tu medida, para tu propio ritmo.</p>
+<h2 id="como-cambio-las-areas">¿Cómo cambio las áreas? <a class="ancla" href="#como-cambio-las-areas" aria-label="Enlace a esta sección">#</a></h2>
+<p>En <strong>Ajustes → Tus áreas</strong>. Si cambias el nombre, sus tareas se actualizan. Si eliminas un área, se eliminan sus libretas pero se conservan las tareas.</p>
+<h2 id="que-diferencia-hay-entre-nueva-tarea-y-una-nota">¿Qué diferencia hay entre «Nueva tarea» y una nota? <a class="ancla" href="#que-diferencia-hay-entre-nueva-tarea-y-una-nota" aria-label="Enlace a esta sección">#</a></h2>
+<p>Una <strong>tarea</strong> es algo que hay que hacer, con fecha límite y estado. Una <strong>nota</strong> es algo que quieres recordar o escribir, y vive dentro de una libreta.</p>
+<h2 id="puedo-sacar-un-informe-de-un-solo-mes">¿Puedo sacar un informe de un solo mes? <a class="ancla" href="#puedo-sacar-un-informe-de-un-solo-mes" aria-label="Enlace a esta sección">#</a></h2>
+<p>Sí. En <strong>Informes</strong>, pon en el filtro de fechas el primer y el último día del mes y pulsa <strong>Generar informe</strong>.</p>
+<h2 id="que-formatos-puedo-usar-para-llevarme-un-informe">¿Qué formatos puedo usar para llevarme un informe? <a class="ancla" href="#que-formatos-puedo-usar-para-llevarme-un-informe" aria-label="Enlace a esta sección">#</a></h2>
+<p>PDF, Excel (<code>.xlsx</code>), CSV y HTML, y también imprimirlo. La vista previa, el PDF y la impresión llevan número de página; el Excel tiene una hoja por informe.</p>
+<h2 id="el-informe-sale-vacio">El informe sale vacío <a class="ancla" href="#el-informe-sale-vacio" aria-label="Enlace a esta sección">#</a></h2>
+<p>Ningún dato cumple los filtros. Matilda te avisa y desactiva los botones de salida. Amplía las fechas o quita algún filtro.</p>
+<h2 id="puedo-tener-el-informe-en-ingles">¿Puedo tener el informe en inglés? <a class="ancla" href="#puedo-tener-el-informe-en-ingles" aria-label="Enlace a esta sección">#</a></h2>
+<p>Sí. Elige <strong>English</strong> en el desplegable de idioma. Cambian los títulos, las columnas, las fechas y los números; los datos que escribiste, no.</p>
+<h2 id="el-excel-muestra-signos-raros">El Excel muestra signos raros <a class="ancla" href="#el-excel-muestra-signos-raros" aria-label="Enlace a esta sección">#</a></h2>
+<p>Abre el archivo <code>.xlsx</code> directamente. Si usas el CSV, ábrelo con «Datos → Desde texto» y elige UTF-8; el CSV lleva punto y coma como separador.</p>
+<h2 id="como-desactivo-el-modo-oscuro-o-cambio-el-color">¿Cómo desactivo el modo oscuro o cambio el color? <a class="ancla" href="#como-desactivo-el-modo-oscuro-o-cambio-el-color" aria-label="Enlace a esta sección">#</a></h2>
+<p>En <strong>Ajustes → Apariencia</strong>.</p>
+<h2 id="como-empiezo-de-cero">¿Cómo empiezo de cero? <a class="ancla" href="#como-empiezo-de-cero" aria-label="Enlace a esta sección">#</a></h2>
+<p><strong>Ajustes → Tus datos → Borrar todo</strong>. Pide confirmación y no se puede deshacer.</p>
+<h2 id="se-puede-ver-como-funciona-antes-de-meter-mis-cosas">¿Se puede ver cómo funciona antes de meter mis cosas? <a class="ancla" href="#se-puede-ver-como-funciona-antes-de-meter-mis-cosas" aria-label="Enlace a esta sección">#</a></h2>
+<p>Sí: <strong>Ajustes → Cargar datos de ejemplo</strong> (descarga antes una copia si ya tenías datos tuyos).</p>
+
+    <nav class="pasar" aria-label="Página anterior y siguiente"><a href="instalacion.html" rel="prev">← Instalación, configuración y administración</a><a href="desarrolladores.html" rel="next">Para quien mantiene el proyecto →</a></nav>
+  </main>
+  <nav class="indice" aria-labelledby="enEstaPagina"><h2 id="enEstaPagina">En esta página</h2><ul><li class="n2"><a href="#donde-se-guardan-mis-datos">¿Dónde se guardan mis datos?</a></li><li class="n2"><a href="#que-pasa-si-borro-los-datos-del-navegador">¿Qué pasa si borro los datos del navegador?</a></li><li class="n2"><a href="#puedo-usar-matilda-en-el-movil-o-en-otro-ordenador">¿Puedo usar Matilda en el móvil o en otro ordenador?</a></li><li class="n2"><a href="#por-que-no-se-guarda-mi-bloque-de-concentracion">¿Por qué no se guarda mi bloque de concentración?</a></li><li class="n2"><a href="#para-que-sirve-cada-metodo-de-concentracion">¿Para qué sirve cada método de concentración?</a></li><li class="n2"><a href="#como-cambio-las-areas">¿Cómo cambio las áreas?</a></li><li class="n2"><a href="#que-diferencia-hay-entre-nueva-tarea-y-una-nota">¿Qué diferencia hay entre «Nueva tarea» y una nota?</a></li><li class="n2"><a href="#puedo-sacar-un-informe-de-un-solo-mes">¿Puedo sacar un informe de un solo mes?</a></li><li class="n2"><a href="#que-formatos-puedo-usar-para-llevarme-un-informe">¿Qué formatos puedo usar para llevarme un informe?</a></li><li class="n2"><a href="#el-informe-sale-vacio">El informe sale vacío</a></li><li class="n2"><a href="#puedo-tener-el-informe-en-ingles">¿Puedo tener el informe en inglés?</a></li><li class="n2"><a href="#el-excel-muestra-signos-raros">El Excel muestra signos raros</a></li><li class="n2"><a href="#como-desactivo-el-modo-oscuro-o-cambio-el-color">¿Cómo desactivo el modo oscuro o cambio el color?</a></li><li class="n2"><a href="#como-empiezo-de-cero">¿Cómo empiezo de cero?</a></li><li class="n2"><a href="#se-puede-ver-como-funciona-antes-de-meter-mis-cosas">¿Se puede ver cómo funciona antes de meter mis cosas?</a></li></ul></nav>
+</div>
+<footer class="pie">Generado el 15 de diciembre de 2026 desde los archivos Markdown del proyecto.</footer>
+</body>
+</html>

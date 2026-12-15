@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Prueba de la ayuda</title>
+<style>body{font:13px monospace;margin:0}iframe{width:1280px;height:900px;border:0}pre{margin:0;padding:6px;background:#111;color:#8f8;white-space:pre-wrap}</style></head>
+<body><pre id="salida">arrancando…</pre><iframe id="app" title="app"></iframe>
+<script type="module">
+// Recorre la ayuda de la aplicación como lo haría una persona: botón ?, F1, ayuda de campos y tutoriales.
+const salida = document.querySelector("#salida"); const app = document.querySelector("#app");
+const resultados = []; const ok = (c, t) => resultados.push(`${c ? "OK   " : "FALLA"} ${t}`);
+const espera = (ms = 150) => new Promise((r) => setTimeout(r, ms));
+try {
+  const { datosDeMuestra } = await import("../proyecto/js/008-muestra.js");
+  localStorage.setItem("matilda.v1", JSON.stringify(datosDeMuestra("Ana")));
+  sessionStorage.setItem("matilda.dentro", "si");
+  await new Promise((r) => { app.onload = r; app.src = "../proyecto/index.html"; });
+  await espera(700);
+  const w = app.contentWindow, d = app.contentDocument, $ = (s) => d.querySelector(s);
+  const violaciones = []; d.addEventListener("securitypolicyviolation", (e) => violaciones.push(e.violatedDirective));
+  const tecla = (key, destino = d) => destino.dispatchEvent(new w.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+  const vistas = [...d.querySelectorAll("[data-vista]")].map((s) => s.dataset.vista);
+  ok(vistas.length === 8, `la aplicación tiene ${vistas.length} pantallas`);
+
+  for (const vista of vistas) {
+    d.querySelector(`[data-ir="${vista}"]`).click(); await espera(250);
+    $("#botonAyuda").click(); await espera(400);
+    const titulo = $("#ayudaTitulo").textContent;
+    ok(!$("#panelAyuda").hidden && titulo.length > 3 && titulo !== "Ayuda" && $("#ayudaCuerpo").textContent.length > 60, `«?» en ${vista}: abre «${titulo}»`);
+    ok(new URL($("#ayudaManual").href).pathname.endsWith(".html") && $("#ayudaManual").href.includes("referencia.html#"), `${vista}: enlaza con su apartado del manual`);
+    tecla("Escape"); await espera(100);
+    ok($("#panelAyuda").hidden, `${vista}: Esc cierra la ayuda`);
+  }
+
+  d.querySelector('[data-ir="informes"]').click(); await espera(250);
+  tecla("F1"); await espera(400);
+  ok(!$("#panelAyuda").hidden, "F1 abre la ayuda");
+  tecla("F1"); await espera(100);
+  ok($("#panelAyuda").hidden, "F1 otra vez la cierra");
+
+  // Ayuda de cada campo, en todas las pantallas
+  let campos = 0, vacios = 0;
+  for (const vista of vistas) {
+    d.querySelector(`[data-ir="${vista}"]`).click(); await espera(300);
+    for (const boton of d.querySelectorAll(`[data-vista="${vista}"] .ayuda-campo`)) {
+      boton.click(); await espera(120);
+      const nota = d.getElementById(boton.getAttribute("aria-controls"));
+      campos += 1;
+      if (nota.hidden || nota.textContent.length < 10 || nota.textContent.includes("Todavía no hay ayuda")) vacios += 1;
+      boton.click();
+    }
+  }
+  ok(campos >= 15 && vacios === 0, `ayuda de campo: ${campos} campos explicados, ${vacios} sin texto`);
+  // F1 con el foco en un campo enseña su explicación
+  d.querySelector('[data-ir="informes"]').click(); await espera(250);
+  $("#informeTipo").focus(); tecla("F1", $("#informeTipo")); await espera(500);
+  ok(!!$(".ayuda-campo-actual") && $(".ayuda-campo-actual").textContent.includes("Qué informe"), "F1 sobre un campo muestra su explicación");
+  tecla("Escape");
+
+  // Tutoriales: cada paso tiene que iluminar algo que se ve
+  const { TUTORIALES } = await import("../proyecto/js/013-tutorial.js");
+  for (const id of Object.keys(TUTORIALES)) {
+    d.querySelector('[data-ir="hoy"]').click(); await espera(250);
+    $("#botonAyuda").click(); await espera(400);
+    const boton = [...d.querySelectorAll("#ayudaTutoriales button")].find((b) => b.textContent.includes(TUTORIALES[id].titulo));
+    ok(!!boton, `tutorial «${id}»: aparece en la ayuda`); boton.click(); await espera(300);
+    let pasos = 0;
+    while ($(".tutorial-tarjeta")) {
+      pasos += 1;
+      const foco = $(".tutorial-foco"); const ancho = parseFloat(foco.style.width);
+      if (!(ancho > 20)) { ok(false, `tutorial «${id}», paso ${pasos}: el foco no tiene tamaño`); break; }
+      const siguiente = [...d.querySelectorAll(".tutorial-tarjeta button")].find((b) => b.textContent === "Siguiente" || b.textContent === "Terminar");
+      siguiente.click(); await espera(250);
+      if (pasos > 20) break;
+    }
+    ok(pasos === TUTORIALES[id].pasos.length, `tutorial «${id}»: ${pasos} de ${TUTORIALES[id].pasos.length} pasos mostrados y cerrado al terminar`);
+  }
+  // Salir con Escape
+  d.querySelector('[data-ir="hoy"]').click(); $("#botonAyuda").click(); await espera(300);
+  [...d.querySelectorAll("#ayudaTutoriales button")][0].click(); await espera(300); tecla("Escape"); await espera(150);
+  ok(!$(".tutorial"), "Esc sale del tutorial");
+
+  // La ayuda navegable responde
+  for (const pagina of ["index.html", "manual-usuario.html", "referencia.html", "tutorial.html", "datos.html", "instalacion.html", "preguntas-frecuentes.html", "desarrolladores.html", "manual.html", "manual.pdf", "api/index.html", "buscar.json", "contextual.json"]) {
+    const r = await fetch(`../proyecto/ayuda/${pagina}`); ok(r.ok, `ayuda/${pagina}: ${r.status}`);
+  }
+  ok(violaciones.length === 0, `sin bloqueos de la política de seguridad ${violaciones.join(",")}`);
+} catch (error) { resultados.push(`FALLA excepción: ${error.stack || error}`); }
+salida.textContent = `RESULTADOS\n${resultados.join("\n")}\nFIN`;
+</script></body></html>

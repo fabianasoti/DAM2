@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 590" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="13">
+  <title id="t">Modelo de datos de Matilda</title>
+  <desc id="d">Un área contiene libretas y cada libreta contiene notas. Las tareas se relacionan con un área por su nombre. Los bloques de concentración se relacionan con un área y, si la hay, con una tarea. Los plazos se relacionan con las tareas terminadas. Aparte hay citas, tiempo por día, logros, días de acceso, ajustes, perfil y pizarra.</desc>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#224653"/></marker></defs>
+  <style>
+    .c rect { fill: #fff; stroke: #224653; stroke-width: 2; rx: 10; } .c .h { fill: #224653; } .c .ht { fill: #fff; font-weight: 700; font-size: 14px; }
+    .c text { fill: #224653; } .l { stroke: #224653; stroke-width: 2; fill: none; } .e { fill: #4C626B; font-size: 12px; font-style: italic; }
+    .s rect { fill: #F7E3EC; stroke: #A82A5C; stroke-width: 2; rx: 10; stroke-dasharray: 6 4; } .s text { fill: #224653; }
+  </style>
+  <rect width="860" height="590" fill="#FBFAF6"/>
+  <g transform="translate(0,30)">
+  <g class="c"><rect x="320" y="20" width="220" height="104"/><rect class="h" x="320" y="20" width="220" height="28"/><text class="ht" x="334" y="39">materias (áreas)</text>
+    <text x="334" y="68">id · nombre · color</text><text x="334" y="88">cuadernos[ ]</text><text x="334" y="108" class="e">una o más; siempre hay una</text></g>
+  <g class="c"><rect x="320" y="180" width="220" height="84"/><rect class="h" x="320" y="180" width="220" height="28"/><text class="ht" x="334" y="199">cuadernos (libretas)</text>
+    <text x="334" y="228">id · nombre</text><text x="334" y="248">notas[ ]</text></g>
+  <g class="c"><rect x="320" y="320" width="220" height="84"/><rect class="h" x="320" y="320" width="220" height="28"/><text class="ht" x="334" y="339">notas</text>
+    <text x="334" y="368">id · nombre · texto</text></g>
+  <g class="c"><rect x="20" y="20" width="250" height="124"/><rect class="h" x="20" y="20" width="250" height="28"/><text class="ht" x="34" y="39">tareas</text>
+    <text x="34" y="68">id · titulo · materia (nombre del área)</text><text x="34" y="88">limite · estado · completada</text><text x="34" y="108" class="e">estado: pendiente, curso o hecho</text></g>
+  <g class="c"><rect x="20" y="200" width="250" height="84"/><rect class="h" x="20" y="200" width="250" height="28"/><text class="ht" x="34" y="219">plazos</text>
+    <text x="34" y="248">idTarea → { dia, enPlazo }</text></g>
+  <g class="c"><rect x="590" y="20" width="250" height="124"/><rect class="h" x="590" y="20" width="250" height="28"/><text class="ht" x="604" y="39">sesiones (bloques)</text>
+    <text x="604" y="68">dia · segundos · metodo</text><text x="604" y="88">materia (id del área)</text><text x="604" y="108">tarea (id de la tarea, o vacío)</text></g>
+  <g class="s"><rect x="20" y="340" width="250" height="190"/><text x="34" y="366" font-weight="700">Sueltos, sin relación</text>
+    <text x="34" y="392">eventos: id · fecha · hora · titulo</text><text x="34" y="414">tiempo: día → segundos en la app</text><text x="34" y="436">logros: id del logro → día</text>
+    <text x="34" y="458">accesos: lista de días</text><text x="34" y="480">ajustes · perfil · pizarra</text><text x="34" y="506" class="e">más abajo se detalla cada uno</text></g>
+  <path class="l" d="M430 124V180" marker-end="url(#f)"/><text class="e" x="440" y="156">1 área, N libretas</text>
+  <path class="l" d="M430 264V320" marker-end="url(#f)"/><text class="e" x="440" y="296">1 libreta, N notas</text>
+  <path class="l" d="M270 70H320" marker-end="url(#f)"/><text class="e" x="276" y="56">por nombre</text>
+  <path class="l" d="M590 90H540" marker-end="url(#f)"/><text class="e" x="545" y="82">por id</text>
+  <path class="l" d="M715 20V-12H145V20" marker-end="url(#f)"/><text class="e" x="330" y="-20">tarea (si la hay), por id</text>
+  <path class="l" d="M145 144V200" marker-end="url(#f)"/><text class="e" x="152" y="176">1 a 1</text>
+  </g>
+</svg>

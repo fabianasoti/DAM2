@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo se guardan los datos · Ayuda de Matilda</title>
+<meta name="description" content="Cómo y dónde guarda Matilda la información, campo por campo.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="estilo.css">
+<script src="buscar.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"> Ayuda de Matilda</a>
+  <form class="buscador" role="search" id="formBuscar"><label for="buscar">Buscar en la ayuda</label><input id="buscar" type="search" autocomplete="off" placeholder="Buscar: informe, copia, tarea…" aria-controls="resultados"></form>
+  <a class="boton" href="../index.html">Volver a Matilda</a>
+</header>
+<div id="resultados" class="resultados" role="region" aria-label="Resultados de la búsqueda" aria-live="polite" hidden></div>
+<div class="pagina">
+  <nav class="menu" aria-label="Apartados de la ayuda"><ul><li><a href="index.html">Guía rápida de Matilda</a></li><li><a href="manual-usuario.html">Manual de usuario</a></li><li><a href="referencia.html">Guía de referencia</a></li><li><a href="tutorial.html">Tutorial: prepara y entrega un trabajo</a></li><li><a href="datos.html" aria-current="page">Cómo se guardan los datos</a></li><li><a href="instalacion.html">Instalación, configuración y administración</a></li><li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="desarrolladores.html">Para quien mantiene el proyecto</a></li></ul><p class="extra"><a href="manual.html">Manual completo (para imprimir)</a><br><a href="manual.pdf">Manual en PDF</a><br><a href="api/index.html">Documentación del código</a></p></nav>
+  <main id="contenido" tabindex="-1">
+<h1 id="como-se-guardan-los-datos">Cómo se guardan los datos</h1>
+<p>Matilda no tiene base de datos ni servidor: guarda todo en el navegador, como un único documento JSON. Esta página describe ese documento.</p>
+<h2 id="donde-se-guarda">Dónde se guarda <a class="ancla" href="#donde-se-guarda" aria-label="Enlace a esta sección">#</a></h2>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Dónde</th>
+<th>Clave</th>
+<th>Qué contiene</th>
+<th>Cuándo se borra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>localStorage</code></td>
+<td><code>matilda.v1</code></td>
+<td>Todos tus datos (el documento que se describe abajo)</td>
+<td>Solo si tú lo borras: «Borrar todo», o los datos del sitio en el navegador</td>
+</tr>
+<tr>
+<td><code>sessionStorage</code></td>
+<td><code>matilda.dentro</code></td>
+<td>El valor <code>si</code> mientras la sesión está abierta, para no pedir el nombre otra vez</td>
+<td>Al cerrar la pestaña o pulsar «Salir»</td>
+</tr>
+</tbody></table></div>
+<p>El documento se guarda cada vez que algo cambia. Su tamaño máximo es el del navegador (unos 5 MB); las imágenes que subes a la mesa son lo que más ocupa.</p>
+<h2 id="esquema">Esquema <a class="ancla" href="#esquema" aria-label="Enlace a esta sección">#</a></h2>
+<p><figure><img src="img/modelo-datos.svg" alt="Diagrama del modelo de datos: un área contiene libretas y las libretas contienen notas; las tareas, los bloques de concentración y los plazos se relacionan con áreas y tareas" loading="lazy"><figcaption>Relaciones entre los datos</figcaption></figure></p>
+<p>Las líneas continuas son relaciones. Las <strong>claves</strong> están en negrita en las tablas siguientes.</p>
+<h2 id="diccionario-de-datos">Diccionario de datos <a class="ancla" href="#diccionario-de-datos" aria-label="Enlace a esta sección">#</a></h2>
+<h3 id="documento-principal">Documento principal <a class="ancla" href="#documento-principal" aria-label="Enlace a esta sección">#</a></h3>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>version</code></td>
+<td>número</td>
+<td>Versión del formato. Ahora es <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>perfil</code></td>
+<td>objeto</td>
+<td>Datos de la persona.</td>
+</tr>
+<tr>
+<td><code>ajustes</code></td>
+<td>objeto</td>
+<td>Preferencias.</td>
+</tr>
+<tr>
+<td><code>accesos</code></td>
+<td>lista de fechas</td>
+<td>Días en los que se ha entrado.</td>
+</tr>
+<tr>
+<td><code>tareas</code></td>
+<td>lista de objetos</td>
+<td>Las tareas.</td>
+</tr>
+<tr>
+<td><code>plazos</code></td>
+<td>objeto</td>
+<td>Si cada tarea terminada llegó en plazo.</td>
+</tr>
+<tr>
+<td><code>eventos</code></td>
+<td>lista de objetos</td>
+<td>Las citas de la agenda.</td>
+</tr>
+<tr>
+<td><code>materias</code></td>
+<td>lista de objetos</td>
+<td>Las áreas, con sus libretas y notas.</td>
+</tr>
+<tr>
+<td><code>tiempo</code></td>
+<td>objeto</td>
+<td>Segundos con la aplicación a la vista, por día.</td>
+</tr>
+<tr>
+<td><code>sesiones</code></td>
+<td>lista de objetos</td>
+<td>Los bloques de concentración terminados.</td>
+</tr>
+<tr>
+<td><code>logros</code></td>
+<td>objeto</td>
+<td>Insignias conseguidas y el día en que se consiguieron.</td>
+</tr>
+<tr>
+<td><code>pizarra</code></td>
+<td>objeto</td>
+<td>La mesa de la pantalla «Hoy».</td>
+</tr>
+</tbody></table></div>
+<p>Las fechas son texto con la forma <code>AAAA-MM-DD</code>, en la hora del equipo.</p>
+<h3 id="perfil"><code>perfil</code> <a class="ancla" href="#perfil" aria-label="Enlace a esta sección">#</a></h3>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>nombre</code></td>
+<td>texto</td>
+<td>Cómo te llama Matilda. Hasta 30 caracteres.</td>
+</tr>
+</tbody></table></div>
+<h3 id="ajustes"><code>ajustes</code> <a class="ancla" href="#ajustes" aria-label="Enlace a esta sección">#</a></h3>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Valores</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paleta</code></td>
+<td>texto</td>
+<td><code>foxglove</code>, <code>bosque</code>, <code>mar</code>, <code>atardecer</code>, <code>uva</code></td>
+<td>Color de la aplicación.</td>
+</tr>
+<tr>
+<td><code>oscuro</code></td>
+<td>verdadero/falso</td>
+<td></td>
+<td>Modo oscuro.</td>
+</tr>
+<tr>
+<td><code>letra</code></td>
+<td>número</td>
+<td>14 a 22</td>
+<td>Tamaño de letra en píxeles.</td>
+</tr>
+<tr>
+<td><code>metaTareas</code></td>
+<td>número</td>
+<td>1 a 20</td>
+<td>Tareas que quieres terminar al día.</td>
+</tr>
+<tr>
+<td><code>metaMinutos</code></td>
+<td>número</td>
+<td>5 a 600</td>
+<td>Minutos de concentración al día.</td>
+</tr>
+<tr>
+<td><code>temporizador</code></td>
+<td>objeto (opcional)</td>
+<td></td>
+<td>Último método elegido: <code>metodo</code>, <code>trabajo</code>, <code>descanso</code>, <code>descanso-largo</code>, <code>ciclos</code>.</td>
+</tr>
+</tbody></table></div>
+<h3 id="tareas"><code>tareas</code> <a class="ancla" href="#tareas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>id</code></strong></td>
+<td>texto</td>
+<td>Identificador único, empieza por <code>t</code>.</td>
+</tr>
+<tr>
+<td><code>titulo</code></td>
+<td>texto</td>
+<td>Qué hay que hacer.</td>
+</tr>
+<tr>
+<td><code>materia</code></td>
+<td>texto</td>
+<td><strong>Nombre</strong> del área (no su <code>id</code>). Vacío si no tiene. Al renombrar un área se actualiza aquí.</td>
+</tr>
+<tr>
+<td><code>limite</code></td>
+<td>fecha o vacío</td>
+<td>Fecha límite.</td>
+</tr>
+<tr>
+<td><code>estado</code></td>
+<td>texto</td>
+<td><code>pendiente</code>, <code>curso</code> o <code>hecho</code>.</td>
+</tr>
+<tr>
+<td><code>completada</code></td>
+<td>fecha o vacío</td>
+<td>Día en que pasó a «hecho».</td>
+</tr>
+</tbody></table></div>
+<h3 id="plazos"><code>plazos</code> <a class="ancla" href="#plazos" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cada clave es el <code>id</code> de una tarea terminada que tenía fecha límite; el valor es un objeto con <code>dia</code> (fecha en que se terminó) y <code>enPlazo</code> (verdadero/falso). Si la tarea se reabre, su entrada desaparece.</p>
+<h3 id="eventos"><code>eventos</code> <a class="ancla" href="#eventos" aria-label="Enlace a esta sección">#</a></h3>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>id</code></strong></td>
+<td>texto</td>
+<td>Identificador único, empieza por <code>e</code>.</td>
+</tr>
+<tr>
+<td><code>fecha</code></td>
+<td>fecha</td>
+<td>Día de la cita.</td>
+</tr>
+<tr>
+<td><code>hora</code></td>
+<td>texto</td>
+<td><code>HH:MM</code>, o vacío.</td>
+</tr>
+<tr>
+<td><code>titulo</code></td>
+<td>texto</td>
+<td>Qué es.</td>
+</tr>
+</tbody></table></div>
+<h3 id="materias-areas-cuadernos-libretas-y-notas"><code>materias</code> (áreas), <code>cuadernos</code> (libretas) y <code>notas</code> <a class="ancla" href="#materias-areas-cuadernos-libretas-y-notas" aria-label="Enlace a esta sección">#</a></h3>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>id</code></strong></td>
+<td>texto</td>
+<td>Identificador. El área inicial es <code>general</code>; los demás empiezan por <code>m</code>.</td>
+</tr>
+<tr>
+<td><code>nombre</code></td>
+<td>texto</td>
+<td>Nombre del área.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>texto</td>
+<td>Color en hexadecimal, por ejemplo <code>#C73871</code>.</td>
+</tr>
+<tr>
+<td><code>cuadernos</code></td>
+<td>lista</td>
+<td>Las libretas del área.</td>
+</tr>
+</tbody></table></div>
+<p>Cada libreta tiene <code>id</code> (empieza por <code>c</code>), <code>nombre</code> y <code>notas</code>. Cada nota tiene <code>id</code> (empieza por <code>n</code>), <code>nombre</code> y <code>texto</code>. Siempre existe al menos un área.</p>
+<h3 id="tiempo"><code>tiempo</code> <a class="ancla" href="#tiempo" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cada clave es un día; el valor, los segundos que la aplicación estuvo a la vista ese día. Se cuenta cada 15 segundos y solo con la pestaña visible.</p>
+<h3 id="sesiones"><code>sesiones</code> <a class="ancla" href="#sesiones" aria-label="Enlace a esta sección">#</a></h3>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dia</code></td>
+<td>fecha</td>
+<td>Día del bloque.</td>
+</tr>
+<tr>
+<td><code>segundos</code></td>
+<td>número</td>
+<td>Duración. Nunca menos de 60.</td>
+</tr>
+<tr>
+<td><code>materia</code></td>
+<td>texto</td>
+<td><strong><code>id</code></strong> del área.</td>
+</tr>
+<tr>
+<td><code>metodo</code></td>
+<td>texto</td>
+<td><code>pomodoro</code>, <code>52-17</code>, <code>profundo</code>, <code>flowtime</code> o <code>personalizado</code>.</td>
+</tr>
+<tr>
+<td><code>tarea</code></td>
+<td>texto</td>
+<td><code>id</code> de la tarea, o vacío.</td>
+</tr>
+</tbody></table></div>
+<h3 id="logros"><code>logros</code> <a class="ancla" href="#logros" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cada clave es el identificador de una insignia (<code>primera</code>, <code>diez</code>, <code>racha3</code>, <code>racha7</code>, <code>plazo5</code>, <code>hora1</code>, <code>hora10</code>, <code>rondas4</code>, <code>notas5</code>) y su valor es el día en que se consiguió. Una vez conseguida, no se quita.</p>
+<h3 id="accesos"><code>accesos</code> <a class="ancla" href="#accesos" aria-label="Enlace a esta sección">#</a></h3>
+<p>Lista de fechas sin repetir. Con ella se calcula la racha de entrada.</p>
+<h3 id="pizarra"><code>pizarra</code> <a class="ancla" href="#pizarra" aria-label="Enlace a esta sección">#</a></h3>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>version</code></td>
+<td>número</td>
+<td><code>2</code>.</td>
+</tr>
+<tr>
+<td><code>piezas</code></td>
+<td>lista</td>
+<td>Piezas de la mesa: <code>id</code>, <code>tipo</code>, <code>ancho</code>, <code>texto</code>, <code>z</code> y, si se han movido, <code>x</code> e <code>y</code>.</td>
+</tr>
+<tr>
+<td><code>atajos</code></td>
+<td>lista de texto</td>
+<td>Atajos elegidos para «A un toque».</td>
+</tr>
+<tr>
+<td><code>pegatinas</code></td>
+<td>lista</td>
+<td><code>id</code>, <code>dibujo</code>, <code>propia</code>, <code>x</code>, <code>y</code>, <code>tam</code>, <code>giro</code> y <code>z</code>.</td>
+</tr>
+<tr>
+<td><code>propias</code></td>
+<td>lista</td>
+<td>Imágenes subidas: <code>id</code> y <code>src</code> (la imagen en formato de datos).</td>
+</tr>
+<tr>
+<td><code>ultimaLibreta</code></td>
+<td>texto</td>
+<td><code>id</code> de la última libreta abierta.</td>
+</tr>
+</tbody></table></div>
+<h2 id="relaciones-e-integridad">Relaciones e integridad <a class="ancla" href="#relaciones-e-integridad" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li>Un <strong>área</strong> tiene muchas libretas; una <strong>libreta</strong>, muchas notas. Si se elimina un área, se eliminan sus libretas y notas, pero <strong>las tareas se conservan</strong> (su <code>materia</code> queda vacía).</li>
+<li>Una <strong>tarea</strong> se relaciona con su área <strong>por el nombre</strong>.</li>
+<li>Un <strong>bloque</strong> (<code>sesiones</code>) se relaciona con su área <strong>por el <code>id</code></strong> y, si la hay, con su tarea por el <code>id</code>.</li>
+<li>Los identificadores se crean con la fecha y un número al azar, por eso no se repiten.</li>
+</ul>
+<p>Al cargar los datos, Matilda <strong>comprueba y repara</strong> el documento: lo que falte se repone con valores por defecto y lo que tenga un tipo inesperado se descarta. Si el documento está estropeado del todo, se empieza de cero sin romper la aplicación.</p>
+<h2 id="copias-de-seguridad-y-conservacion">Copias de seguridad y conservación <a class="ancla" href="#copias-de-seguridad-y-conservacion" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li>La copia es el mismo documento, en un archivo <code>.json</code>. Se restaura con <strong>Restaurar copia</strong>, que además lo comprueba.</li>
+<li>No hay copias automáticas: los datos solo existen en este navegador hasta que descargas una copia.</li>
+<li>No hay datos personales más allá del nombre que escribes. Nada sale del navegador.</li>
+</ul>
+
+    <nav class="pasar" aria-label="Página anterior y siguiente"><a href="tutorial.html" rel="prev">← Tutorial: prepara y entrega un trabajo</a><a href="instalacion.html" rel="next">Instalación, configuración y administración →</a></nav>
+  </main>
+  <nav class="indice" aria-labelledby="enEstaPagina"><h2 id="enEstaPagina">En esta página</h2><ul><li class="n2"><a href="#donde-se-guarda">Dónde se guarda</a></li><li class="n2"><a href="#esquema">Esquema</a></li><li class="n2"><a href="#diccionario-de-datos">Diccionario de datos</a></li><li class="n3"><a href="#documento-principal">Documento principal</a></li><li class="n3"><a href="#perfil">perfil</a></li><li class="n3"><a href="#ajustes">ajustes</a></li><li class="n3"><a href="#tareas">tareas</a></li><li class="n3"><a href="#plazos">plazos</a></li><li class="n3"><a href="#eventos">eventos</a></li><li class="n3"><a href="#materias-areas-cuadernos-libretas-y-notas">materias (áreas), cuadernos (libretas) y notas</a></li><li class="n3"><a href="#tiempo">tiempo</a></li><li class="n3"><a href="#sesiones">sesiones</a></li><li class="n3"><a href="#logros">logros</a></li><li class="n3"><a href="#accesos">accesos</a></li><li class="n3"><a href="#pizarra">pizarra</a></li><li class="n2"><a href="#relaciones-e-integridad">Relaciones e integridad</a></li><li class="n2"><a href="#copias-de-seguridad-y-conservacion">Copias de seguridad y conservación</a></li></ul></nav>
+</div>
+<footer class="pie">Generado el 15 de diciembre de 2026 desde los archivos Markdown del proyecto.</footer>
+</body>
+</html>

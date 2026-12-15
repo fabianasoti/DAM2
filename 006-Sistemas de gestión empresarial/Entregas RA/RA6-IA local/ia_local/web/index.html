@@ -3,207 +3,247 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IA local · Datos, afinado y chat</title>
+  <title>IA local · Enseña a una IA con tus datos</title>
   <link rel="stylesheet" href="/web/estilo.css">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="cabecera">
   <h1>IA local</h1>
   <div class="proyecto">
-    <select id="proyecto" aria-label="Proyecto"></select>
-    <button id="nuevo-proyecto" class="secundario">+ Nuevo</button>
+    <label for="proyecto">Proyecto</label>
+    <select id="proyecto"></select>
+    <button id="nuevo-proyecto" class="secundario" type="button">+ Nuevo</button>
   </div>
-  <div class="chips">
-    <span id="chip-ollama" class="chip"></span>
-    <span id="chip-gpu" class="chip"></span>
-  </div>
+  <details class="menu" id="menu-equipo">
+    <summary>Estado del equipo</summary>
+    <ul class="menu-contenido">
+      <li id="estado-ollama"></li>
+      <li id="estado-gpu"></li>
+    </ul>
+  </details>
 </header>
 
-<nav id="pestanas">
-  <button data-pestana="datos" class="activa">1 · Datos</button>
-  <button data-pestana="qa">2 · Preguntas y respuestas</button>
-  <button data-pestana="afinado">3 · Afinado</button>
-  <button data-pestana="chat">4 · Chat</button>
-  <button data-pestana="paquete">5 · Paquete</button>
+<nav aria-label="Pasos">
+  <div id="pasos" role="tablist">
+    <button role="tab" id="tab-datos" aria-controls="datos" aria-selected="true"><b>1</b> Datos</button>
+    <button role="tab" id="tab-qa" aria-controls="qa" aria-selected="false" tabindex="-1"><b>2</b> Preguntas</button>
+    <button role="tab" id="tab-afinado" aria-controls="afinado" aria-selected="false" tabindex="-1"><b>3</b> Entrenar</button>
+    <button role="tab" id="tab-chat" aria-controls="chat" aria-selected="false" tabindex="-1"><b>4</b> Conversar</button>
+    <button role="tab" id="tab-paquete" aria-controls="paquete" aria-selected="false" tabindex="-1"><b>5</b> Llevártela</button>
+  </div>
 </nav>
 
-<main>
-  <p id="sin-proyecto" class="nota oculto">Crea un proyecto para empezar (por ejemplo: «harry-potter»).</p>
+<main id="contenido">
 
-  <!-- 1 · DATOS -->
-  <section id="datos" class="panel">
-    <div class="tarjeta">
-      <h2>Descargar de una wiki</h2>
-      <label>Dirección de la wiki
-        <input id="scrap-url" value="https://harrypotter.fandom.com/es/wiki/HarryPotter_Wiki">
-      </label>
-      <div class="fila">
-        <label>Qué descargar
-          <select id="scrap-modo">
-            <option value="categoria">Las páginas de una categoría</option>
-            <option value="wiki">Las primeras páginas de la wiki</option>
-            <option value="pagina">Solo la página de la dirección</option>
-          </select>
-        </label>
-        <label id="fila-categoria">Categoría
-          <input id="scrap-categoria" value="Pociones">
-        </label>
-        <label>Máx. páginas
-          <input id="scrap-max" type="number" min="1" max="5000" value="30">
-        </label>
-      </div>
-      <button id="btn-scrap" data-tarea>Descargar</button>
-      <p class="nota">Se usa la API oficial de la wiki, con una pausa entre peticiones. El contenido de Fandom es
-        CC-BY-SA: cita la fuente en tu entrega.</p>
-    </div>
-
-    <div class="tarjeta">
-      <h2>O sube tu propio archivo</h2>
-      <div class="fila">
-        <input id="subir-archivo" type="file" accept=".md,.txt,.jsonl">
-        <button id="btn-subir" class="secundario">Subir</button>
-      </div>
-      <p class="nota">.md o .txt → se guardan como documento. .jsonl con <code>question</code> y <code>answer</code>
-        → se añaden directamente a las preguntas y respuestas.</p>
-    </div>
-
-    <div class="tarjeta">
-      <h2>Documentos <span id="num-documentos" class="etiqueta"></span></h2>
-      <ul id="lista-documentos" class="lista"></ul>
-      <div class="fila">
-        <button id="btn-indexar" data-tarea>Indexar para el RAG</button>
-        <span id="info-rag" class="nota"></span>
-      </div>
-      <p class="nota">El RAG es el «manual de consulta»: al preguntar, la IA busca primero aquí los fragmentos relevantes.</p>
-    </div>
+  <!-- Bienvenida: aparece solo si todavía no hay ningún proyecto -->
+  <section id="bienvenida" class="oculto">
+    <h2>Enseña a una IA con tus propios datos</h2>
+    <p class="lead">En cinco pasos: das material, la IA lo estudia, la entrenas y hablas con ella.</p>
+    <button id="primer-proyecto" type="button">Crear mi primer proyecto</button>
   </section>
 
-  <!-- 2 · PREGUNTAS Y RESPUESTAS -->
-  <section id="qa" class="panel oculto">
-    <div class="tarjeta">
-      <h2>Generar preguntas y respuestas</h2>
-      <div class="fila">
-        <label>Modelo que las genera
-          <select id="qa-modelo"></select>
-        </label>
-        <label>Preguntas por fragmento
-          <input id="qa-cantidad" type="number" min="1" max="20" value="8">
-        </label>
-        <label>Máx. fragmentos (0 = todos)
-          <input id="qa-max" type="number" min="0" value="0">
-        </label>
-      </div>
-      <button id="btn-qa" data-tarea>Generar</button>
-      <p class="nota">Revisa los resultados: 👍 los aprueba y 👎 los descarta (los descartados no se usan para entrenar).</p>
+  <!-- PASO 1 · DATOS -->
+  <section id="datos" class="panel" role="tabpanel" aria-labelledby="tab-datos" tabindex="0">
+    <h2>Paso 1 · Datos</h2>
+    <p class="lead">Dale material para aprender: una página web o un archivo tuyo.</p>
+
+    <div class="conmutador" role="radiogroup" aria-label="Origen de los datos">
+      <label><input type="radio" name="origen" value="web" checked> De una web</label>
+      <label><input type="radio" name="origen" value="archivo"> De un archivo</label>
     </div>
 
-    <div class="tarjeta">
-      <div class="fila filtros">
-        <button data-filtro="" class="secundario activa">Todas</button>
-        <button data-filtro="pendiente" class="secundario">Pendientes</button>
-        <button data-filtro="aprobado" class="secundario">Aprobadas</button>
-        <button data-filtro="descartado" class="secundario">Descartadas</button>
-        <input id="qa-buscar" placeholder="Buscar..." type="search">
+    <form id="form-web">
+      <label for="scrap-url">Dirección de la página o wiki</label>
+      <input id="scrap-url" type="url" value="https://harrypotter.fandom.com/es/wiki/HarryPotter_Wiki" required>
+
+      <label for="scrap-modo">¿Qué quieres descargar?</label>
+      <select id="scrap-modo">
+        <option value="categoria">Las páginas de una categoría</option>
+        <option value="wiki">Las primeras páginas de la wiki</option>
+        <option value="pagina">Solo la página de la dirección</option>
+      </select>
+
+      <div id="fila-categoria">
+        <label for="scrap-categoria">Nombre de la categoría</label>
+        <input id="scrap-categoria" value="Pociones">
+        <p class="ayuda">Por ejemplo: Pociones, Hechizos, Personajes.</p>
       </div>
-      <div id="lista-qa"></div>
-      <div class="fila paginacion">
-        <button id="qa-anterior" class="secundario">←</button>
-        <span id="qa-pagina" class="nota"></span>
-        <button id="qa-siguiente" class="secundario">→</button>
-      </div>
-    </div>
+
+      <details>
+        <summary>Más opciones</summary>
+        <label for="scrap-max">Número máximo de páginas</label>
+        <input id="scrap-max" type="number" min="1" max="5000" value="30">
+        <p class="ayuda">Se espera medio segundo entre página y página para no saturar la web.</p>
+      </details>
+
+      <button type="submit" id="btn-scrap" data-tarea>Descargar</button>
+    </form>
+
+    <form id="form-archivo" class="oculto">
+      <label for="subir-archivo">Archivo (.md, .txt o .jsonl)</label>
+      <input id="subir-archivo" type="file" accept=".md,.txt,.jsonl">
+      <p class="ayuda">Los .md y .txt se guardan como documento. Un .jsonl con «question» y «answer» se añade directamente a las preguntas.</p>
+      <button type="submit">Añadir archivo</button>
+    </form>
+
+    <h3>Tus documentos <span id="num-documentos" class="etiqueta"></span></h3>
+    <p id="sin-documentos" class="ayuda">Todavía no hay documentos.</p>
+    <ul id="lista-documentos" class="lista"></ul>
+
+    <details>
+      <summary>Preparar la consulta de documentos (RAG)</summary>
+      <p class="ayuda">Así la IA puede buscar en tus documentos antes de contestar, como si abriera un manual.
+        Hazlo cuando termines de añadir datos.</p>
+      <button type="button" id="btn-indexar" data-tarea class="secundario">Preparar consulta</button>
+      <p id="info-rag" class="ayuda"></p>
+    </details>
+
+    <div class="pie-paso"><button type="button" class="siguiente" data-ir="qa">Siguiente: preguntas →</button></div>
   </section>
 
-  <!-- 3 · AFINADO -->
-  <section id="afinado" class="panel oculto">
-    <div class="tarjeta">
-      <h2>Afinar el modelo</h2>
-      <p id="aviso-gpu" class="aviso oculto">Este equipo no tiene GPU NVIDIA: el afinado hay que ejecutarlo en el equipo con GPU.</p>
-      <p id="info-dataset" class="nota"></p>
-      <div class="fila">
-        <label>Modelo base
-          <select id="af-modelo"></select>
-        </label>
-        <label>Perfil
-          <select id="af-perfil"></select>
-        </label>
-        <label>Cuantización
-          <select id="af-cuantizacion"></select>
-        </label>
-        <label>Nombre del modelo
-          <input id="af-nombre" maxlength="40">
-        </label>
-      </div>
-      <button id="btn-afinar" data-tarea>Iniciar afinado</button>
-      <p id="info-perfil" class="nota"></p>
+  <!-- PASO 2 · PREGUNTAS -->
+  <section id="qa" class="panel oculto" role="tabpanel" aria-labelledby="tab-qa" tabindex="0">
+    <h2>Paso 2 · Preguntas y respuestas</h2>
+    <p class="lead">La IA aprende mejor con ejemplos. Un modelo los crea a partir de tus documentos y tú los revisas.</p>
+
+    <button type="button" id="btn-qa" data-tarea>Crear preguntas</button>
+    <details>
+      <summary>Más opciones</summary>
+      <label for="qa-modelo">Modelo que crea las preguntas</label>
+      <select id="qa-modelo"></select>
+      <label for="qa-cantidad">Preguntas por cada fragmento de texto</label>
+      <input id="qa-cantidad" type="number" min="1" max="20" value="8">
+      <label for="qa-max">Fragmentos a procesar (0 = todos)</label>
+      <input id="qa-max" type="number" min="0" value="0">
+      <p class="ayuda">Para probar rápido, pon 3 fragmentos.</p>
+    </details>
+
+    <h3>Revisión <span id="resumen-qa" class="etiqueta"></span></h3>
+    <p class="ayuda">Pulsa «Está bien» o «No sirve». Las descartadas no se usarán para entrenar.</p>
+    <div class="filtros">
+      <label for="qa-filtro">Mostrar</label>
+      <select id="qa-filtro">
+        <option value="">Todas</option>
+        <option value="pendiente">Sin revisar</option>
+        <option value="aprobado">Aprobadas</option>
+        <option value="descartado">Descartadas</option>
+      </select>
+      <label for="qa-buscar">Buscar</label>
+      <input id="qa-buscar" type="search" placeholder="Escribe una palabra">
     </div>
-    <div class="tarjeta">
-      <h2>Error del modelo durante el entrenamiento (loss)</h2>
-      <canvas id="grafica" width="760" height="220"></canvas>
-      <p class="nota">Si la línea baja, el modelo está aprendiendo de tus datos.</p>
+    <ul id="lista-qa" class="lista-qa"></ul>
+    <div class="paginacion">
+      <button type="button" id="qa-anterior" class="secundario">← Anterior</button>
+      <span id="qa-pagina" class="ayuda"></span>
+      <button type="button" id="qa-siguiente" class="secundario">Siguiente →</button>
     </div>
+
+    <div class="pie-paso"><button type="button" class="siguiente" data-ir="afinado">Siguiente: entrenar →</button></div>
   </section>
 
-  <!-- 4 · CHAT -->
-  <section id="chat" class="panel oculto">
-    <div class="tarjeta fila">
-      <label>Modelo
-        <select id="chat-modelo"></select>
-      </label>
-      <label class="casilla"><input id="chat-rag" type="checkbox" checked> Usar RAG (consultar el manual)</label>
-      <button id="chat-nueva" class="secundario">Nueva conversación</button>
+  <!-- PASO 3 · ENTRENAR -->
+  <section id="afinado" class="panel oculto" role="tabpanel" aria-labelledby="tab-afinado" tabindex="0">
+    <h2>Paso 3 · Entrenar</h2>
+    <p class="lead">Aquí la IA aprende de verdad tus datos (se llama «afinar»). Lo normal es hacerlo con una tarjeta gráfica NVIDIA.</p>
+    <p id="aviso-gpu" class="aviso oculto">Este equipo no tiene tarjeta NVIDIA: se entrenará con el procesador. Solo sirve para pruebas (elige el modelo Mini y la opción Rápida) y tarda mucho más.</p>
+    <p id="info-dataset" class="ayuda"></p>
+
+    <fieldset class="conmutador">
+      <legend>¿Cuánto quieres que estudie?</legend>
+      <div id="af-perfiles"></div>
+    </fieldset>
+
+    <details>
+      <summary>Opciones avanzadas</summary>
+      <label for="af-modelo">Modelo de partida</label>
+      <select id="af-modelo"></select>
+      <label for="af-cuantizacion">Tamaño final del archivo</label>
+      <select id="af-cuantizacion"></select>
+      <label for="af-nombre">Nombre de tu IA</label>
+      <input id="af-nombre" maxlength="40">
+    </details>
+
+    <button type="button" id="btn-afinar" data-tarea>Empezar a entrenar</button>
+
+    <details open>
+      <summary>Cómo va aprendiendo</summary>
+      <canvas id="grafica" width="760" height="220" role="img" aria-label="Gráfica del error del modelo durante el entrenamiento"></canvas>
+      <p id="info-loss" class="ayuda">Cuanto más baja la línea, mejor está aprendiendo.</p>
+    </details>
+
+    <div class="pie-paso"><button type="button" class="siguiente" data-ir="chat">Siguiente: conversar →</button></div>
+  </section>
+
+  <!-- PASO 4 · CONVERSAR -->
+  <section id="chat" class="panel oculto" role="tabpanel" aria-labelledby="tab-chat" tabindex="0">
+    <h2>Paso 4 · Conversar</h2>
+    <p class="lead">Pregúntale lo que quieras. Valora sus respuestas: las buenas ayudarán a mejorarla.</p>
+
+    <div class="filtros">
+      <label for="chat-modelo">Con qué IA hablas</label>
+      <select id="chat-modelo"></select>
+      <label class="casilla"><input id="chat-rag" type="checkbox" checked> Consultar mis documentos</label>
+      <button type="button" id="chat-nueva" class="secundario">Nueva conversación</button>
     </div>
-    <div id="mensajes" class="tarjeta"></div>
-    <form id="formulario" class="fila">
-      <input id="texto" maxlength="1000" placeholder="Pregunta algo sobre el tema..." autocomplete="off">
+
+    <div id="mensajes" role="log" aria-live="polite" aria-label="Conversación"></div>
+    <div id="sugerencias" aria-label="Preguntas de ejemplo"></div>
+
+    <form id="formulario">
+      <label for="texto" class="oculto-visual">Tu pregunta</label>
+      <input id="texto" maxlength="1000" placeholder="Escribe tu pregunta" autocomplete="off">
       <button type="submit">Enviar</button>
     </form>
-    <p class="nota">Valora cada respuesta con 👍 o 👎. Las buenas (y tus correcciones) se guardan y se usarán
-      en el próximo afinado.</p>
+
+    <div class="pie-paso"><button type="button" class="siguiente" data-ir="paquete">Siguiente: llevártela →</button></div>
   </section>
 
-  <!-- 5 · PAQUETE -->
-  <section id="paquete" class="panel oculto">
-    <div class="tarjeta">
-      <h2>Exportar el modelo afinado</h2>
-      <p id="info-modelo" class="nota"></p>
-      <button id="btn-exportar" data-tarea>Crear paquete .zip</button>
-      <ul id="lista-paquetes" class="lista"></ul>
-      <p class="nota">Copia el .zip al equipo donde quieras usar la IA (USB, red...).</p>
-    </div>
-    <div class="tarjeta">
-      <h2>Importar un paquete</h2>
-      <label>Ruta del .zip en este equipo
-        <input id="importar-ruta" placeholder="/home/usuario/Descargas/harry-potter-ft-2026-12-20.zip">
-      </label>
-      <button id="btn-importar" data-tarea>Importar</button>
-      <p class="nota">Necesita Ollama instalado. El modelo quedará disponible en la pestaña «Chat».</p>
-    </div>
+  <!-- PASO 5 · LLEVÁRTELA -->
+  <section id="paquete" class="panel oculto" role="tabpanel" aria-labelledby="tab-paquete" tabindex="0">
+    <h2>Paso 5 · Llevártela a otro ordenador</h2>
+    <p class="lead">Guarda tu IA en un archivo .zip para usarla en otro equipo.</p>
+
+    <h3>Guardar</h3>
+    <p id="info-modelo" class="ayuda"></p>
+    <button type="button" id="btn-exportar" data-tarea>Crear el archivo .zip</button>
+    <ul id="lista-paquetes" class="lista"></ul>
+
+    <details>
+      <summary>Ya tengo un .zip y quiero usarlo aquí</summary>
+      <label for="importar-ruta">Ruta del archivo en este equipo</label>
+      <input id="importar-ruta" placeholder="/home/usuario/Descargas/mi-ia.zip">
+      <p class="ayuda">Necesita Ollama instalado. Después aparecerá en el paso «Conversar».</p>
+      <button type="button" id="btn-importar" data-tarea>Importar</button>
+    </details>
   </section>
 </main>
 
-<!-- Panel fijo con la tarea en curso -->
+<!-- Barra fija con la tarea en curso -->
 <footer id="dock">
   <div class="dock-fila">
     <strong id="dock-titulo">Sin tareas en curso</strong>
-    <progress id="dock-barra" max="100" value="0"></progress>
+    <progress id="dock-barra" max="100" value="0" aria-labelledby="dock-titulo"></progress>
     <span id="dock-porcentaje"></span>
-    <button id="dock-cancelar" class="peligro oculto">Cancelar</button>
+    <button type="button" id="dock-cancelar" class="peligro oculto">Cancelar</button>
   </div>
-  <div id="dock-mensaje" class="nota"></div>
-  <details><summary>Registro</summary><pre id="registro"></pre></details>
+  <div id="dock-mensaje" class="ayuda"></div>
+  <details><summary>Ver detalles técnicos</summary><pre id="registro" tabindex="0"></pre></details>
 </footer>
 
+<!-- Avisos para lectores de pantalla: solo cuando cambia el estado de una tarea -->
+<div id="anuncio" class="oculto-visual" role="status"></div>
+<div id="aviso-flotante" class="oculto" role="alert"></div>
+
 <dialog id="dialogo-proyecto">
-  <form method="dialog" id="form-proyecto">
+  <form method="dialog">
     <h2>Nuevo proyecto</h2>
-    <label>Nombre (minúsculas y guiones)
-      <input id="np-nombre" pattern="[a-z0-9][a-z0-9_-]{0,39}" placeholder="harry-potter" required>
-    </label>
-    <label>Tema
-      <input id="np-tema" placeholder="el universo de Harry Potter" required>
-    </label>
+    <label for="np-nombre">Nombre (minúsculas, números y guiones)</label>
+    <input id="np-nombre" pattern="[a-z0-9][a-z0-9_-]{0,39}" placeholder="harry-potter" required>
+    <label for="np-tema">¿De qué trata?</label>
+    <input id="np-tema" placeholder="el universo de Harry Potter" required>
+    <p><button type="button" id="np-ejemplo" class="enlace">Rellenar con un ejemplo</button></p>
     <div class="fila">
       <button value="ok">Crear</button>
       <button value="cancel" class="secundario" formnovalidate>Cancelar</button>
@@ -211,7 +251,16 @@
   </form>
 </dialog>
 
-<div id="aviso-flotante" class="oculto"></div>
+<dialog id="dialogo-confirmar">
+  <form method="dialog">
+    <p id="confirmar-texto"></p>
+    <div class="fila">
+      <button value="ok" class="peligro">Sí, borrar</button>
+      <button value="cancel" class="secundario">No</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="/web/app.js"></script>
 </body>
 </html>

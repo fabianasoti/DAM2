@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: js/012-ayuda.js</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: js/012-ayuda.js</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * Ayuda sensible al contexto.
+ *  - Botón «?» y tecla F1: abren la ayuda de la pantalla en la que estás (y del campo enfocado, si lo hay).
+ *  - Cualquier elemento con data-ayuda="clave" recibe un pequeño «?» con su explicación.
+ * El texto sale de ayuda/contextual.json, que se genera desde los mismos archivos Markdown que el manual.
+ */
+import { $, crear } from "./002-comun.js";
+
+const RUTA = "ayuda/contextual.json";
+
+/**
+ * @param {object} opciones
+ * @param {function(): string} opciones.vistaActual Devuelve la pantalla visible (por ejemplo "informes").
+ * @param {function(string): void} opciones.empezarTutorial Lanza un tutorial interactivo.
+ * @returns {{abrir: Function, cerrar: Function, decorar: Function}} Control de la ayuda.
+ */
+export function iniciarAyuda({ vistaActual, empezarTutorial }) {
+  let contenido = null;         // el JSON, una vez cargado
+  let anterior = null;          // quién tenía el foco antes de abrir
+
+  async function cargar() {
+    if (contenido) return contenido;
+    try {
+      const respuesta = await fetch(RUTA);
+      if (!respuesta.ok) throw new Error(String(respuesta.status));
+      contenido = await respuesta.json();
+    } catch {
+      contenido = { pantallas: {}, campos: {}, tutoriales: [], sinAyuda: true };
+    }
+    return contenido;
+  }
+
+  /* ---------- Ayuda de un campo ---------- */
+  function decorar(raiz = document) {
+    for (const elemento of raiz.querySelectorAll("[data-ayuda]:not([data-ayuda-lista])")) {
+      elemento.dataset.ayudaLista = "si";
+      const clave = elemento.dataset.ayuda;
+      const identificador = `ayuda-${clave}`;
+      const boton = crear("button", { type: "button", class: "ayuda-campo", "aria-expanded": "false", "aria-controls": identificador,
+        "aria-label": "Qué es esto", title: "Qué es esto" }, "?");
+      const nota = crear("span", { id: identificador, class: "ayuda-texto", role: "note", hidden: "" });
+      boton.addEventListener("click", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const abierto = boton.getAttribute("aria-expanded") === "true";
+        if (!abierto) {
+          const datos = await cargar();
+          const campo = datos.campos[clave];
+          nota.textContent = campo ? campo.texto : "Todavía no hay ayuda escrita para este campo.";
+        }
+        boton.setAttribute("aria-expanded", String(!abierto));
+        nota.hidden = abierto;
+      });
+      // En una etiqueta, el «?» va pegado a su texto (antes del campo); en otro elemento, al final. La nota, debajo.
+      const rotulo = [...elemento.childNodes].find((n) => n.nodeType === 3 &amp;&amp; n.textContent.trim());
+      if (elemento.tagName === "LABEL" &amp;&amp; rotulo) {
+        const envoltorio = crear("span", { class: "rotulo" });
+        rotulo.replaceWith(envoltorio);
+        envoltorio.append(rotulo, boton);
+      } else {
+        elemento.append(boton);
+      }
+      elemento.append(nota);
+    }
+  }
+
+  /* ---------- Panel de ayuda de la pantalla ---------- */
+  function botonTutorial(tutorial) {
+    return crear("button", { type: "button", onclick: () => { cerrar(); empezarTutorial(tutorial.id); } }, `Tutorial: ${tutorial.titulo}`);
+  }
+
+  async function pintar(campoEnfocado) {
+    const datos = await cargar();
+    const panel = $("#panelAyuda");
+    const cuerpo = $("#ayudaCuerpo");
+    const vista = vistaActual();
+    const pantalla = datos.pantallas[vista];
+    cuerpo.replaceChildren();
+    if (datos.sinAyuda) {
+      cuerpo.append(crear("p", {}, "La ayuda todavía no se ha generado. Ejecuta «npm run docs» en la carpeta documentacion y recarga la página."));
+    } else {
+      if (campoEnfocado &amp;&amp; datos.campos[campoEnfocado]) {
+        const campo = datos.campos[campoEnfocado];
+        cuerpo.append(crear("section", { class: "ayuda-campo-actual" }, crear("h3", {}, campo.titulo), crear("p", {}, campo.texto)));
+      }
+      const bloque = crear("div", { class: "ayuda-contenido" });
+      // Este HTML lo genera el propio proyecto desde sus archivos Markdown; no viene de fuera.
+      bloque.innerHTML = pantalla ? pantalla.html : "&lt;p>Para esta pantalla no hay ayuda escrita todavía.&lt;/p>";
+      cuerpo.append(bloque);
+    }
+    $("#ayudaTitulo").textContent = pantalla ? pantalla.titulo : "Ayuda";
+    const enlace = $("#ayudaManual");
+    enlace.href = pantalla?.manual ? `ayuda/${pantalla.manual}` : "ayuda/index.html";
+    $("#ayudaTutoriales").replaceChildren(...(datos.tutoriales || []).map(botonTutorial));
+    panel.hidden = false;
+    $("#botonAyuda").setAttribute("aria-expanded", "true");
+    $("#ayudaTitulo").focus();
+  }
+
+  function abrir(campo = "") {
+    if (!$("#panelAyuda").hidden &amp;&amp; !campo) return cerrar();
+    anterior = document.activeElement;
+    return pintar(campo);
+  }
+
+  function cerrar() {
+    $("#panelAyuda").hidden = true;
+    $("#botonAyuda").setAttribute("aria-expanded", "false");
+    if (anterior &amp;&amp; anterior.isConnected) anterior.focus();
+    else $("#botonAyuda").focus();
+    anterior = null;
+  }
+
+  $("#botonAyuda").addEventListener("click", () => abrir());
+  $("#cerrarAyuda").addEventListener("click", cerrar);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "F1") {
+      e.preventDefault();
+      // Si el foco está en un campo con ayuda, se enseña también su explicación.
+      const campo = document.activeElement?.closest?.("[data-ayuda]")?.dataset.ayuda || "";
+      if ($("#aplicacion").hidden) return;
+      abrir(campo);
+    } else if (e.key === "Escape" &amp;&amp; !$("#panelAyuda").hidden) {
+      cerrar();
+    }
+  });
+
+  decorar();
+  return { abrir, cerrar, decorar };
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="Anillo.html">Anillo</a></li><li><a href="ComponenteBase.html">ComponenteBase</a></li><li><a href="Insignia.html">Insignia</a></li><li><a href="Kanban.html">Kanban</a></li><li><a href="Racha.html">Racha</a></li><li><a href="Temporizador.html">Temporizador</a></li></ul><h3>Global</h3><ul><li><a href="global.html#$">$</a></li><li><a href="global.html#COMPLETO">COMPLETO</a></li><li><a href="global.html#IDIOMAS">IDIOMAS</a></li><li><a href="global.html#METODOS">METODOS</a></li><li><a href="global.html#PALETA">PALETA</a></li><li><a href="global.html#PLUGIN_VALORES">PLUGIN_VALORES</a></li><li><a href="global.html#TUTORIALES">TUTORIALES</a></li><li><a href="global.html#arrastre">arrastre</a></li><li><a href="global.html#claveDia">claveDia</a></li><li><a href="global.html#coincideTarea">coincideTarea</a></li><li><a href="global.html#confirmar">confirmar</a></li><li><a href="global.html#construirCombinado">construirCombinado</a></li><li><a href="global.html#construirInforme">construirInforme</a></li><li><a href="global.html#crearGrafico">crearGrafico</a></li><li><a href="global.html#definicionPdf">definicionPdf</a></li><li><a href="global.html#descargar">descargar</a></li><li><a href="global.html#describirGrafico">describirGrafico</a></li><li><a href="global.html#dibujarFiltros">dibujarFiltros</a></li><li><a href="global.html#dibujarInforme">dibujarInforme</a></li><li><a href="global.html#etiquetaValor">etiquetaValor</a></li><li><a href="global.html#exportarCsv">exportarCsv</a></li><li><a href="global.html#exportarExcel">exportarExcel</a></li><li><a href="global.html#exportarHtml">exportarHtml</a></li><li><a href="global.html#fechaCercana">fechaCercana</a></li><li><a href="global.html#filasTabla">filasTabla</a></li><li><a href="global.html#formatearFecha">formatearFecha</a></li><li><a href="global.html#formatearMinutos">formatearMinutos</a></li><li><a href="global.html#formatearValor">formatearValor</a></li><li><a href="global.html#generarPdf">generarPdf</a></li><li><a href="global.html#graficoAImagen">graficoAImagen</a></li><li><a href="global.html#iniciarAyuda">iniciarAyuda</a></li><li><a href="global.html#iniciarInformes">iniciarInformes</a></li><li><a href="global.html#iniciarPizarra">iniciarPizarra</a></li><li><a href="global.html#iniciarTutorial">iniciarTutorial</a></li><li><a href="global.html#lunesDe">lunesDe</a></li><li><a href="global.html#nombreArchivo">nombreArchivo</a></li><li><a href="global.html#normalizar">normalizar</a></li><li><a href="global.html#opcionesFiltro">opcionesFiltro</a></li><li><a href="global.html#rachaActual">rachaActual</a></li><li><a href="global.html#rachaPlazos">rachaPlazos</a></li><li><a href="global.html#reducirImagen">reducirImagen</a></li><li><a href="global.html#revisarLogros">revisarLogros</a></li><li><a href="global.html#revisarPizarra">revisarPizarra</a></li><li><a href="global.html#revisarPlazos">revisarPlazos</a></li><li><a href="global.html#siguienteNombre">siguienteNombre</a></li><li><a href="global.html#simplificar">simplificar</a></li><li><a href="global.html#t">t</a></li><li><a href="global.html#tablaNueva">tablaNueva</a></li><li><a href="global.html#tablaPlana">tablaPlana</a></li><li><a href="global.html#texto">texto</a></li><li><a href="global.html#tiempoPorTarea">tiempoPorTarea</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a>
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

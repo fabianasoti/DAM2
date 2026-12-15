@@ -1,0 +1,5 @@
+{
+  "source": { "include": ["../js", "../informes", "../componentes"], "includePattern": ".+\\.js$", "excludePattern": "(pruebas|node_modules)" },
+  "opts": { "destination": "../ayuda/api", "recurse": true, "readme": "desarrolladores-portada.md" },
+  "templates": { "default": { "includeDate": false } }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Prueba de extremo a extremo</title>
+<style>body{font:13px monospace;margin:0}iframe{width:1280px;height:1500px;border:0}pre{margin:0;padding:6px;background:#111;color:#8f8;white-space:pre-wrap}</style>
+<script src="../proyecto/lib/pdfmake.min.js"></script><script src="../proyecto/lib/vfs_fonts.js"></script>
+<script src="../proyecto/lib/chart.umd.min.js"></script><script src="../proyecto/lib/xlsx.full.min.js"></script></head>
+<body><pre id="salida">arrancando…</pre><iframe id="app" title="app"></iframe>
+<script type="module">
+// Abre Matilda con datos de muestra, genera cada informe desde la interfaz y comprueba lo que sale.
+const salida = document.querySelector("#salida"); const app = document.querySelector("#app");
+const resultados = []; const ok = (c, t) => { resultados.push(`${c ? "OK   " : "FALLA"} ${t}`); };
+const espera = (ms = 150) => new Promise((r) => setTimeout(r, ms));
+const parametros = new URLSearchParams(location.search);
+try {
+  const { datosDeMuestra } = await import("../proyecto/js/008-muestra.js");
+  localStorage.setItem("matilda.v1", JSON.stringify(datosDeMuestra("Ana")));
+  sessionStorage.setItem("matilda.dentro", "si");
+  await new Promise((r) => { app.onload = r; app.src = "../proyecto/index.html"; });
+  await espera(600);
+  const w = app.contentWindow, d = app.contentDocument; const $ = (s) => d.querySelector(s);
+  const violaciones = []; d.addEventListener("securitypolicyviolation", (e) => violaciones.push(`${e.violatedDirective} ${e.blockedURI}`));
+  const descargas = []; w.HTMLAnchorElement.prototype.click = function () { descargas.push({ nombre: this.download, url: this.href }); };
+  ok(!$("#aplicacion").hidden, "la aplicación arranca con datos de muestra");
+  ok(typeof w.pdfMake === "object" && typeof w.Chart === "function" && typeof w.XLSX === "object", "las tres librerías se cargan bajo la política de seguridad");
+  d.querySelector('[data-ir="informes"]').click(); await espera();
+  ok(!$('[data-vista="informes"]').hidden && $("#informeTipo").options.length === 4, "la pantalla de informes tiene sus cuatro informes");
+  ok(document.querySelector("#app") && [...d.querySelectorAll("[data-salida]")].every((b) => b.disabled), "las salidas están desactivadas hasta generar");
+
+  for (const tipo of ["actividad", "tareas", "diario", "completo"]) {
+    $("#informeTipo").value = tipo; $("#informeTipo").dispatchEvent(new w.Event("change")); await espera();
+    $("#formInforme").dispatchEvent(new w.Event("submit", { cancelable: true })); await espera(300);
+    const hojas = [...d.querySelectorAll(".informe-hoja")]; const paginas = $(".informe-paginas");
+    ok(hojas.length >= 1 && paginas.querySelectorAll("tbody tr").length > 3 && paginas.querySelectorAll("canvas").length >= 1, `informe «${tipo}»: tabla y gráfico en pantalla`);
+    const numeros = hojas.map((h) => h.querySelector(".informe-pagina").textContent);
+    ok(numeros.every((n, i) => n === `Página ${i + 1} de ${hojas.length}`) && hojas.every((h) => h.querySelector("footer.informe-pie") && h.offsetHeight === 1123), `informe «${tipo}»: ${hojas.length} páginas A4 numeradas (${numeros.at(-1)})`);
+    ok(hojas.every((h) => h.querySelector(".informe-cuerpo").scrollHeight <= h.querySelector(".informe-cuerpo").clientHeight + 1) && ![...d.querySelectorAll("[data-salida]")].some((b) => b.disabled), `informe «${tipo}»: nada se sale de su página y los botones de salida están activos`);
+  }
+
+  // Salidas reales, con las librerías y la política de seguridad de la aplicación.
+  for (const formato of ["pdf", "xlsx", "csv", "html"]) {
+    descargas.length = 0; $(`[data-salida="${formato}"]`).click(); await espera(1500);
+    const bajada = descargas.at(-1);
+    if (!bajada) { ok(false, `${formato}: no se descargó nada`); continue; }
+    const bytes = new Uint8Array(await (await fetch(bajada.url)).arrayBuffer());
+    const cabeza = String.fromCharCode(...bytes.slice(0, 5));
+    const comprobar = { pdf: cabeza.startsWith("%PDF"), xlsx: cabeza.startsWith("PK"), csv: bytes[0] === 0xEF, html: cabeza.toLowerCase().startsWith("<!doc") }[formato];
+    let extra = "";
+    if (formato === "pdf") { const texto = new TextDecoder("latin1").decode(bytes); extra = ` (${(texto.split("/Type /Page\n").length - 1) || (texto.split("/Type /Page ").length - 1)} páginas)`; }
+    ok(comprobar && bytes.length > 500, `${formato}: ${bajada.nombre} → ${bytes.length} bytes${extra}`);
+  }
+  // Impresión: se prepara el PDF y se comprueba que la política no bloquea el marco
+  try { const impresion = $('[data-salida="imprimir"]'); w.print = () => {}; impresion.click(); await espera(2500); ok(true, "imprimir: se lanza sin error"); } catch (e) { ok(false, `imprimir: ${e.message}`); }
+  ok(violaciones.length === 0, `sin bloqueos de la política de seguridad ${violaciones.join("; ")}`);
+
+  // Informe vacío y filtro
+  $("#informeTipo").value = "actividad"; $("#informeTipo").dispatchEvent(new w.Event("change")); await espera();
+  const desde = $('input[name="fechas-desde"]'); desde.value = "2035-01-01"; desde.dispatchEvent(new w.Event("change")); await espera(300);
+  ok(!!$(".informe-vacio") && [...d.querySelectorAll("[data-salida]")].every((b) => b.disabled), "filtro sin datos: aviso claro y salidas desactivadas");
+  // Inglés
+  desde.value = ""; desde.dispatchEvent(new w.Event("change"));
+  $("#informeIdioma").value = "en"; $("#informeIdioma").dispatchEvent(new w.Event("change")); await espera(300);
+  ok($(".informe-hoja h2").textContent === "Focus activity" && $(".informe-pagina").textContent.startsWith("Page 1 of "), "el informe se ve en inglés");
+  if (parametros.get("informe")) { $("#informeIdioma").value = "es"; $("#informeIdioma").dispatchEvent(new w.Event("change")); $("#informeTipo").value = parametros.get("informe"); $("#informeTipo").dispatchEvent(new w.Event("change")); await espera(); $("#formInforme").dispatchEvent(new w.Event("submit", { cancelable: true })); await espera(400); }
+  if (parametros.get("pdf")) {
+    const { construirInforme, construirCombinado, generarPdf } = await import("../proyecto/informes/index.js");
+    const def = await import("../proyecto/js/010-definiciones-informes.js");
+    const estado = JSON.parse(localStorage.getItem("matilda.v1"));
+    const id = parametros.get("pdf"); const d = { actividad: def.ACTIVIDAD, tareas: def.TAREAS, diario: def.DIARIO, completo: def.COMPLETO }[id];
+    const modelo = d.informes ? construirCombinado(d, estado, {}, parametros.get("idioma") || "es") : construirInforme(d, estado, {}, parametros.get("idioma") || "es");
+    const blob = await generarPdf(modelo); const bytes = new Uint8Array(await blob.arrayBuffer()); let bin = ""; for (const b of bytes) bin += String.fromCharCode(b);
+    const area = document.createElement("textarea"); area.id = "pdfb64"; area.textContent = btoa(bin); document.body.append(area);
+  }
+} catch (error) { resultados.push(`FALLA excepción: ${error.stack || error}`); }
+salida.textContent = `RESULTADOS\n${resultados.join("\n")}\nFIN`;
+</script></body></html>

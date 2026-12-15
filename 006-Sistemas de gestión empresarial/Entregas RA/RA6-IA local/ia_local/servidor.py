@@ -83,6 +83,7 @@ async def api_sistema(peticion):
     # Qué hay disponible en este equipo: Ollama, modelos, GPU y opciones de afinado
     en_marcha = await asyncio.to_thread(ollama.disponible)
     modelos = await asyncio.to_thread(ollama.listar_modelos) if en_marcha else []
+    modelos = [m for m in modelos if not m.startswith(CONFIG["modelo_embeddings"])]   # los de embeddings no conversan
     return web.json_response({
         "ollama": en_marcha, "modelos": modelos, "gpu": shutil.which("nvidia-smi") is not None,
         "modelo_qa": CONFIG["modelo_qa"], "modelo_embeddings": CONFIG["modelo_embeddings"],

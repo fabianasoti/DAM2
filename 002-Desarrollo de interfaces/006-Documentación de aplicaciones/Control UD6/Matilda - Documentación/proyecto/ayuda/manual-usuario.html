@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de usuario · Ayuda de Matilda</title>
+<meta name="description" content="Cómo hacer las tareas principales de Matilda, con capturas.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="estilo.css">
+<script src="buscar.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"> Ayuda de Matilda</a>
+  <form class="buscador" role="search" id="formBuscar"><label for="buscar">Buscar en la ayuda</label><input id="buscar" type="search" autocomplete="off" placeholder="Buscar: informe, copia, tarea…" aria-controls="resultados"></form>
+  <a class="boton" href="../index.html">Volver a Matilda</a>
+</header>
+<div id="resultados" class="resultados" role="region" aria-label="Resultados de la búsqueda" aria-live="polite" hidden></div>
+<div class="pagina">
+  <nav class="menu" aria-label="Apartados de la ayuda"><ul><li><a href="index.html">Guía rápida de Matilda</a></li><li><a href="manual-usuario.html" aria-current="page">Manual de usuario</a></li><li><a href="referencia.html">Guía de referencia</a></li><li><a href="tutorial.html">Tutorial: prepara y entrega un trabajo</a></li><li><a href="datos.html">Cómo se guardan los datos</a></li><li><a href="instalacion.html">Instalación, configuración y administración</a></li><li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="desarrolladores.html">Para quien mantiene el proyecto</a></li></ul><p class="extra"><a href="manual.html">Manual completo (para imprimir)</a><br><a href="manual.pdf">Manual en PDF</a><br><a href="api/index.html">Documentación del código</a></p></nav>
+  <main id="contenido" tabindex="-1">
+<h1 id="manual-de-usuario">Manual de usuario</h1>
+<p>Este manual explica cómo hacer lo más habitual. Para saber qué hace cada botón, consulta la <a href="referencia.html">guía de referencia</a>.</p>
+<h2 id="apuntar-una-tarea">Apuntar una tarea <a class="ancla" href="#apuntar-una-tarea" aria-label="Enlace a esta sección">#</a></h2>
+<p>Puedes hacerlo desde cualquier pantalla con el botón <strong>Nueva tarea</strong>, arriba a la derecha.</p>
+<p><figure><img src="img/nueva-tarea.png" alt="El formulario rápido de «Nueva tarea» abierto sobre la pantalla Hoy" loading="lazy"><figcaption>El formulario rápido para apuntar una tarea</figcaption></figure></p>
+<ol>
+<li>Pulsa <strong>Nueva tarea</strong>.</li>
+<li>Escribe qué hay que hacer.</li>
+<li>Elige el <strong>área</strong> y, si quieres, la <strong>fecha límite</strong>.</li>
+<li>Pulsa <strong>Añadir tarea</strong>.</li>
+</ol>
+<p>La tarea aparece en la columna «Por hacer». Si le pones fecha límite, también la verás en la agenda ese día.</p>
+<h2 id="organizar-tus-tareas">Organizar tus tareas <a class="ancla" href="#organizar-tus-tareas" aria-label="Enlace a esta sección">#</a></h2>
+<p>En <strong>Planes → Tareas</strong> tienes el tablero.</p>
+<p><figure><img src="img/tareas.png" alt="El tablero de tareas con tres columnas: Por hacer, En curso y Hecho" loading="lazy"><figcaption>El tablero de tareas</figcaption></figure></p>
+<ul>
+<li><strong>Mover una tarea:</strong> arrastra su tarjeta a otra columna o usa las flechas ← y →.</li>
+<li><strong>Cambiarla:</strong> pulsa <strong>Editar</strong>, modifica el formulario y guarda.</li>
+<li><strong>Quitarla:</strong> pulsa <strong>✕</strong> y confirma.</li>
+<li><strong>Encontrarla:</strong> escribe en <strong>Buscar</strong> o usa los filtros de área y plazo.</li>
+</ul>
+<h2 id="usar-la-agenda">Usar la agenda <a class="ancla" href="#usar-la-agenda" aria-label="Enlace a esta sección">#</a></h2>
+<p>En <strong>Planes → Agenda</strong> ves el mes. Pulsa un día para ver lo que hay y escribe una cita con su hora; después pulsa <strong>Anotar</strong>. Las tareas con fecha límite aparecen solas.</p>
+<p><figure><img src="img/agenda.png" alt="El calendario del mes con citas y tareas en sus días" loading="lazy"><figcaption>La agenda</figcaption></figure></p>
+<h2 id="concentrarte">Concentrarte <a class="ancla" href="#concentrarte" aria-label="Enlace a esta sección">#</a></h2>
+<p>En <strong>Enfoque</strong> eliges cómo trabajar.</p>
+<p><figure><img src="img/enfoque.png" alt="La pantalla Enfoque con los cinco métodos de concentración y el reloj" loading="lazy"><figcaption>La pantalla Enfoque</figcaption></figure></p>
+<ol>
+<li>Elige el <strong>área</strong> y, si quieres, una <strong>tarea</strong>.</li>
+<li>Elige un <strong>método</strong>. Debajo de las tarjetas se explica para qué tipo de trabajo va mejor.</li>
+<li>Pulsa <strong>Empezar</strong>. Puedes cambiar de pantalla: el tiempo se ve arriba.</li>
+<li>Al terminar, pulsa <strong>Terminar y guardar</strong>.</li>
+</ol>
+<blockquote>
+<p>Un bloque de menos de un minuto no se guarda, y si recargas la página con el reloj en marcha se pierde.</p>
+</blockquote>
+<p>El tiempo queda sumado al área y a la tarea. Verás «25 min dedicados» en la tarjeta de la tarea.</p>
+<h2 id="escribir-tus-apuntes">Escribir tus apuntes <a class="ancla" href="#escribir-tus-apuntes" aria-label="Enlace a esta sección">#</a></h2>
+<p>En <strong>Biblioteca</strong> cada libro es una libreta.</p>
+<p><figure><img src="img/biblioteca.png" alt="La biblioteca con las libretas como libros de colores" loading="lazy"><figcaption>La biblioteca</figcaption></figure></p>
+<ol>
+<li>Pulsa <strong>Nueva libreta</strong> o abre una existente.</li>
+<li>Pulsa <strong>+ Nueva nota</strong> y escribe. Se guarda sola.</li>
+<li>Cambia el nombre o el área de la libreta cuando quieras.</li>
+</ol>
+<p><figure><img src="img/libreta.png" alt="Una libreta abierta, con su lista de notas y la hoja de escritura" loading="lazy"><figcaption>Una libreta abierta</figcaption></figure></p>
+<h2 id="sacar-un-informe">Sacar un informe <a class="ancla" href="#sacar-un-informe" aria-label="Enlace a esta sección">#</a></h2>
+<p>En <strong>Informes</strong> puedes resumir lo que has hecho.</p>
+<p><figure><img src="img/informes.png" alt="La pantalla de informes con un informe de actividad generado: tabla, subtotales y gráfico" loading="lazy"><figcaption>Un informe generado</figcaption></figure></p>
+<ol>
+<li>Elige el <strong>informe</strong>:<ul>
+<li><strong>Actividad de concentración</strong>: tus bloques, agrupados por área, con subtotales.</li>
+<li><strong>Estado de las tareas</strong>: cuántas hay por hacer, en curso y hechas, y si van en plazo.</li>
+<li><strong>Actividad día a día</strong>: tiempo y tareas de cada jornada, con subtotales por semana.</li>
+<li><strong>Informe completo</strong>: los tres juntos.</li>
+</ul>
+</li>
+<li>Elige el <strong>idioma</strong> (español o inglés).</li>
+<li>Si quieres, filtra por <strong>fechas</strong> o por <strong>área</strong>.</li>
+<li>Pulsa <strong>Generar informe</strong>.</li>
+<li>Pulsa <strong>Imprimir</strong>, <strong>PDF</strong>, <strong>Excel</strong>, <strong>CSV</strong> o <strong>HTML</strong> para llevártelo.</li>
+</ol>
+<p>Cada informe tiene sus líneas numeradas, un subtotal por grupo, un total general y un gráfico con los mismos datos. En pantalla se ve dividido en <strong>páginas A4 numeradas</strong> («Página 1 de 2»), cada una con su cabecera y su pie con la fecha. El PDF tiene el mismo aspecto, aunque puede cortar las páginas en otro punto.</p>
+<h3 id="si-no-sale-nada">Si no sale nada <a class="ancla" href="#si-no-sale-nada" aria-label="Enlace a esta sección">#</a></h3>
+<p>Cuando ningún dato cumple los filtros, Matilda te lo dice y desactiva los botones de salida.</p>
+<p><figure><img src="img/informe-vacio.png" alt="Un informe sin datos: aviso amarillo que sugiere ampliar las fechas" loading="lazy"><figcaption>Aviso cuando el filtro no devuelve datos</figcaption></figure></p>
+<p>Amplía el rango de fechas o quita algún filtro.</p>
+<h2 id="ver-tu-progreso">Ver tu progreso <a class="ancla" href="#ver-tu-progreso" aria-label="Enlace a esta sección">#</a></h2>
+<p>En el círculo de arriba a la derecha, abre <strong>Mi camino</strong>. Ahí están tu tiempo, tus bloques recientes y tus insignias.</p>
+<p><figure><img src="img/camino.png" alt="La pantalla Mi camino con tiempos, bloques recientes, gráfica e insignias" loading="lazy"><figcaption>Mi camino</figcaption></figure></p>
+<h2 id="cambiar-como-se-ve">Cambiar cómo se ve <a class="ancla" href="#cambiar-como-se-ve" aria-label="Enlace a esta sección">#</a></h2>
+<p>En <strong>Ajustes → Apariencia</strong> eliges el color, el modo oscuro y el tamaño de la letra. En <strong>Tus metas</strong> decides cuántas tareas y minutos quieres cada día. En <strong>Tus áreas</strong> creas, renombras o eliminas áreas.</p>
+<p><figure><img src="img/ajustes.png" alt="La pantalla Ajustes con apariencia, metas, áreas y datos" loading="lazy"><figcaption>Ajustes</figcaption></figure></p>
+<h2 id="hacer-una-copia-de-seguridad">Hacer una copia de seguridad <a class="ancla" href="#hacer-una-copia-de-seguridad" aria-label="Enlace a esta sección">#</a></h2>
+<p>Tus datos están solo en este navegador, así que conviene guardar una copia.</p>
+<ol>
+<li>Ve a <strong>Ajustes → Tus datos</strong>.</li>
+<li>Pulsa <strong>Descargar copia</strong>. Se guarda un archivo <code>matilda-AAAA-MM-DD.json</code>.</li>
+<li>Guárdalo en un sitio seguro.</li>
+</ol>
+<p>Para recuperarla, pulsa <strong>Restaurar copia</strong> y elige ese archivo. Matilda pregunta antes de sustituir lo que tengas.</p>
+<h2 id="usar-la-ayuda">Usar la ayuda <a class="ancla" href="#usar-la-ayuda" aria-label="Enlace a esta sección">#</a></h2>
+<p>Pulsa <strong>?</strong> o <kbd>F1</kbd> y se abre la ayuda de la pantalla en la que estás.</p>
+<p><figure><img src="img/ayuda-panel.png" alt="El panel de ayuda abierto en la pantalla de informes, con tutoriales y enlace al manual" loading="lazy"><figcaption>El panel de ayuda</figcaption></figure></p>
+<p>Si prefieres que te lo enseñen sobre la propia pantalla, abre el <strong>?</strong> y elige un <strong>tutorial interactivo</strong>: ilumina cada parte y la explica paso a paso.</p>
+<p><figure><img src="img/tutorial.png" alt="Un tutorial interactivo iluminando el desplegable de idioma, con su explicación y los botones Anterior, Siguiente y Salir" loading="lazy"><figcaption>Un tutorial interactivo</figcaption></figure></p>
+<p>Junto a algunos campos hay un <strong>?</strong> pequeño que explica ese campo.</p>
+<p><figure><img src="img/ayuda-campo.png" alt="Un «?» desplegado junto al campo Informe, con su explicación" loading="lazy"><figcaption>Ayuda de un campo</figcaption></figure></p>
+
+    <nav class="pasar" aria-label="Página anterior y siguiente"><a href="index.html" rel="prev">← Guía rápida de Matilda</a><a href="referencia.html" rel="next">Guía de referencia →</a></nav>
+  </main>
+  <nav class="indice" aria-labelledby="enEstaPagina"><h2 id="enEstaPagina">En esta página</h2><ul><li class="n2"><a href="#apuntar-una-tarea">Apuntar una tarea</a></li><li class="n2"><a href="#organizar-tus-tareas">Organizar tus tareas</a></li><li class="n2"><a href="#usar-la-agenda">Usar la agenda</a></li><li class="n2"><a href="#concentrarte">Concentrarte</a></li><li class="n2"><a href="#escribir-tus-apuntes">Escribir tus apuntes</a></li><li class="n2"><a href="#sacar-un-informe">Sacar un informe</a></li><li class="n3"><a href="#si-no-sale-nada">Si no sale nada</a></li><li class="n2"><a href="#ver-tu-progreso">Ver tu progreso</a></li><li class="n2"><a href="#cambiar-como-se-ve">Cambiar cómo se ve</a></li><li class="n2"><a href="#hacer-una-copia-de-seguridad">Hacer una copia de seguridad</a></li><li class="n2"><a href="#usar-la-ayuda">Usar la ayuda</a></li></ul></nav>
+</div>
+<footer class="pie">Generado el 15 de diciembre de 2026 desde los archivos Markdown del proyecto.</footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# Genera y publica la ayuda de Matilda en GitHub Pages.
+# Para usarlo: copia este archivo a .github/workflows/ en la raíz del repositorio
+# y activa Settings → Pages → Source: «GitHub Actions».
+# Ajusta la ruta RAIZ si el proyecto no está en la raíz del repositorio.
+name: Documentación
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "002-Desarrollo de interfaces/006-Documentación de aplicaciones/Control UD6/Matilda - Documentación/proyecto/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  RAIZ: "002-Desarrollo de interfaces/006-Documentación de aplicaciones/Control UD6/Matilda - Documentación/proyecto"
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar y generar la ayuda
+        working-directory: ${{ env.RAIZ }}/documentacion
+        run: |
+          npm install
+          npm run docs
+          npm run comprobar
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.RAIZ }}
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para quien mantiene el proyecto · Ayuda de Matilda</title>
+<meta name="description" content="Arquitectura, herramientas de documentación y cómo mantener Matilda.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="estilo.css">
+<script src="buscar.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"> Ayuda de Matilda</a>
+  <form class="buscador" role="search" id="formBuscar"><label for="buscar">Buscar en la ayuda</label><input id="buscar" type="search" autocomplete="off" placeholder="Buscar: informe, copia, tarea…" aria-controls="resultados"></form>
+  <a class="boton" href="../index.html">Volver a Matilda</a>
+</header>
+<div id="resultados" class="resultados" role="region" aria-label="Resultados de la búsqueda" aria-live="polite" hidden></div>
+<div class="pagina">
+  <nav class="menu" aria-label="Apartados de la ayuda"><ul><li><a href="index.html">Guía rápida de Matilda</a></li><li><a href="manual-usuario.html">Manual de usuario</a></li><li><a href="referencia.html">Guía de referencia</a></li><li><a href="tutorial.html">Tutorial: prepara y entrega un trabajo</a></li><li><a href="datos.html">Cómo se guardan los datos</a></li><li><a href="instalacion.html">Instalación, configuración y administración</a></li><li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li><li><a href="desarrolladores.html" aria-current="page">Para quien mantiene el proyecto</a></li></ul><p class="extra"><a href="manual.html">Manual completo (para imprimir)</a><br><a href="manual.pdf">Manual en PDF</a><br><a href="api/index.html">Documentación del código</a></p></nav>
+  <main id="contenido" tabindex="-1">
+<h1 id="para-quien-mantiene-el-proyecto">Para quien mantiene el proyecto</h1>
+<h2 id="herramientas-de-documentacion-y-por-que">Herramientas de documentación y por qué <a class="ancla" href="#herramientas-de-documentacion-y-por-que" aria-label="Enlace a esta sección">#</a></h2>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Herramienta</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Documentación del código (API)</td>
+<td><strong>JSDoc</strong></td>
+<td>Genera HTML navegable desde los comentarios <code>/** */</code> que ya están junto al código, así que no se queda anticuada. Es el estándar de JavaScript.</td>
+</tr>
+<tr>
+<td>Manual y ayuda</td>
+<td><strong>Markdown</strong> + un generador propio con la librería <strong>marked</strong></td>
+<td>Una sola fuente de texto, fácil de editar y de versionar, que genera varios formatos. Se descartaron MkDocs y Docusaurus para no añadir Python ni React a un proyecto que no los usa, y porque la ayuda dentro de la aplicación necesitaba salir de los mismos archivos.</td>
+</tr>
+<tr>
+<td>Formatos</td>
+<td>HTML navegable, manual en una sola página, PDF y ayuda dentro de la aplicación</td>
+<td>Todos salen de <code>documentacion/fuente/</code>.</td>
+</tr>
+<tr>
+<td>Publicación</td>
+<td><strong>GitHub Actions</strong> + <strong>GitHub Pages</strong></td>
+<td>La ayuda se regenera y se publica al subir cambios (ver más abajo).</td>
+</tr>
+<tr>
+<td>API con OpenAPI</td>
+<td>No aplica</td>
+<td>Matilda no tiene API: todo ocurre en el navegador.</td>
+</tr>
+</tbody></table></div>
+<h2 id="estructura-del-proyecto">Estructura del proyecto <a class="ancla" href="#estructura-del-proyecto" aria-label="Enlace a esta sección">#</a></h2>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>index.html</code>, <code>css/</code>, <code>js/</code></td>
+<td>La aplicación.</td>
+</tr>
+<tr>
+<td><code>componentes/</code></td>
+<td>Los cinco componentes web <code>mt-*</code> (temporizador, anillo, racha, insignia y kanban).</td>
+</tr>
+<tr>
+<td><code>informes/</code></td>
+<td>El generador de informes «Pliego».</td>
+</tr>
+<tr>
+<td><code>lib/</code></td>
+<td>pdfmake, Chart.js y SheetJS, con sus licencias.</td>
+</tr>
+<tr>
+<td><code>documentacion/</code></td>
+<td>Fuente Markdown, generador y plantillas de la ayuda.</td>
+</tr>
+<tr>
+<td><code>ayuda/</code></td>
+<td>La ayuda generada (no se edita a mano).</td>
+</tr>
+<tr>
+<td><code>pruebas/</code>, <code>pruebas.html</code></td>
+<td>Pruebas unitarias.</td>
+</tr>
+</tbody></table></div>
+<h2 id="como-esta-conectada-la-ayuda-con-la-aplicacion">Cómo está conectada la ayuda con la aplicación <a class="ancla" href="#como-esta-conectada-la-ayuda-con-la-aplicacion" aria-label="Enlace a esta sección">#</a></h2>
+<ul>
+<li><strong>Ayuda de pantalla:</strong> cada pantalla tiene un archivo <code>documentacion/fuente/contextual/&lt;pantalla&gt;.md</code>. El nombre coincide con el <code>data-vista</code> de <code>index.html</code>. El botón <strong>?</strong> y <kbd>F1</kbd> muestran ese texto.</li>
+<li><strong>Ayuda de campo:</strong> se añade <code>data-ayuda=&quot;clave&quot;</code> a la etiqueta del campo en <code>index.html</code> y una entrada <code>## clave</code> en <code>documentacion/fuente/campos.md</code>.</li>
+<li><strong>Tutoriales interactivos:</strong> están en <code>js/013-tutorial.js</code> (objeto <code>TUTORIALES</code>). Cada paso dice qué elemento iluminar y qué decir.</li>
+<li><strong>Comprobación:</strong> <code>npm run comprobar</code> verifica que cada pantalla y cada campo tienen ayuda, que los tutoriales apuntan a elementos que existen y que el diccionario de datos recoge todos los campos del almacenamiento.</li>
+</ul>
+<h2 id="generar-la-documentacion">Generar la documentación <a class="ancla" href="#generar-la-documentacion" aria-label="Enlace a esta sección">#</a></h2>
+<pre><code class="language-bash">cd documentacion
+npm install
+npm run docs        # ayuda navegable, manual, ayuda de la app y API del código
+npm run comprobar   # verifica que la documentación y la aplicación coinciden
+</code></pre>
+<p>El generador se detiene si hay un enlace roto, una imagen sin texto alternativo o un salto en los encabezados.</p>
+<h3 id="el-manual-en-pdf">El manual en PDF <a class="ancla" href="#el-manual-en-pdf" aria-label="Enlace a esta sección">#</a></h3>
+<p>El PDF sale de <code>ayuda/manual.html</code> con la impresión de Chrome:</p>
+<pre><code class="language-bash">chrome --headless --print-to-pdf=ayuda/manual.pdf --no-pdf-header-footer ayuda/manual.html
+</code></pre>
+<h3 id="publicar-con-github-actions">Publicar con GitHub Actions <a class="ancla" href="#publicar-con-github-actions" aria-label="Enlace a esta sección">#</a></h3>
+<p>El archivo <code>documentacion/github-actions/documentacion.yml</code> es un flujo de trabajo listo para usar. Para activarlo, cópialo a <code>.github/workflows/</code> en la raíz del repositorio y activa GitHub Pages (Settings → Pages → Source: GitHub Actions). Cada cambio en <code>documentacion/</code> genera y publica la ayuda.</p>
+<h2 id="documentacion-del-codigo">Documentación del código <a class="ancla" href="#documentacion-del-codigo" aria-label="Enlace a esta sección">#</a></h2>
+<p>La referencia de funciones, clases y módulos está en la <a href="api/index.html">documentación del código</a>, generada con JSDoc.</p>
+<h2 id="pruebas">Pruebas <a class="ancla" href="#pruebas" aria-label="Enlace a esta sección">#</a></h2>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla desplazable"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pruebas unitarias (componentes e informes)</td>
+<td>Abrir <code>pruebas.html</code></td>
+</tr>
+<tr>
+<td>Las mismas en Node</td>
+<td><code>node preparacion/001-ejecutar-pruebas.mjs &lt;carpeta con jsdom y xlsx&gt;</code></td>
+</tr>
+<tr>
+<td>Documentación</td>
+<td><code>npm run comprobar</code></td>
+</tr>
+</tbody></table></div>
+
+    <nav class="pasar" aria-label="Página anterior y siguiente"><a href="preguntas-frecuentes.html" rel="prev">← Preguntas frecuentes</a></nav>
+  </main>
+  <nav class="indice" aria-labelledby="enEstaPagina"><h2 id="enEstaPagina">En esta página</h2><ul><li class="n2"><a href="#herramientas-de-documentacion-y-por-que">Herramientas de documentación y por qué</a></li><li class="n2"><a href="#estructura-del-proyecto">Estructura del proyecto</a></li><li class="n2"><a href="#como-esta-conectada-la-ayuda-con-la-aplicacion">Cómo está conectada la ayuda con la aplicación</a></li><li class="n2"><a href="#generar-la-documentacion">Generar la documentación</a></li><li class="n3"><a href="#el-manual-en-pdf">El manual en PDF</a></li><li class="n3"><a href="#publicar-con-github-actions">Publicar con GitHub Actions</a></li><li class="n2"><a href="#documentacion-del-codigo">Documentación del código</a></li><li class="n2"><a href="#pruebas">Pruebas</a></li></ul></nav>
+</div>
+<footer class="pie">Generado el 15 de diciembre de 2026 desde los archivos Markdown del proyecto.</footer>
+</body>
+</html>
