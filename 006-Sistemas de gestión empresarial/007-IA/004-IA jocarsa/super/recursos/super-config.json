@@ -1,0 +1,8 @@
+{
+  "url": "https://jocarsa.com/conocimiento/JOCARSA.md",
+  "qa": "qwen2.5:3b",
+  "embedding": "bge-m3",
+  "model": "jocarsa",
+  "questions": 15,
+  "port": 8080
+}

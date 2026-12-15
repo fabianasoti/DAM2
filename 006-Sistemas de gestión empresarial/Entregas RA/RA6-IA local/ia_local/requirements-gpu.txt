@@ -1,0 +1,12 @@
+# Solo para el equipo con GPU NVIDIA donde se afina el modelo (se suma a requirements.txt).
+# Instala antes PyTorch con CUDA:  pip install torch --index-url https://download.pytorch.org/whl/cu128
+transformers>=4.51.3,<5
+peft>=0.15,<1
+accelerate
+bitsandbytes
+datasets
+safetensors
+sentencepiece
+huggingface_hub
+protobuf
+psutil

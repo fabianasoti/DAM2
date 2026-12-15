@@ -1,0 +1,12 @@
+{
+  "embedding_model": "bge-m3",
+  "collection": "jocarsa_knowledge_9559f78e1869",
+  "documents": 1,
+  "chunks": 755,
+  "new_chunks": 755,
+  "unchanged_chunks": 0,
+  "deleted_chunks": 0,
+  "updated_metadata": 0,
+  "elapsed_seconds": 20.55,
+  "updated_at": "2026-12-09 16:14:53"
+}

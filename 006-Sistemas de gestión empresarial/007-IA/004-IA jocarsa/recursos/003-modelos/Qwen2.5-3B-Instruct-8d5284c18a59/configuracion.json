@@ -1,0 +1,14 @@
+{
+  "modelo": "Qwen/Qwen2.5-3B-Instruct",
+  "perfil": {
+    "nombre": "Prueba rápida",
+    "epochs": 1,
+    "contexto": 512,
+    "rank": 8,
+    "acumulacion": 4,
+    "learning_rate": 0.0002
+  },
+  "cuantizacion": "Q4_K_M",
+  "preguntas": 261,
+  "nombre_ollama": "jocarsa"
+}

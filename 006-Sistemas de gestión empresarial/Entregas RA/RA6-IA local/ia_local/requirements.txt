@@ -1,0 +1,5 @@
+# Aplicación (servidor web, scrap, preguntas y respuestas, RAG). Basta para el equipo donde se usa la IA.
+aiohttp
+beautifulsoup4
+requests
+chromadb

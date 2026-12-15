@@ -1,0 +1,123 @@
+/* Estilo lila pastel, como la interfaz de clase */
+:root {
+  --lila: #6b4fa0;
+  --lila-claro: #f3effa;
+  --borde: #ddd4ee;
+  --texto: #3d3550;
+  --ok: #2e8b57;
+  --mal: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding-bottom: 170px;               /* hueco para el panel fijo de abajo */
+  font-family: system-ui, sans-serif;
+  background: var(--lila-claro);
+  color: var(--texto);
+}
+
+.oculto { display: none !important; }
+
+/* ---------- Cabecera y pestañas ---------- */
+.cabecera {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+  padding: 12px 24px; background: white; border-bottom: 1px solid var(--borde);
+}
+.cabecera h1 { margin: 0; font-size: 22px; color: var(--lila); }
+.proyecto { display: flex; gap: 8px; }
+.chips { margin-left: auto; display: flex; gap: 8px; }
+.chip { padding: 4px 10px; border-radius: 12px; font-size: 13px; background: #eee; }
+.chip.bien { background: #dff3e7; color: var(--ok); }
+.chip.mal { background: #f9dedb; color: var(--mal); }
+
+#pestanas { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 24px 0; max-width: 980px; margin: auto; }
+#pestanas button {
+  background: transparent; color: var(--texto); border: 1px solid transparent;
+  border-radius: 10px 10px 0 0; padding: 8px 14px;
+}
+#pestanas button.activa { background: white; border-color: var(--borde); border-bottom-color: white; color: var(--lila); font-weight: 600; }
+
+main { max-width: 980px; margin: auto; padding: 0 24px 24px; }
+
+/* ---------- Tarjetas y formularios ---------- */
+.tarjeta {
+  background: white; border-radius: 14px; padding: 18px; margin-bottom: 16px;
+  box-shadow: 0 4px 18px rgba(107, 79, 160, 0.12);
+}
+h2 { margin: 0 0 12px; font-size: 18px; color: var(--lila); }
+label { display: block; margin-bottom: 12px; font-size: 14px; flex: 1; min-width: 180px; }
+label.casilla { flex: 0 0 auto; align-self: center; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit;
+  border: 1px solid var(--borde); border-radius: 8px; background: white; color: inherit;
+}
+input[type=checkbox] { display: inline; width: auto; margin: 0 6px 0 0; }
+.fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.fila > input[type=file] { flex: 1; margin: 0; }
+.nota { font-size: 13px; color: #7a7090; margin: 8px 0 0; }
+.aviso { background: #fff4d6; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.etiqueta { font-size: 13px; color: #7a7090; font-weight: normal; }
+
+button {
+  padding: 8px 16px; border: 0; border-radius: 8px; font: inherit; cursor: pointer;
+  background: var(--lila); color: white;
+}
+button:hover:not(:disabled) { filter: brightness(1.1); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secundario { background: white; color: var(--lila); border: 1px solid var(--borde); }
+button.secundario.activa { background: var(--lila); color: white; }
+button.peligro { background: var(--mal); }
+
+.lista { list-style: none; padding: 0; margin: 0 0 12px; max-height: 220px; overflow: auto; }
+.lista li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--lila-claro); font-size: 14px; }
+.lista button { padding: 2px 10px; }
+code { background: var(--lila-claro); padding: 1px 5px; border-radius: 4px; }
+
+/* ---------- Preguntas y respuestas ---------- */
+.filtros input { flex: 1; margin: 0; min-width: 160px; }
+.qa { border: 1px solid var(--borde); border-left-width: 5px; border-radius: 10px; padding: 12px; margin: 12px 0; }
+.qa.aprobado { border-left-color: var(--ok); }
+.qa.descartado { border-left-color: var(--mal); opacity: 0.6; }
+.qa.pendiente { border-left-color: #e0b84d; }
+.qa .pregunta { font-weight: 600; margin-bottom: 6px; }
+.qa .meta { font-size: 12px; color: #7a7090; margin-top: 6px; }
+.qa .acciones { display: flex; gap: 6px; margin-top: 8px; }
+.qa textarea { min-height: 70px; }
+.paginacion { justify-content: center; align-items: center; }
+
+/* ---------- Chat ---------- */
+#mensajes { min-height: 300px; max-height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.burbuja { max-width: 85%; padding: 10px 14px; border-radius: 14px; line-height: 1.5; white-space: pre-wrap; }
+.burbuja.yo { align-self: flex-end; background: var(--lila); color: white; }
+.burbuja.ia { align-self: flex-start; background: var(--lila-claro); }
+.burbuja.sistema { align-self: center; font-size: 13px; color: #7a7090; background: none; }
+.burbuja .fuentes { font-size: 12px; color: #7a7090; margin-top: 6px; }
+.valorar { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.valorar button { padding: 2px 10px; background: white; border: 1px solid var(--borde); }
+.valorar textarea { width: 100%; min-height: 60px; }
+#formulario input { flex: 1; margin: 0; }
+
+/* ---------- Gráfica ---------- */
+canvas { width: 100%; height: auto; background: #fbf9fe; border-radius: 8px; }
+
+/* ---------- Panel de tarea en curso ---------- */
+#dock {
+  position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 24px;
+  background: white; border-top: 1px solid var(--borde); box-shadow: 0 -4px 14px rgba(107, 79, 160, 0.1);
+}
+.dock-fila { display: flex; gap: 12px; align-items: center; }
+#dock-barra { flex: 1; height: 16px; accent-color: var(--lila); }
+#dock.error #dock-titulo { color: var(--mal); }
+#dock.terminada #dock-titulo { color: var(--ok); }
+#registro { max-height: 130px; overflow: auto; background: #2b2540; color: #e8e3f5; padding: 8px; border-radius: 8px; font-size: 12px; white-space: pre-wrap; margin: 6px 0 0; }
+
+#aviso-flotante {
+  position: fixed; top: 16px; right: 16px; max-width: 360px; padding: 12px 16px; border-radius: 10px;
+  background: var(--ok); color: white; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2); z-index: 10;
+}
+#aviso-flotante.error { background: var(--mal); }
+
+dialog { border: 0; border-radius: 14px; padding: 20px; width: min(420px, 90vw); }
+dialog::backdrop { background: rgba(60, 40, 90, 0.4); }
