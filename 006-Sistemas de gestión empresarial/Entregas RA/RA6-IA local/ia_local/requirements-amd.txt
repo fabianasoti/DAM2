@@ -1,0 +1,14 @@
+# Para entrenar con una GPU AMD (ROCm). Se suma a requirements.txt.
+# Instala antes PyTorch para ROCm (ver README, sección AMD):
+#   pip install torch --index-url https://download.pytorch.org/whl/rocm6.4
+# No incluye bitsandbytes: en AMD el modelo se entrena en 16 bits.
+transformers>=4.51.3,<5
+peft>=0.15,<1
+accelerate
+datasets
+safetensors
+sentencepiece
+huggingface_hub
+protobuf
+psutil
+cmake

@@ -16,6 +16,8 @@ import websockets
 carpeta = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(carpeta, "configuracion.json"), encoding="utf-8") as archivo:
     config = json.load(archivo)
+# Si existe la variable OLLAMA_URL, tiene prioridad (la usa arrancar.sh en WSL)
+config["ollama"] = os.environ.get("OLLAMA_URL", config["ollama"])
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--servidor", default="ws://127.0.0.1:%d" % config["puerto"])

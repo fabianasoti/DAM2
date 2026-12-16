@@ -1,12 +1,14 @@
 # Cliente mínimo de Ollama (el servidor local de modelos)
 import json
+import os
 import time
 
 import requests
 
 from .rutas import CONFIG, ErrorUsuario
 
-URL = CONFIG["ollama"]
+# OLLAMA_URL (la pone arrancar.sh en WSL) tiene prioridad sobre config.json
+URL = os.environ.get("OLLAMA_URL", CONFIG["ollama"])
 
 
 class ErrorOllama(ErrorUsuario):

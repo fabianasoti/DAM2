@@ -1,5 +1,7 @@
 # Afinado (fine-tuning) de un modelo Qwen con LoRA.
 #   - Con GPU NVIDIA (CUDA): QLoRA, el modelo se carga en 4 bits. Es el modo normal.
+#   - Con GPU AMD (ROCm): LoRA con el modelo en 16 bits (bitsandbytes no es fiable en AMD). Con 16 GB de VRAM
+#     caben bien los modelos de hasta 3B.
 #   - Sin GPU: LoRA en CPU con el modelo completo. Solo sirve para PRUEBAS con el modelo más pequeño
 #     (Qwen2.5-0.5B) y unos pocos ejemplos: es muchísimo más lento.
 #
@@ -133,7 +135,9 @@ def entrenar(cfg, registros):
 
     set_seed(SEMILLA)
     perfil = cfg["perfil"]
-    gpu = torch.cuda.is_available()
+    gpu = torch.cuda.is_available()          # también es True con PyTorch para ROCm (AMD)
+    amd = gpu and getattr(torch.version, "hip", None) is not None
+    cuatro_bits = gpu and not amd
     bf16 = gpu and torch.cuda.is_bf16_supported()
     tipo = (torch.bfloat16 if bf16 else torch.float16) if gpu else torch.float32
     if not gpu:
@@ -147,7 +151,14 @@ def entrenar(cfg, registros):
     progreso(8, "Preparando el dataset")
     datos = preparar_dataset(registros, tokenizador, cfg["sistema"], perfil["contexto"])
 
-    if gpu:
+    if gpu and amd:
+        progreso(10, "Cargando el modelo base en 16 bits (GPU AMD)")
+        modelo = AutoModelForCausalLM.from_pretrained(
+            cfg["modelo_base"], device_map={"": 0}, torch_dtype=tipo, attn_implementation="sdpa")
+        modelo.config.use_cache = False
+        modelo.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        modelo.enable_input_require_grads()
+    elif gpu:
         progreso(10, "Cargando el modelo base en 4 bits")
         modelo = AutoModelForCausalLM.from_pretrained(
             cfg["modelo_base"], device_map={"": 0}, torch_dtype=tipo, attn_implementation="sdpa",
@@ -171,7 +182,7 @@ def entrenar(cfg, registros):
         per_device_train_batch_size=1, per_device_eval_batch_size=1,
         gradient_accumulation_steps=perfil["acumulacion"], learning_rate=perfil["learning_rate"],
         warmup_ratio=0.05, lr_scheduler_type="cosine", weight_decay=0.01, max_grad_norm=0.3,
-        optim="paged_adamw_8bit" if gpu else "adamw_torch", bf16=bf16, fp16=gpu and not bf16, use_cpu=not gpu,
+        optim="paged_adamw_8bit" if cuatro_bits else "adamw_torch", bf16=bf16, fp16=gpu and not bf16, use_cpu=not gpu,
         gradient_checkpointing=gpu, gradient_checkpointing_kwargs={"use_reentrant": False},
         logging_steps=2, save_strategy="epoch", eval_strategy="epoch", save_total_limit=1,
         load_best_model_at_end=True, metric_for_best_model="eval_loss", greater_is_better=False,

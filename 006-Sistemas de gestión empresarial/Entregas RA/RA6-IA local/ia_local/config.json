@@ -2,7 +2,7 @@
   "host": "127.0.0.1",
   "puerto": 8090,
   "ollama": "http://127.0.0.1:11434",
-  "modelo_qa": "qwen2.5:7b",
+  "modelo_qa": "gemma3:12b",
   "modelo_embeddings": "bge-m3",
   "carpeta_datos": "datos"
 }

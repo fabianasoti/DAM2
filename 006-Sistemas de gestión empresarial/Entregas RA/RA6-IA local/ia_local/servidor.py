@@ -79,13 +79,18 @@ async def api_crear_proyecto(peticion):
     return web.json_response({"nombre": proyecto.nombre})
 
 
+def hay_gpu():
+    # NVIDIA (nvidia-smi) o AMD con ROCm (rocm-smi / rocminfo)
+    return any(shutil.which(programa) for programa in ("nvidia-smi", "rocm-smi", "rocminfo"))
+
+
 async def api_sistema(peticion):
     # Qué hay disponible en este equipo: Ollama, modelos, GPU y opciones de afinado
     en_marcha = await asyncio.to_thread(ollama.disponible)
     modelos = await asyncio.to_thread(ollama.listar_modelos) if en_marcha else []
     modelos = [m for m in modelos if not m.startswith(CONFIG["modelo_embeddings"])]   # los de embeddings no conversan
     return web.json_response({
-        "ollama": en_marcha, "modelos": modelos, "gpu": shutil.which("nvidia-smi") is not None,
+        "ollama": en_marcha, "modelos": modelos, "gpu": hay_gpu(),
         "modelo_qa": CONFIG["modelo_qa"], "modelo_embeddings": CONFIG["modelo_embeddings"],
         "afinado": {"modelos": afinado.MODELOS, "perfiles": list(afinado.PERFILES),
                     "cuantizaciones": afinado.CUANTIZACIONES},

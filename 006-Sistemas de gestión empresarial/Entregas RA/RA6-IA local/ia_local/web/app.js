@@ -160,7 +160,7 @@ async function refrescarSistema() {
     className: ollama ? "bien" : "mal",
   })
   Object.assign($("#estado-gpu"), {
-    textContent: gpu ? "✓ Hay tarjeta gráfica NVIDIA (sirve para entrenar)" : "✗ No hay tarjeta NVIDIA: se puede entrenar solo en modo de prueba (lento) y conversar.",
+    textContent: gpu ? "✓ Hay tarjeta gráfica NVIDIA o AMD con ROCm (sirve para entrenar)" : "✗ No se detecta GPU NVIDIA ni AMD con ROCm: se puede entrenar solo en modo de prueba (lento) y conversar.",
     className: gpu ? "bien" : "mal",
   })
   $("#menu-equipo summary").textContent = "Estado del equipo" + (ollama ? "" : " · revisar")
