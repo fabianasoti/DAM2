@@ -3,3 +3,5 @@
 # Entornos virtuales y archivos generados
 .venv/
 __pycache__/
+# Copia limpia para el generador de documentación
+ra6-clean/
