@@ -1,0 +1,25 @@
+{
+  "entrenamiento": {
+    "train_runtime": 206.4319,
+    "train_samples_per_second": 1.09,
+    "train_steps_per_second": 0.145,
+    "train_loss": 1.3451096018155415,
+    "epoch": 3.0
+  },
+  "validacion": {
+    "eval_loss": 1.1245899200439453,
+    "eval_runtime": 2.6633,
+    "eval_samples_per_second": 3.379,
+    "eval_steps_per_second": 3.379,
+    "epoch": 3.0
+  },
+  "ejemplos": 84,
+  "perfil": {
+    "epochs": 3,
+    "contexto": 1024,
+    "rank": 16,
+    "acumulacion": 8,
+    "learning_rate": 0.0001
+  },
+  "modelo_hf": "Qwen/Qwen2.5-1.5B-Instruct"
+}

@@ -1,0 +1,5 @@
+# Modelos (pesan cientos de MB y GitHub rechaza archivos de más de 100 MB)
+*.gguf
+# Entornos virtuales y archivos generados
+.venv/
+__pycache__/
